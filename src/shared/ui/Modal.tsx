@@ -16,6 +16,8 @@ export function Modal({
   closeDisabled = false,
   respectReducedMotion = false,
   trapFocus = false,
+  className = '',
+  bodyClassName = '',
 }: {
   title: string;
   description?: string;
@@ -32,6 +34,8 @@ export function Modal({
   closeDisabled?: boolean;
   respectReducedMotion?: boolean;
   trapFocus?: boolean;
+  className?: string;
+  bodyClassName?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -81,7 +85,7 @@ export function Modal({
           return;
         const controls = [
           ...ref.current!.querySelectorAll<HTMLElement>(
-            'button, input, select, textarea, a[href], [tabindex]',
+            'button, input, select, textarea, summary, a[href], [tabindex]',
           ),
         ].filter(
           (el) =>
@@ -111,9 +115,10 @@ export function Modal({
         if (event.target === ref.current && !closeDisabled) onClose();
       }}
       className={
-        isDrawer
+        (isDrawer
           ? `m-0 ml-auto h-dvh max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-slate-900/45 backdrop:backdrop-blur-sm open:flex open:flex-col ${widthClass}`
-          : `m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-slate-900/45 backdrop:backdrop-blur-sm open:flex open:flex-col ${widthClass}`
+          : `m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-slate-900/45 backdrop:backdrop-blur-sm open:flex open:flex-col ${widthClass}`) +
+        ` ${className}`
       }
     >
       <motion.div
@@ -167,7 +172,9 @@ export function Modal({
             <X size={18} />
           </motion.button>
         </header>
-        <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div
+          className={`relative min-h-0 flex-1 overflow-y-auto overscroll-contain ${bodyClassName}`}
+        >
           {children}
         </div>
         {footer && (

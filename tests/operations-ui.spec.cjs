@@ -51,9 +51,10 @@ test('la recogida se asigna solo en Despacho y las pantallas de operación funci
   await expect(
     page.getByRole('heading', { name: 'Despacho', exact: true }),
   ).toBeVisible();
+  await page.getByRole('button', { name: /Asignar chofer a SOL-3001/ }).click();
   await page.getByRole('radio').first().check();
   await expect(
-    page.getByRole('button', { name: 'Asignar chofer seleccionado' }),
+    page.getByRole('button', { name: 'Confirmar asignación' }),
   ).toBeEnabled();
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({
@@ -76,7 +77,7 @@ test('la recogida se asigna solo en Despacho y las pantallas de operación funci
   await page.goto('/operations/orders/SOL-HOME-001');
   await page.getByRole('link', { name: 'Asignar en Despacho' }).first().click();
   await expect(page).toHaveURL(/\/operations\/dispatch\?pedido=SOL-HOME-001$/);
-  await expect(page.getByRole('button', { name: /SOL-3001/ })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('dialog')).toContainText('Solicitud SOL-3001');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
@@ -131,9 +132,9 @@ test('en Despacho, sin GPS reciente el chofer sigue elegible; el estado lo exclu
   expect(serverDrivers.length).toBeGreaterThan(2);
 
   await page.goto('/operations/dispatch?pedido=SOL-HOME-001');
-  await expect(page.getByRole('button', { name: /SOL-3001/ })).toHaveAttribute('aria-pressed', 'true');
-  // Sin ubicación reciente no se inventa un tiempo de llegada: se muestra "GPS pendiente".
-  await expect(page.getByText('GPS pendiente', { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole('dialog')).toContainText('Solicitud SOL-3001');
+  // Sin ubicación reciente no se inventan estimaciones.
+  await expect(page.getByText('Sin estimación', { exact: true }).first()).toBeVisible();
   await expect(page.getByText(/No hay choferes elegibles/)).toHaveCount(0);
   for (const d of serverDrivers.slice(1))
     await expect(page.getByRole('radio', { name: d.name, exact: true })).toHaveCount(1);

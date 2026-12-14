@@ -31,6 +31,7 @@ export interface MapPoint {
   label: string;
   kind: 'facility' | 'driver' | 'pickup' | 'delivery' | 'incident';
   stale?: boolean;
+  selected?: boolean;
   detail?: string;
   status?: string;
 }
@@ -48,6 +49,8 @@ export function BaseMap({
   onClosePolygon,
   fitZones = false,
   initialTheme,
+  compact = false,
+  fitRouteKey = 0,
 }: {
   points?: MapPoint[];
   route?: RouteSummary | null;
@@ -55,6 +58,8 @@ export function BaseMap({
   onPick?: (p: Coordinates) => void;
   onSelect?: (id: string) => void;
   height?: number;
+  compact?: boolean;
+  fitRouteKey?: number;
   fitZones?: boolean;
   initialTheme?: 'light' | 'tactical';
 } & ZoneMapOptions) {
@@ -100,7 +105,7 @@ export function BaseMap({
       attributionControl: true,
     });
 
-    L.control.zoom({ position: 'bottomright' }).addTo(instance);
+    if (!compact) L.control.zoom({ position: 'bottomright' }).addTo(instance);
 
     const tiles = L.tileLayer(MAP_TILE_URLS[theme], {
       attribution:
@@ -195,7 +200,7 @@ export function BaseMap({
 
       const icon = L.divIcon({
         className: 'bg-transparent border-0',
-        html: `<div role="button" tabindex="0" title="${title.replace(/"/g, '&quot;')}" aria-label="${point.label.replace(/"/g, '&quot;')}">${html}</div>`,
+        html: `<div class="${point.selected ? 'lw-map-point-selected' : ''}" role="button" tabindex="0" title="${title.replace(/"/g, '&quot;')}" aria-label="${point.label.replace(/"/g, '&quot;')}">${html}</div>`,
         iconSize,
         iconAnchor,
       });
@@ -257,6 +262,14 @@ export function BaseMap({
     }
   }, [points, route, theme, ready]);
 
+  // Fit only on explicit request, retaining the operator's view when selecting drivers.
+  useEffect(() => {
+    if (!ready || !map.current || !fitRouteKey || !route?.geometry) return;
+    const bounds = L.geoJSON(route.geometry as any).getBounds();
+    if (bounds.isValid())
+      map.current.fitBounds(bounds, { padding: [35, 65], maxZoom: 15 });
+  }, [fitRouteKey, ready]);
+
   const handleRecenter = () => {
     if (!map.current) return;
     if (zones.length && fitZones) {
@@ -282,28 +295,56 @@ export function BaseMap({
   };
 
   return (
-    <div className="space-y-2.5">
-      <div className="relative isolate z-0 overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm ring-1 ring-slate-900/5">
+    <div className={compact ? 'dispatch-base-map' : 'space-y-2.5'}>
+      <div
+        className={
+          compact
+            ? 'dispatch-map-viewport relative isolate z-0 overflow-hidden rounded-xl border border-slate-200'
+            : 'relative isolate z-0 overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm ring-1 ring-slate-900/5'
+        }
+      >
         {/* Tactical HUD Top Overlay */}
         <div className="pointer-events-none absolute inset-x-3 top-3 z-[500] flex flex-wrap items-center justify-between gap-2">
-          <div
-            className={`pointer-events-auto inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition-colors ${
-              theme === 'tactical'
-                ? 'border-slate-700/80 bg-slate-900/90 text-slate-100'
-                : 'border-slate-200/90 bg-white/90 text-slate-800'
-            }`}
-          >
-            <span className="relative flex size-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-            </span>
-            <Radar className="size-3.5 text-sky-400" aria-hidden="true" />
-            <span className="font-mono tracking-tight">
-              GYE · {liveCenter.lat.toFixed(4)}, {liveCenter.lng.toFixed(4)}
-            </span>
-          </div>
+          {!compact && (
+            <div
+              className={`pointer-events-auto inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition-colors ${
+                theme === 'tactical'
+                  ? 'border-slate-700/80 bg-slate-900/90 text-slate-100'
+                  : 'border-slate-200/90 bg-white/90 text-slate-800'
+              }`}
+            >
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+              </span>
+              <Radar className="size-3.5 text-sky-400" aria-hidden="true" />
+              <span className="font-mono tracking-tight">
+                GYE · {liveCenter.lat.toFixed(4)}, {liveCenter.lng.toFixed(4)}
+              </span>
+            </div>
+          )}
 
-          <div className="pointer-events-auto flex items-center gap-1.5">
+          <div className="pointer-events-auto ml-auto flex flex-wrap items-center gap-1.5">
+            {compact && (
+              <div className="flex rounded-lg border border-slate-200 bg-white text-slate-700">
+                <button
+                  type="button"
+                  aria-label="Acercar mapa"
+                  onClick={() => map.current?.zoomIn()}
+                  className="size-8 cursor-pointer"
+                >
+                  +
+                </button>
+                <button
+                  type="button"
+                  aria-label="Alejar mapa"
+                  onClick={() => map.current?.zoomOut()}
+                  className="size-8 cursor-pointer"
+                >
+                  −
+                </button>
+              </div>
+            )}
             <div
               role="group"
               aria-label="Modo visual del mapa"
@@ -359,7 +400,11 @@ export function BaseMap({
 
         <div
           ref={host}
-          style={{ height }}
+          style={
+            compact
+              ? { position: 'absolute', inset: 0, height: '100%' }
+              : { height }
+          }
           className={`w-full transition-colors duration-300 ${
             theme === 'tactical'
               ? 'lw-map-tactical bg-slate-950'
@@ -376,37 +421,76 @@ export function BaseMap({
         </p>
       )}
 
-      <div
-        className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2 text-xs font-medium text-slate-600"
-        aria-label="Leyenda"
-      >
-        <span className="inline-flex items-center gap-1.5">
-          <Building2 className="size-3.5 text-[#0F4C81]" aria-hidden="true" />
-          <span>S · Sede</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Truck className="size-3.5 text-emerald-600" aria-hidden="true" />
-          <span>C · Chofer</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Package className="size-3.5 text-emerald-600" aria-hidden="true" />
-          <span>R · Recogida</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <ArrowUpRight
-            className="size-3.5 text-indigo-600"
-            aria-hidden="true"
-          />
-          <span>E · Entrega</span>
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <AlertTriangle
-            className="size-3.5 text-rose-600"
-            aria-hidden="true"
-          />
-          <span>! · Incidencia</span>
-        </span>
-      </div>
+      {compact ? (
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-2 text-[11px] text-subtle">
+          <div aria-label="Leyenda" className="flex flex-wrap gap-2">
+            {[
+              ['facility', 'Sede'],
+              ['pickup', 'Recogida'],
+              ['driver', 'Chofer'],
+              ['delivery', 'Entrega'],
+              ['incident', 'Incidencia'],
+            ]
+              .filter(([kind]) => points.some((p) => p.kind === kind))
+              .map(([kind, label]) => (
+                <span className="inline-flex items-center gap-1" key={kind}>
+                  {kind === 'facility' ? (
+                    <Building2 className="size-3" aria-hidden="true" />
+                  ) : kind === 'driver' ? (
+                    <Truck className="size-3" aria-hidden="true" />
+                  ) : kind === 'pickup' ? (
+                    <Package className="size-3" aria-hidden="true" />
+                  ) : kind === 'delivery' ? (
+                    <ArrowUpRight className="size-3" aria-hidden="true" />
+                  ) : (
+                    <AlertTriangle className="size-3" aria-hidden="true" />
+                  )}
+                  {label}
+                </span>
+              ))}
+            {route && <span>Recorrido</span>}
+            {zones.length > 0 && <span>Zona logística</span>}
+          </div>
+          <details className="ml-auto">
+            <summary className="cursor-pointer">Coordenadas del mapa</summary>
+            <span className="font-mono">
+              {liveCenter.lat.toFixed(4)}, {liveCenter.lng.toFixed(4)}
+            </span>
+          </details>
+        </div>
+      ) : (
+        <div
+          className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2 text-xs font-medium text-slate-600"
+          aria-label="Leyenda"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Building2 className="size-3.5 text-[#0F4C81]" aria-hidden="true" />
+            <span>S · Sede</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Truck className="size-3.5 text-emerald-600" aria-hidden="true" />
+            <span>C · Chofer</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <Package className="size-3.5 text-emerald-600" aria-hidden="true" />
+            <span>R · Recogida</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <ArrowUpRight
+              className="size-3.5 text-indigo-600"
+              aria-hidden="true"
+            />
+            <span>E · Entrega</span>
+          </span>
+          <span className="inline-flex items-center gap-1.5">
+            <AlertTriangle
+              className="size-3.5 text-rose-600"
+              aria-hidden="true"
+            />
+            <span>! · Incidencia</span>
+          </span>
+        </div>
+      )}
     </div>
   );
 }

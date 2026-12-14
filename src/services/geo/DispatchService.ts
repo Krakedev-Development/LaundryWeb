@@ -35,6 +35,8 @@ export type RouteFitKind =
   | 'GPS_PENDING';
 
 export interface DriverCandidate {
+  /** Capacidad recibida del servidor o de la política; no determina elegibilidad en la vista. */
+  maxOrders?: number;
   driverId: string;
   eligible: boolean;
   etaSeconds: number | null;

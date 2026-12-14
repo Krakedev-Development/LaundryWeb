@@ -233,6 +233,7 @@ export function TopBar({
         )}
       </div>
       <div ref={menus} className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div id="page-header-actions" className="flex items-center empty:hidden" />
         <p className="mr-1 hidden rounded-full border border-slate-200/80 bg-slate-50/90 px-3.5 py-1.5 text-xs font-medium first-letter:uppercase text-slate-600 xl:block">
           {date}
         </p>

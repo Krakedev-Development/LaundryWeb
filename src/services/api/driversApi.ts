@@ -186,6 +186,7 @@ export function mapBackendDriverToDriver(
       // parecer recién ubicado (queda como "sin ubicación registrada").
       lastUpdated: raw.locationAt ? new Date(raw.locationAt).toISOString() : '',
       simulated: existing?.location?.simulated ?? false,
+      reported: raw.latitude != null && raw.longitude != null && Number.isFinite(raw.latitude) && Number.isFinite(raw.longitude),
     },
   };
 }

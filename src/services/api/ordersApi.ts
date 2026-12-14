@@ -650,6 +650,14 @@ export function mapBackendOrderToOrder(
     customerEmail,
     customerPlan,
     customerAddress,
+    pickupSource: {
+      coordinates: inboundLeg?.latitude != null && inboundLeg?.longitude != null &&
+        Number.isFinite(Number(inboundLeg.latitude)) && Number.isFinite(Number(inboundLeg.longitude))
+        ? { lat: Number(inboundLeg.latitude), lng: Number(inboundLeg.longitude) } : undefined,
+      date: inboundLeg?.slot?.date ? String(inboundLeg.slot.date).slice(0, 10) : inboundLeg?.scheduledDate?.slice(0, 10) ?? undefined,
+      timeSlot: inboundLeg?.slot ? `${inboundLeg.slot.startTime}–${inboundLeg.slot.endTime}` : undefined,
+      address: inboundLeg?.addressText ?? undefined,
+    },
     deliveryAddress,
     facilityId: resolvedFacilityId,
     facilityName:

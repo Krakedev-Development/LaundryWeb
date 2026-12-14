@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSetPageHeader } from '../../context/PageTitleContext';
@@ -78,3 +79,11 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
     </div>
   );
 };
+
+export function PageHeaderActions({ children }: { children: React.ReactNode }) {
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setTarget(document.getElementById('page-header-actions'));
+  }, []);
+  return target ? createPortal(children, target) : null;
+}
