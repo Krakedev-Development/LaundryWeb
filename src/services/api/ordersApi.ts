@@ -305,9 +305,6 @@ export async function confirmOrderPayment(
 
 // ---------------------------------------------------------------- Mappers
 
-const GYE_LAT = -2.1894;
-const GYE_LNG = -79.8891;
-
 type LegView = { status: LegStatus; milestone: Milestone };
 const PLANT = [
   'AT_FACILITY',
@@ -470,30 +467,30 @@ export function mapBackendOrderToOrder(
   const inboundLat =
     Number(inboundLeg?.latitude) ||
     existing?.customerAddress?.coordinates?.lat ||
-    GYE_LAT;
+    0;
   const inboundLng =
     Number(inboundLeg?.longitude) ||
     existing?.customerAddress?.coordinates?.lng ||
-    GYE_LNG;
+    0;
 
   const outboundLat =
     Number(outboundLeg?.latitude) ||
     existing?.deliveryAddress?.coordinates?.lat ||
-    GYE_LAT;
+    0;
   const outboundLng =
     Number(outboundLeg?.longitude) ||
     existing?.deliveryAddress?.coordinates?.lng ||
-    GYE_LNG;
+    0;
 
   const customerAddress: Address = {
     street:
       inboundLeg?.addressText ||
       existing?.customerAddress?.street ||
-      'Guayaquil',
+      '',
     number: existing?.customerAddress?.number || '',
     neighborhood:
-      existing?.customerAddress?.neighborhood || facility?.zone || 'Guayaquil',
-    city: existing?.customerAddress?.city || 'Guayaquil',
+      existing?.customerAddress?.neighborhood || facility?.zone || '',
+    city: existing?.customerAddress?.city || '',
     reference: existing?.customerAddress?.reference,
     coordinates: {
       lat: inboundLat,
@@ -505,11 +502,11 @@ export function mapBackendOrderToOrder(
     street:
       outboundLeg?.addressText ||
       existing?.deliveryAddress?.street ||
-      'Guayaquil',
+      '',
     number: existing?.deliveryAddress?.number || '',
     neighborhood:
-      existing?.deliveryAddress?.neighborhood || facility?.zone || 'Guayaquil',
-    city: existing?.deliveryAddress?.city || 'Guayaquil',
+      existing?.deliveryAddress?.neighborhood || facility?.zone || '',
+    city: existing?.deliveryAddress?.city || '',
     reference: existing?.deliveryAddress?.reference,
     coordinates: {
       lat: outboundLat,

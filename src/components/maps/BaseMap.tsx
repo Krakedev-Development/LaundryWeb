@@ -299,7 +299,7 @@ export function BaseMap({
             </span>
             <Radar className="size-3.5 text-sky-400" aria-hidden="true" />
             <span className="font-mono tracking-tight">
-              GYE · {liveCenter.lat.toFixed(4)}, {liveCenter.lng.toFixed(4)}
+              GPS · {liveCenter.lat.toFixed(4)}, {liveCenter.lng.toFixed(4)}
             </span>
           </div>
 
