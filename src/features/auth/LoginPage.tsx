@@ -5,7 +5,7 @@ import whiteLogo from '../../../assets/logo-laundry-white.png';
 import { Lock, Mail, ArrowRight, Sparkles, Leaf } from 'lucide-react';
 import { session, useSessionStatus } from '../../services/auth/session';
 import { btnPrimary, field } from '../../shared/ui/controls';
-import { washerTransition } from './washer/washerStore';
+import { WASHER_TIMING, useWasherPhase, washerTransition } from './washer/washerStore';
 
 // Misma regla que la API: 10 a 72 caracteres con letras y números.
 const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d).{10,72}$/;
@@ -23,6 +23,8 @@ const submitClass = `${btnPrimary} mt-4 w-full !py-3 text-xs sm:text-sm`;
 export const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const status = useSessionStatus();
+  const washerPhase = useWasherPhase();
+  const sunk = washerPhase === 'entering' || washerPhase === 'washing';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -31,9 +33,11 @@ export const LoginPage: React.FC = () => {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
+  // Con la lavadora en marcha, el dashboard no se monta hasta que la tarjeta terminó de entrar.
   useEffect(() => {
-    if (status === 'signed-in') navigate('/dashboard', { replace: true });
-  }, [status, navigate]);
+    if (status === 'signed-in' && washerPhase !== 'entering')
+      navigate('/dashboard', { replace: true });
+  }, [status, washerPhase, navigate]);
 
   const run = async (action: () => Promise<void>) => {
     setError('');
@@ -102,8 +106,18 @@ export const LoginPage: React.FC = () => {
 
       <motion.div
         initial={{ opacity: 0, y: 22, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        // Al enviar el login, la tarjeta se encoge en espiral hacia el centro: la puerta de la
+        // lavadora (overlay) la recibe. Si el acceso falla, vuelve a su sitio.
+        animate={
+          sunk
+            ? { opacity: 0, y: 0, scale: 0.06, rotate: 100, filter: 'blur(5px)' }
+            : { opacity: 1, y: 0, scale: 1, rotate: 0, filter: 'blur(0px)' }
+        }
+        transition={
+          sunk
+            ? { duration: WASHER_TIMING.enter / 1000, ease: [0.55, 0.05, 0.85, 0.35] }
+            : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+        }
         className="glow-border relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl shadow-[0_40px_100px_-20px_rgba(0,8,28,0.75)] md:flex-row"
       >
         {/* Panel de marca: vidrio oscuro con el recorrido de la operación. */}

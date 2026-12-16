@@ -47,8 +47,10 @@ export const WasherTransition: React.FC = () => {
         className="surface-deep grain absolute inset-0"
         initial={{ opacity: 0 }}
         animate={{ opacity: covering ? 1 : 0 }}
+        // Al entrar, el fondo llega un poco después para que se vea la tarjeta metiéndose.
         transition={{
-          duration: covering ? WASHER_TIMING.enter / 1000 : 0.7,
+          duration: covering ? WASHER_TIMING.enter / 1000 - 0.2 : 0.7,
+          delay: covering ? 0.2 : 0,
           ease: 'easeOut',
         }}
       />
