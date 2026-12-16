@@ -83,7 +83,7 @@ export const DashboardPage: React.FC = () => {
     : null;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" data-emerge-children>
       <PageHeader
         title="Dashboard operativo"
         subtitle="Monitoreo y seguimiento de operaciones"
@@ -117,7 +117,7 @@ export const DashboardPage: React.FC = () => {
         onRetry={() => void data.reload()}
       />
 
-      <div className="grid grid-cols-12 gap-5">
+      <div className="grid grid-cols-12 gap-5" data-emerge-children>
         <RequestsActivityChart summary={summary} onRetry={() => void data.reload()} />
         <OperationalFlowChart live={live} onRetry={() => void data.reload()} />
         <BranchCapacityList live={live} onRetry={() => void data.reload()} />

@@ -121,3 +121,10 @@
     opacity: 0.6;
   }
 }
+
+/* Durante la salida el espacio de trabajo queda por encima del overlay de la lavadora para que sus
+   bloques salgan por delante de ella. Se revela con clip-path (ver washerEmerge.ts). */
+.washer-emerging {
+  position: relative;
+  z-index: 210;
+}

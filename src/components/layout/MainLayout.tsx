@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { Suspense, useLayoutEffect, useRef } from 'react';
 import { useLocation, useOutlet } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { LoaderCircle } from 'lucide-react';
@@ -12,12 +12,22 @@ import {
 import { ToastContainer } from '../common/ToastContainer';
 import { PageTitleProvider } from '../../context/PageTitleContext';
 import { PageTransition } from '../ui/PageTransition';
+import { useWasherPhase } from '../../features/auth/washer/washerStore';
+import { playEmerge } from '../../features/auth/washer/washerEmerge';
 
 function Workspace() {
   const { collapsed, isLargeScreen, mobileOpen, openMobile } =
     useSidebarState();
   const location = useLocation();
   const outlet = useOutlet();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const washerPhase = useWasherPhase();
+  const emerging = washerPhase === 'exiting';
+
+  // Al salir de la lavadora, los bloques parten de su puerta (antes del primer pintado).
+  useLayoutEffect(() => {
+    if (emerging && rootRef.current) playEmerge(rootRef.current);
+  }, [emerging]);
 
   const margin = isLargeScreen
     ? collapsed
@@ -26,7 +36,7 @@ function Workspace() {
     : 0;
 
   return (
-    <div className="app-backdrop min-h-screen text-slate-900">
+    <div ref={rootRef} className={`app-backdrop min-h-screen text-slate-900${emerging ? ' washer-emerging' : ''}`}>
       <a
         href="#main-content"
         className="sidebar-focus sr-only fixed left-3 top-3 z-50 rounded-xl bg-white px-4 py-3 text-sm font-medium text-primary shadow-lg focus:not-sr-only"

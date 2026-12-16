@@ -25,7 +25,7 @@ export const WASHER_TIMING = {
   /** Tope de espera: si el dashboard aún no termina de cargar, sale con sus skeletons. */
   maxWash: 3000,
   reject: 650,
-  exit: 900,
+  exit: 1200,
 } as const;
 
 let phase: WasherPhase = 'idle';

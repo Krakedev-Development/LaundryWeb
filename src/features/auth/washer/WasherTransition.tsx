@@ -59,7 +59,8 @@ export const WasherTransition: React.FC = () => {
         aria-hidden="true"
         className="surface-deep grain absolute inset-0"
         initial={false}
-        animate={{ opacity: covering ? 1 : 0 }}
+        // En la salida el fondo se queda: el espacio de trabajo lo va cubriendo en círculo.
+        animate={{ opacity: phase === 'rejecting' || phase === 'cancelling' ? 0 : 1 }}
         transition={{ duration: 0.7, ease: 'easeOut' }}
       />
 
@@ -69,7 +70,7 @@ export const WasherTransition: React.FC = () => {
           covering
             ? { opacity: 1, scale: 1 }
             : phase === 'exiting'
-              ? { opacity: 0, scale: 1.25 }
+              ? { opacity: 1, scale: 1.1 }
               : { opacity: 0, scale: 0.9 }
         }
         transition={{ duration: WASHER_TIMING.exit / 1000, ease: EASE }}
