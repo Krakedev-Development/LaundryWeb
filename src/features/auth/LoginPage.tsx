@@ -6,6 +6,7 @@ import { Lock, Mail, ArrowRight, Sparkles, Leaf } from 'lucide-react';
 import { session, useSessionStatus } from '../../services/auth/session';
 import { btnPrimary, field } from '../../shared/ui/controls';
 import { WASHER_TIMING, useWasherPhase, washerTransition } from './washer/washerStore';
+import { WasherStage } from './washer/WasherStage';
 
 // Misma regla que la API: 10 a 72 caracteres con letras y números.
 const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d).{10,72}$/;
@@ -25,6 +26,9 @@ export const LoginPage: React.FC = () => {
   const status = useSessionStatus();
   const washerPhase = useWasherPhase();
   const sunk = washerPhase === 'entering' || washerPhase === 'washing';
+  // Retiro de la lavadora de entrada: solo si el rechazo llegó antes de que el overlay cubriera.
+  const retiring =
+    (washerPhase === 'rejecting' || washerPhase === 'cancelling') && !washerTransition.hasCovered();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -104,18 +108,59 @@ export const LoginPage: React.FC = () => {
         />
       </div>
 
+      {/* Lavadora de entrada: detrás de la tarjeta, que se encoge hacia su puerta. */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center"
+        initial={{ opacity: 0, scale: 0.6 }}
+        animate={
+          washerPhase === 'entering'
+            ? { opacity: [0, 0, 1, 1, 1, 1], scale: [0.6, 0.6, 1, 1, 1.07, 1] }
+            : washerPhase === 'washing'
+              ? { opacity: 1, scale: 1 }
+              : { opacity: 0, scale: retiring ? 0.9 : 0.6 }
+        }
+        transition={
+          washerPhase === 'entering'
+            ? { duration: WASHER_TIMING.enter / 1000, times: [0, 0.3, 0.5, 0.72, 0.88, 1], ease: 'easeOut' }
+            : { duration: washerPhase === 'washing' ? 0 : 0.4, ease: 'easeOut' }
+        }
+      >
+        <WasherStage
+          state={washerPhase === 'rejecting' ? 'rejected' : sunk ? 'washing' : 'idle'}
+          caption=""
+          captionLive={false}
+        />
+      </motion.div>
+
       <motion.div
         initial={{ opacity: 0, y: 22, scale: 0.97 }}
-        // Al enviar el login, la tarjeta se encoge en espiral hacia el centro: la puerta de la
-        // lavadora (overlay) la recibe. Si el acceso falla, vuelve a su sitio.
+        // Al enviar el login, la tarjeta se encoge en espiral y entra por la puerta de la lavadora
+        // (que está detrás, a su misma escala de pantalla). Se mantiene opaca hasta casi el final
+        // para verse entrar, no apagarse. Si el acceso falla, vuelve a su sitio.
         animate={
           sunk
-            ? { opacity: 0, y: 0, scale: 0.06, rotate: 100, filter: 'blur(5px)' }
-            : { opacity: 1, y: 0, scale: 1, rotate: 0, filter: 'blur(0px)' }
+            ? {
+                opacity: [1, 1, 0],
+                scale: [1, 0.3, 0.04],
+                rotate: [0, 60, 140],
+                y: [0, -6, -14],
+              }
+            : { opacity: 1, y: 0, scale: 1, rotate: 0 }
         }
         transition={
           sunk
-            ? { duration: WASHER_TIMING.enter / 1000, ease: [0.55, 0.05, 0.85, 0.35] }
+            ? {
+                duration: WASHER_TIMING.enter / 1000,
+                // Cae rápido a un tercio y se zambulle en la puerta (acelera hacia el final).
+                times: [0, 0.5, 1],
+                ease: ['easeOut', 'easeIn'],
+                opacity: {
+                  duration: WASHER_TIMING.enter / 1000,
+                  times: [0, 0.86, 1],
+                  ease: 'linear',
+                },
+              }
             : { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
         }
         className="glow-border relative z-10 flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl shadow-[0_40px_100px_-20px_rgba(0,8,28,0.75)] md:flex-row"

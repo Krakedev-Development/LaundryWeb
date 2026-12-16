@@ -32,6 +32,8 @@ let phase: WasherPhase = 'idle';
 let loginOk = false;
 let dashboardReady = false;
 let washStartedAt = 0;
+/** El overlay ya cubrió la pantalla (hubo lavado): decide qué capa retira la lavadora al cancelar. */
+let covered = false;
 let timers: ReturnType<typeof setTimeout>[] = [];
 const listeners = new Set<() => void>();
 
@@ -60,6 +62,7 @@ const reducedMotion = () =>
 function beginWashing() {
   if (phase !== 'entering') return;
   washStartedAt = Date.now();
+  covered = true;
   setPhase('washing');
   later(evaluateExit, WASHER_TIMING.minWash);
   later(evaluateExit, WASHER_TIMING.maxWash);
@@ -80,11 +83,13 @@ function reset() {
   clearTimers();
   loginOk = false;
   dashboardReady = false;
+  covered = false;
   setPhase('idle');
 }
 
 export const washerTransition = {
   getPhase: () => phase,
+  hasCovered: () => covered,
   subscribe(listener: () => void) {
     listeners.add(listener);
     return () => {
