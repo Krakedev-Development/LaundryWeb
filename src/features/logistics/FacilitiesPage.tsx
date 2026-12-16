@@ -1,6 +1,7 @@
 import '../../shared/ui/operations/operations.css';
 import { Dialog } from '../../shared/ui/Dialog';
 import { FacilityPinPreview } from './zones/FacilityPinPreview';
+import { getZonesCenter } from '../../components/maps/mapboxGeo';
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { ZonesPanel } from './zones/ZonesPanel';
@@ -56,8 +57,8 @@ export const FacilitiesPage: React.FC = () => {
   const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [address, setAddress] = useState('');
-  const [city, setCity] = useState('Guayaquil');
-  const [zone, setZone] = useState('Zona Norte & Centro');
+  const [city, setCity] = useState('');
+  const [zone, setZone] = useState('');
   const [capacityMaxKgDay, setCapacityMaxKgDay] = useState(0);
   const [phone, setPhone] = useState('');
   const [managerName, setManagerName] = useState('');
@@ -67,8 +68,8 @@ export const FacilitiesPage: React.FC = () => {
   const [days, setDays] = useState([1, 2, 3, 4, 5, 6]);
   const [open, setOpen] = useState('08:00'),
     [close, setClose] = useState('18:00');
-  const [lat, setLat] = useState(-2.1229),
-    [lng, setLng] = useState(-79.8682);
+  const [lat, setLat] = useState(0),
+    [lng, setLng] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -134,19 +135,24 @@ export const FacilitiesPage: React.FC = () => {
   );
 
   const handleOpenCreate = () => {
+    const defaultZone = zones[0];
+    const [centerLng, centerLat] = defaultZone
+      ? getZonesCenter([defaultZone])
+      : [0, 0];
+
     setEditingFacility(null);
-    setZoneId(undefined);
+    setZoneId(defaultZone?.id);
     setAllowsCustomerPickup(true);
     setDays([1, 2, 3, 4, 5, 6]);
     setOpen('08:00');
     setClose('18:00');
-    setLat(-2.1229);
-    setLng(-79.8682);
+    setLat(Number(centerLat.toFixed(6)));
+    setLng(Number(centerLng.toFixed(6)));
     setName('');
     setCode('');
     setAddress('');
-    setCity('Guayaquil');
-    setZone('Zona Norte & Centro');
+    setCity('');
+    setZone(defaultZone?.name ?? '');
     setCapacityMaxKgDay(0);
     setPhone('');
     setManagerName('');
