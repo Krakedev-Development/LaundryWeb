@@ -32,6 +32,7 @@ import {
 // Public page
 import { LoginPage } from './features/auth/LoginPage';
 import { session, useSessionStatus } from './services/auth/session';
+import { WasherPreview } from './features/auth/washer/WasherPreview';
 
 // Solo se monta el espacio de trabajo (y sus datos) con una sesión válida.
 function RequireSession() {
@@ -62,6 +63,7 @@ export default function App() {
         <Routes>
           {/* Public login */}
           <Route path="/login" element={<LoginPage />} />
+          {import.meta.env.DEV && <Route path="/__washer" element={<WasherPreview />} />}
 
           {/* Authenticated workspace layout */}
           <Route path="/" element={<RequireSession />}>
