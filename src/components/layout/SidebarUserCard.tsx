@@ -1,6 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { LogOut } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { requestGuardedNavigation } from '../../shared/navigation/pendingNavigation';
 
@@ -12,7 +11,6 @@ export function SidebarUserCard({
   onNavigate: () => void;
 }) {
   const { currentUser, logout } = useApp();
-  const navigate = useNavigate();
   const initials = currentUser.name
     .trim()
     .split(/\s+/)
@@ -67,9 +65,9 @@ export function SidebarUserCard({
         whileTap={{ scale: 0.94 }}
         onClick={() =>
           requestGuardedNavigation(() => {
+            // Al cerrarse la sesión (tras la animación), el guard de rutas lleva a /login.
             logout();
             onNavigate();
-            navigate('/login');
           })
         }
         className={`sidebar-focus flex shrink-0 cursor-pointer items-center justify-center rounded-xl text-sky-100 transition-colors hover:bg-white/10 hover:text-white ${compact ? 'size-10' : 'size-8'}`}
