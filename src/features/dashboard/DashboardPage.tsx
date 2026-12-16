@@ -12,6 +12,7 @@ import { OperationalSummary } from './OperationalSummary';
 import { RecentActivityList } from './RecentActivityList';
 import { RequestsActivityChart } from './RequestsActivityChart';
 import { useDashboardData } from './useDashboardData';
+import { washerTransition } from '../auth/washer/washerStore';
 
 // Pantalla de monitoreo: todo sale del servidor (/reports, /kyc, /incidents). No tiene
 // acciones propias; cada bloque enlaza al módulo que gestiona lo que muestra.
@@ -63,6 +64,10 @@ export const DashboardPage: React.FC = () => {
     (summary.loading && !summary.data) ||
     incidents.loading ||
     !!(kyc && kyc.loading && kyc.data === null);
+  // Avisa a la animación de acceso (lavadora) de que la primera carga ya terminó.
+  useEffect(() => {
+    if (!attentionLoading) washerTransition.markReady();
+  }, [attentionLoading]);
   const total = attentionTotal(items);
   const alertsStatus: AlertsStatus = attentionLoading
     ? 'loading'

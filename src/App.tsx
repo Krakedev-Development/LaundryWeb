@@ -33,6 +33,7 @@ import {
 import { LoginPage } from './features/auth/LoginPage';
 import { session, useSessionStatus } from './services/auth/session';
 import { WasherPreview } from './features/auth/washer/WasherPreview';
+import { WasherTransition } from './features/auth/washer/WasherTransition';
 
 // Solo se monta el espacio de trabajo (y sus datos) con una sesión válida.
 function RequireSession() {
@@ -60,6 +61,7 @@ export default function App() {
     // (menús, pestañas, modales): se quitan desplazamientos y escalas, quedan los fundidos.
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <WasherTransition />
         <Routes>
           {/* Public login */}
           <Route path="/login" element={<LoginPage />} />

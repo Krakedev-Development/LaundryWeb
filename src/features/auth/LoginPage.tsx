@@ -5,6 +5,7 @@ import whiteLogo from '../../../assets/logo-laundry-white.png';
 import { Lock, Mail, ArrowRight, Sparkles, Leaf } from 'lucide-react';
 import { session, useSessionStatus } from '../../services/auth/session';
 import { btnPrimary, field } from '../../shared/ui/controls';
+import { washerTransition } from './washer/washerStore';
 
 // Misma regla que la API: 10 a 72 caracteres con letras y números.
 const PASSWORD_RULE = /^(?=.*[A-Za-z])(?=.*\d).{10,72}$/;
@@ -50,7 +51,20 @@ export const LoginPage: React.FC = () => {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    void run(() => session.login(email.trim(), password));
+    // La lavadora cubre la espera: arranca al enviar, sin esperar la respuesta de la API.
+    const animated = washerTransition.start();
+    void run(async () => {
+      try {
+        await session.login(email.trim(), password);
+      } catch (err) {
+        if (animated) washerTransition.reject();
+        throw err;
+      }
+      if (!animated) return;
+      // Con contraseña temporal el acceso sigue en este formulario, no en el dashboard.
+      if (session.getStatus() === 'signed-in') washerTransition.succeed();
+      else washerTransition.cancel();
+    });
   };
 
   const handleChangePassword = (e: React.FormEvent) => {
