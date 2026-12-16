@@ -301,7 +301,7 @@ export function TopBar({
                         className={`sidebar-focus flex w-full cursor-pointer items-start gap-3 rounded-xl p-3 text-left transition-colors ${
                           unread
                             ? 'bg-sky-50/70 hover:bg-sky-50'
-                            : 'hover:bg-slate-50 opacity-75'
+                            : 'hover:bg-sky-50/70 opacity-75'
                         }`}
                       >
                         <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
@@ -331,7 +331,7 @@ export function TopBar({
                         navigate(path);
                         setShowNotifications(false);
                       }}
-                      className="sidebar-focus flex w-full cursor-pointer items-start gap-3 rounded-xl p-3 text-left transition-colors hover:bg-slate-50"
+                      className="sidebar-focus flex w-full cursor-pointer items-start gap-3 rounded-xl p-3 text-left transition-colors hover:bg-sky-50/70"
                     >
                       <span
                         className={`flex size-8 shrink-0 items-center justify-center rounded-xl ${tone}`}

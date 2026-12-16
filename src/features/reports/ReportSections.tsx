@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'motion/react';
 import {
   Bar,
   BarChart,
@@ -37,7 +38,7 @@ function Card({
   aside?: React.ReactNode;
 }) {
   return (
-    <section className="fintech-card space-y-4 p-6" aria-label={title}>
+    <section data-spotlight="" className="fintech-card rise-in space-y-4 p-6" aria-label={title}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold tracking-tight text-ink">{title}</h3>
@@ -52,7 +53,7 @@ function Card({
 
 function Stat({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
   return (
-    <div className="rounded-xl border border-slate-200/80 bg-slate-50/60 px-4 py-3">
+    <div className="rounded-2xl border border-sky-900/10 bg-gradient-to-br from-sky-50/80 to-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
       <p className="text-xs font-semibold text-slate-600">{label}</p>
       <p className="mt-1 text-lg font-bold tabular-nums text-ink">{value}</p>
       {hint && <p className="mt-0.5 text-[11px] text-subtle">{hint}</p>}
@@ -82,8 +83,13 @@ function BarRow({
           <strong className="text-ink">{display ?? count}</strong> ({share}%)
         </span>
       </div>
-      <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden>
-        <div className={`h-full rounded-full ${color}`} style={{ width: `${share}%` }} />
+      <div className="h-2.5 w-full overflow-hidden rounded-full bg-sky-100/80 shadow-[inset_0_1px_2px_rgba(10,31,68,0.1)]" aria-hidden>
+        <motion.div
+          className={`h-full rounded-full ${color}`}
+          initial={{ width: 0 }}
+          animate={{ width: `${share}%` }}
+          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+        />
       </div>
     </div>
   );
@@ -104,13 +110,13 @@ function ChartTooltip({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-2.5 text-xs shadow-lg">
+    <div className="rounded-xl border border-sky-900/10 bg-white/95 px-3.5 py-2.5 text-xs shadow-lg">
       <p className="mb-1.5 font-bold text-ink">{payload[0].payload?.title}</p>
       {payload.map((entry) => (
         <div key={entry.dataKey} className="flex items-center justify-between gap-4 tabular-nums">
           <span className="flex items-center gap-1.5 text-slate-600">
             <span
-              className={`size-2 rounded-full ${entry.dataKey === 'created' ? 'bg-primary' : 'bg-sky-500'}`}
+              className={`size-2 rounded-full ${entry.dataKey === 'created' ? 'bg-sky-600' : 'bg-lime-600'}`}
             />
             {entry.name}
           </span>
@@ -135,6 +141,16 @@ export function OperationsSection({ report }: Props) {
         <div className="h-56 w-full pt-2">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={series} margin={{ top: 8, right: 8, left: -24, bottom: 0 }} barGap={4}>
+              <defs>
+                <linearGradient id="report-created" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#1579E6" />
+                  <stop offset="100%" stopColor="#0D3E7C" />
+                </linearGradient>
+                <linearGradient id="report-delivered" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#8FCF6A" />
+                  <stop offset="100%" stopColor="#5B8F43" />
+                </linearGradient>
+              </defs>
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#DCE7F3" />
               <XAxis
                 dataKey="label"
@@ -149,18 +165,18 @@ export function OperationsSection({ report }: Props) {
                 tickLine={false}
                 tick={{ fill: '#55657F', fontSize: 11 }}
               />
-              <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(241, 245, 249, 0.7)' }} />
-              <Bar dataKey="created" name="Solicitudes creadas" fill="#136FD8" radius={[6, 6, 0, 0]} maxBarSize={22} />
-              <Bar dataKey="delivered" name="Entregas completadas" fill="#5B8F43" radius={[6, 6, 0, 0]} maxBarSize={22} />
+              <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(185, 222, 255, 0.3)' }} />
+              <Bar dataKey="created" name="Solicitudes creadas" fill="url(#report-created)" radius={[8, 8, 0, 0]} maxBarSize={22} animationDuration={900} />
+              <Bar dataKey="delivered" name="Entregas completadas" fill="url(#report-delivered)" radius={[8, 8, 0, 0]} maxBarSize={22} animationDuration={900} />
             </BarChart>
           </ResponsiveContainer>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-6 border-t border-slate-100 pt-3 text-xs">
           <span className="flex items-center gap-2 font-medium text-slate-700">
-            <span className="size-3 rounded-xs bg-primary" /> Solicitudes creadas ({orders.total})
+            <span className="size-3 rounded-full bg-gradient-to-b from-sky-600 to-primary" /> Solicitudes creadas ({orders.total})
           </span>
           <span className="flex items-center gap-2 font-medium text-slate-700">
-            <span className="size-3 rounded-xs bg-sky-400" /> Entregas completadas ({delivered})
+            <span className="size-3 rounded-full bg-gradient-to-b from-lime-400 to-lime-600" /> Entregas completadas ({delivered})
           </span>
         </div>
       </Card>
@@ -179,12 +195,12 @@ export function OperationsSection({ report }: Props) {
                 total={orders.total}
                 color={
                   stage === 'DELIVERED'
-                    ? 'bg-emerald-500'
+                    ? 'bg-gradient-to-r from-emerald-400 to-emerald-600'
                     : stage === 'CANCELLED'
-                      ? 'bg-slate-400'
+                      ? 'bg-gradient-to-r from-slate-300 to-slate-400'
                       : stage === 'HELD'
-                        ? 'bg-rose-500'
-                        : 'bg-primary'
+                        ? 'bg-gradient-to-r from-rose-400 to-rose-600'
+                        : 'bg-gradient-to-r from-sky-500 to-primary-bright'
                 }
               />
             ))}
@@ -203,7 +219,7 @@ export function OperationsSection({ report }: Props) {
                 label={MODE_SHORT_LABELS[mode] ?? mode}
                 count={count}
                 total={orders.total}
-                color="bg-sky-500"
+                color="bg-gradient-to-r from-sky-400 to-sky-600"
               />
             ))}
           </div>
@@ -265,8 +281,8 @@ function PunctualityCard({ title, data, overdue }: { title: string; data: Report
     >
       {data.completed ? (
         <div className="space-y-3.5">
-          <BarRow label="A tiempo" count={data.onTime} total={measured} color="bg-emerald-500" />
-          <BarRow label="Fuera de la franja" count={data.late} total={measured} color="bg-rose-500" />
+          <BarRow label="A tiempo" count={data.onTime} total={measured} color="bg-gradient-to-r from-emerald-400 to-emerald-600" />
+          <BarRow label="Fuera de la franja" count={data.late} total={measured} color="bg-gradient-to-r from-rose-400 to-rose-600" />
           {data.withoutSlot > 0 && (
             <p className="text-[11px] text-subtle">
               {data.withoutSlot} {data.withoutSlot === 1 ? 'tramo no tenía' : 'tramos no tenían'} franja
@@ -366,7 +382,7 @@ export function PlantSection({ report }: Props) {
                 label={`Severidad ${SEVERITY_LABELS[severity]?.toLowerCase() ?? severity}`}
                 count={count}
                 total={incidents.total}
-                color={severity === 'CRITICAL' || severity === 'HIGH' ? 'bg-rose-500' : 'bg-amber-400'}
+                color={severity === 'CRITICAL' || severity === 'HIGH' ? 'bg-gradient-to-r from-rose-400 to-rose-600' : 'bg-gradient-to-r from-amber-300 to-amber-500'}
               />
             ))}
           </div>
@@ -394,8 +410,8 @@ export function CustomersSection({ report }: Props) {
         </div>
         {c.active > 0 && (
           <div className="space-y-3.5">
-            <BarRow label="Primera solicitud" count={c.firstTime} total={c.active} color="bg-sky-500" />
-            <BarRow label="Recurrentes" count={c.returning} total={c.active} color="bg-primary" />
+            <BarRow label="Primera solicitud" count={c.firstTime} total={c.active} color="bg-gradient-to-r from-sky-400 to-sky-600" />
+            <BarRow label="Recurrentes" count={c.returning} total={c.active} color="bg-gradient-to-r from-sky-700 to-primary" />
           </div>
         )}
       </Card>

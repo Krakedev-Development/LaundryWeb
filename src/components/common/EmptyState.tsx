@@ -22,11 +22,11 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white/80 text-center ${
+      className={`flex flex-col items-center justify-center rounded-3xl border border-dashed border-sky-300/60 bg-gradient-to-b from-white/90 to-sky-50/50 text-center ${
         compact ? 'px-4 py-8' : 'px-6 py-14'
       }`}
     >
-      <div className="mb-3.5 flex size-12 items-center justify-center rounded-2xl border border-primary/10 bg-primary-soft text-primary shadow-2xs">
+      <div className="mb-3.5 capsule animate-float flex size-12 items-center justify-center rounded-full border border-sky-200 bg-gradient-to-b from-sky-50 to-sky-100 text-primary shadow-[0_8px_24px_-8px_rgba(21,121,230,0.5)]">
         {icon || <CheckCircle2 className="h-6 w-6 text-primary" />}
       </div>
       <h3 className="text-sm font-bold tracking-tight text-ink">{title}</h3>
@@ -38,7 +38,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           type="button"
           whileTap={{ scale: 0.98 }}
           onClick={action.onClick}
-          className="mt-4 inline-flex cursor-pointer items-center justify-center rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover"
+          className="btn-sheen mt-4 inline-flex cursor-pointer items-center justify-center rounded-full bg-gradient-to-b from-primary-bright to-primary px-5 py-2 text-xs font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_8px_20px_-8px_rgba(21,121,230,0.7)] transition-all hover:from-sky-600 hover:to-primary-hover"
         >
           {action.label}
         </motion.button>

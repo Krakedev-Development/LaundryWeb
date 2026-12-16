@@ -53,7 +53,7 @@ export function ScheduleToolbar({
             <button
               type="button"
               aria-label="Semana anterior"
-              className={`rounded-l-lg p-2 hover:bg-slate-50 ${focusRing}`}
+              className={`rounded-l-lg p-2 hover:bg-sky-50/70 ${focusRing}`}
               onClick={() => onWeek(addDays(week, -7))}
             >
               <ChevronLeft size={18} aria-hidden />
@@ -61,7 +61,7 @@ export function ScheduleToolbar({
             <button
               type="button"
               aria-label="Semana siguiente"
-              className={`rounded-r-lg border-l border-slate-200 p-2 hover:bg-slate-50 ${focusRing}`}
+              className={`rounded-r-lg border-l border-slate-200 p-2 hover:bg-sky-50/70 ${focusRing}`}
               onClick={() => onWeek(addDays(week, 7))}
             >
               <ChevronRight size={18} aria-hidden />

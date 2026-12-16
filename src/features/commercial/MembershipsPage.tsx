@@ -21,7 +21,7 @@ import {
 const field =
   'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-2 focus:outline-sky-700';
 const button =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F4C81] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A3660] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700';
+  'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-primary-bright to-primary px-4 py-2.5 text-sm font-semibold text-white hover:from-sky-600 hover:to-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700';
 const newPlan = (): MembershipPlan => ({
   id: crypto.randomUUID(),
   name: '',
@@ -94,7 +94,7 @@ export function MembershipsPage() {
     return (
       <p
         role="alert"
-        className="rounded-xl border border-slate-200 bg-white p-8 text-center"
+        className="rounded-xl border border-sky-900/10 bg-white p-8 text-center"
       >
         La gestión de membresías está disponible para el Administrador.
       </p>
@@ -261,7 +261,7 @@ export function MembershipsPage() {
         ) : visible.length ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-600">
+              <thead className="bg-gradient-to-b from-sky-50 to-white text-xs text-slate-600">
                 <tr>
                   <th className="px-5 py-3">Plan</th>
                   <th className="px-5 py-3">Precio por período</th>
@@ -275,7 +275,7 @@ export function MembershipsPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {pagination.rows.map((plan) => (
-                  <tr key={plan.id} className="hover:bg-slate-50">
+                  <tr key={plan.id} className="hover:bg-sky-50/70">
                     <td className="max-w-xs px-5 py-4">
                       <p className="font-semibold text-slate-900">
                         {plan.name}
@@ -312,7 +312,7 @@ export function MembershipsPage() {
                       <button
                         type="button"
                         onClick={() => void openSubscribers(plan)}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-[#0F4C81]"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold text-slate-700 hover:border-sky-300 hover:bg-sky-50 hover:text-primary"
                       >
                         <Users size={14} />
                         {plan.activeSubscribersCount ?? 0} activos
@@ -340,7 +340,7 @@ export function MembershipsPage() {
                       <button
                         aria-label={`Editar ${plan.name}`}
                         onClick={() => open(plan)}
-                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-[#0F4C81] hover:bg-sky-50"
+                        className="inline-flex items-center gap-2 rounded-lg px-3 py-2 font-semibold text-primary hover:bg-sky-50"
                       >
                         <Pencil size={15} />
                         Editar
@@ -354,7 +354,7 @@ export function MembershipsPage() {
           </div>
         ) : (
           <div className="px-6 py-16 text-center">
-            <CreditCard size={30} className="mx-auto text-[#0F4C81]" />
+            <CreditCard size={30} className="mx-auto text-primary" />
             <h2 className="mt-4 text-lg font-semibold">
               {plans.length
                 ? 'No hay planes con estos filtros'

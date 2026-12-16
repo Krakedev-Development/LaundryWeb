@@ -159,7 +159,7 @@ export function ChartLegend({
                 type="button"
                 aria-pressed={item.pressed !== false}
                 onClick={item.onToggle}
-                className={`inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:bg-slate-50 ${focusRing}`}
+                className={`inline-flex items-center gap-1.5 rounded-md px-1 py-0.5 hover:bg-sky-50/70 ${focusRing}`}
               >
                 {content}
               </button>

@@ -269,7 +269,7 @@ export function DispatchPage() {
                   'sidebar-focus block w-full cursor-pointer rounded-xl border p-4 text-left transition-all ' +
                   (o.id === order?.id
                     ? 'border-primary bg-primary-soft ring-1 ring-primary/15 shadow-xs'
-                    : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/80')
+                    : 'border-slate-200/80 bg-white hover:border-slate-300 hover:bg-sky-50/70')
                 }
                 aria-pressed={o.id === order?.id}
                 onClick={() => setOrderId(o.id)}

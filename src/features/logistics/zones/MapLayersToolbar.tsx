@@ -90,7 +90,7 @@ export function MapLayersToolbar({
               aria-pressed={theme === 'light'}
               className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                 theme === 'light'
-                  ? 'bg-white text-[#0F4C81] shadow-xs ring-1 ring-slate-200'
+                  ? 'bg-white text-primary shadow-xs ring-1 ring-slate-200'
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >

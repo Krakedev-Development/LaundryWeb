@@ -223,7 +223,7 @@ export function PromotionImageEditor({
               aria-label="Alejar"
               onClick={() => setZoom(crop.zoom - ZOOM_STEP)}
               disabled={crop.zoom <= MIN_ZOOM}
-              className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+              className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-sky-50/70 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
             >
               <Minus size={16} />
             </button>
@@ -242,7 +242,7 @@ export function PromotionImageEditor({
               aria-label="Acercar"
               onClick={() => setZoom(crop.zoom + ZOOM_STEP)}
               disabled={crop.zoom >= MAX_ZOOM}
-              className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
+              className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-sky-50/70 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`}
             >
               <Plus size={16} />
             </button>

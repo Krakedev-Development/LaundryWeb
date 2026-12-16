@@ -372,7 +372,7 @@ export const DeliveriesPage: React.FC = () => {
             <>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200/80">
+                  <thead className="bg-gradient-to-b from-sky-50 to-white text-slate-600 font-semibold border-b border-slate-200/80">
                     <tr>
                       <th className="py-3 px-4">Solicitud y cliente</th>
                       <th className="py-3 px-4">Horario</th>
@@ -389,7 +389,7 @@ export const DeliveriesPage: React.FC = () => {
                           key={ord.id}
                           onClick={() => setSelectedOrderId(ord.id)}
                           className={`cursor-pointer transition-colors ${
-                            isSelected ? 'bg-sky-50/70' : 'hover:bg-slate-50/70'
+                            isSelected ? 'bg-sky-50/70' : 'hover:bg-sky-50/70'
                           }`}
                         >
                           <td className="py-3.5 px-4">

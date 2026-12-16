@@ -54,11 +54,11 @@ export function DriverCandidateCard({
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.99 }}
       transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-      className={`group block cursor-pointer rounded-2xl border p-4 transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${selected ? 'border-primary bg-primary-soft ring-1 ring-primary/20 shadow-sm' : 'border-slate-200/90 bg-white shadow-[var(--shadow-card)] hover:border-primary/40 hover:bg-slate-50/70'}`}
+      className={`group block cursor-pointer rounded-2xl border p-4 transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${selected ? 'border-primary bg-primary-soft ring-1 ring-primary/20 shadow-sm' : 'border-slate-200/90 bg-white shadow-[var(--shadow-card)] hover:border-primary/40 hover:bg-sky-50/70'}`}
     >
       <div className="flex items-start gap-3">
         <span
-          className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-colors ${selected ? 'bg-primary text-white shadow-xs' : 'bg-slate-100 text-primary'}`}
+          className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-colors ${selected ? 'bg-gradient-to-b from-primary-bright to-primary text-white shadow-xs' : 'bg-slate-100 text-primary'}`}
         >
           <UserRound className="size-5" aria-hidden="true" />
         </span>

@@ -57,7 +57,7 @@ export function Dialog({
             aria-label="Cerrar"
             whileTap={{ scale: 0.94 }}
             onClick={onClose}
-            className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200/70 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 ${focusRing}`}
+            className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-sky-900/10 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 ${focusRing}`}
           >
             <X size={18} />
           </motion.button>

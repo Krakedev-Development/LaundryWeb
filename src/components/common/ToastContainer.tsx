@@ -33,12 +33,12 @@ export const ToastContainer: React.FC = () => {
 
       const borders = {
         success:
-          'border-emerald-200/90 bg-white/95 shadow-xl shadow-emerald-950/5 ring-1 ring-emerald-500/10',
+          'border-emerald-200/90 border-l-4 border-l-emerald-500 bg-white/90 shadow-[0_18px_40px_-14px_rgba(10,31,68,0.4)] ring-1 ring-emerald-500/10',
         error:
-          'border-rose-200/90 bg-white/95 shadow-xl shadow-rose-950/5 ring-1 ring-rose-500/10',
+          'border-rose-200/90 border-l-4 border-l-rose-500 bg-white/90 shadow-[0_18px_40px_-14px_rgba(10,31,68,0.4)] ring-1 ring-rose-500/10',
         warning:
-          'border-amber-200/90 bg-white/95 shadow-xl shadow-amber-950/5 ring-1 ring-amber-500/10',
-        info: 'border-sky-200/90 bg-white/95 shadow-xl shadow-sky-950/5 ring-1 ring-sky-500/10',
+          'border-amber-200/90 border-l-4 border-l-amber-500 bg-white/90 shadow-[0_18px_40px_-14px_rgba(10,31,68,0.4)] ring-1 ring-amber-500/10',
+        info: 'border-sky-200/90 border-l-4 border-l-sky-500 bg-white/90 shadow-[0_18px_40px_-14px_rgba(10,31,68,0.4)] ring-1 ring-sky-500/10',
       };
 
       sonnerToast.custom(

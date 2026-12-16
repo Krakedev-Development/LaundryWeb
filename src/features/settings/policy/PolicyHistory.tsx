@@ -48,7 +48,7 @@ export function PolicyHistory({
               <caption className="sr-only">
                 Historial de la política de negocio
               </caption>
-              <thead className="bg-slate-50 text-xs text-slate-500">
+              <thead className="bg-gradient-to-b from-sky-50 to-white text-xs text-slate-500">
                 <tr>
                   {[
                     'Versión',
@@ -97,7 +97,7 @@ export function PolicyHistory({
                       <button
                         type="button"
                         aria-label={`Ver detalle de versión ${p.version}`}
-                        className={`rounded-lg p-2 text-primary hover:bg-slate-50 ${focusRing}`}
+                        className={`rounded-lg p-2 text-primary hover:bg-sky-50/70 ${focusRing}`}
                         onClick={() => setSelected(p)}
                       >
                         <Eye size={17} aria-hidden />

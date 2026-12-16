@@ -4,7 +4,7 @@
     overflow-x: auto;
   }
   .ops-ui .ops-location-scroll:focus-visible {
-    outline: 2px solid #0284c7;
+    outline: 2px solid #1579e6;
     outline-offset: -2px;
   }
   .ops-ui .ops-location-table {
@@ -15,9 +15,9 @@
     font-size: 0.75rem;
   }
   .ops-ui .ops-location-table thead {
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #dce6f1;
     background: #f8fafccc;
-    color: #64748b;
+    color: #5f7089;
   }
   .ops-ui .ops-location-table th,
   .ops-ui .ops-location-table td {
@@ -30,7 +30,7 @@
     white-space: nowrap;
   }
   .ops-ui .ops-location-table tbody tr {
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #eaf1f8;
     transition: background 150ms;
   }
   .ops-ui .ops-location-table tbody tr:last-child {
@@ -48,7 +48,7 @@
   .ops-ui .ops-location-detail {
     min-width: 14rem;
     max-width: 24rem;
-    color: #64748b;
+    color: #5f7089;
     font-size: 0.6875rem;
     line-height: 1.65;
     overflow-wrap: anywhere;

@@ -125,7 +125,7 @@ export const OrderChatTab: React.FC<OrderChatTabProps> = ({
   };
 
   return (
-    <div className="detail-chat bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+    <div className="detail-chat bg-white rounded-xl border border-sky-900/10 overflow-hidden flex flex-col">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4 bg-slate-50/60">
         <div className="flex items-center gap-2.5">
           <div className="flex size-9 items-center justify-center rounded-xl bg-sky-50 text-sky-700 border border-sky-200/70">
@@ -145,7 +145,7 @@ export const OrderChatTab: React.FC<OrderChatTabProps> = ({
           type="button"
           onClick={() => void loadHistory()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-sky-900/10 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-sky-50/70 cursor-pointer disabled:opacity-50"
         >
           <RefreshCw
             className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -221,7 +221,7 @@ export const OrderChatTab: React.FC<OrderChatTabProps> = ({
                 <div
                   className={`max-w-[82%] rounded-2xl px-4 py-3 text-xs shadow-2xs border ${
                     mine
-                      ? 'bg-primary text-white border-primary'
+                      ? 'bg-gradient-to-b from-primary-bright to-primary text-white border-primary'
                       : 'bg-white text-slate-800 border-slate-200/80'
                   }`}
                 >
@@ -286,7 +286,7 @@ export const OrderChatTab: React.FC<OrderChatTabProps> = ({
           <button
             type="submit"
             disabled={sending || !draft.trim()}
-            className="inline-flex items-center gap-2 rounded-xl bg-primary hover:bg-primary-hover px-4 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-full btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover px-4 py-2.5 text-xs font-semibold text-white transition-colors cursor-pointer disabled:opacity-50"
           >
             <Send className="w-3.5 h-3.5" />
             <span>{sending ? 'Enviando...' : 'Enviar'}</span>

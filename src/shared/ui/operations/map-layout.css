@@ -5,7 +5,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 1rem 1.25rem;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #eaf1f8;
     background: #f8fafc80;
   }
   .ops-ui .ops-layer {
@@ -13,18 +13,18 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.75rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce6f1;
     border-radius: 0.625rem;
     background: white;
-    color: #64748b;
+    color: #5f7089;
     font-size: 0.6875rem;
     font-weight: 600;
     cursor: pointer;
   }
   .ops-ui .ops-layer:has(input:checked) {
-    background: #f0f6fc;
-    border-color: #dbeafe;
-    color: #0f4c81;
+    background: #eaf6ff;
+    border-color: #cfe6fb;
+    color: #0d3e7c;
   }
   .ops-ui .ops-layer > svg {
     width: 0.875rem;
@@ -45,13 +45,13 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.875rem 1.25rem;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #eaf1f8;
     background: #f8fafc80;
     font-size: 0.6875rem;
-    color: #64748b;
+    color: #5f7089;
   }
   .ops-ui .ops-zone-select:focus-visible {
-    outline: 2px solid #0284c7;
+    outline: 2px solid #1579e6;
     outline-offset: 2px;
   }
   .ops-ui .ops-map-legend {
@@ -60,10 +60,10 @@
     align-items: center;
     gap: 1rem;
     padding: 0.875rem 1.25rem;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #eaf1f8;
     background: #f8fafc80;
     font-size: 0.625rem;
-    color: #64748b;
+    color: #5f7089;
   }
   @media (min-width: 640px) {
     .ops-ui .ops-driver-select {
@@ -76,7 +76,7 @@
     }
     .ops-ui .ops-zone-sidebar {
       border-bottom: 0;
-      border-right: 1px solid #e2e8f0;
+      border-right: 1px solid #dce6f1;
     }
   }
 }

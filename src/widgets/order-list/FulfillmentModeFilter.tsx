@@ -17,7 +17,7 @@ export function FulfillmentModeFilter({
         id="fulfillment-mode"
         value={mode}
         onChange={(e) => setMode(e.target.value)}
-        className="rounded-xl border border-slate-200/90 bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-2xs transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+        className="rounded-xl border border-sky-900/10 bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-[var(--shadow-card)] transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
       >
         <option value="ALL">Todas las modalidades</option>
         {Object.entries(MODE_LABELS).map(([value, label]) => (

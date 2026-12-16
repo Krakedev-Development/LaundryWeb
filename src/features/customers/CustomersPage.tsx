@@ -325,7 +325,7 @@ export const CustomersPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por nombre, documento, correo o teléfono..."
-              className="w-full text-xs pl-10 pr-4 py-2.5 bg-slate-50/70 border border-slate-200/90 rounded-xl focus:outline-none focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15 transition-all"
+              className="w-full text-xs pl-10 pr-4 py-2.5 bg-slate-50/70 border border-sky-900/10 rounded-xl focus:outline-none focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15 transition-all"
             />
           </div>
 
@@ -360,7 +360,7 @@ export const CustomersPage: React.FC = () => {
         {/* Customers Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-50/80 text-slate-600 font-semibold border-b border-slate-200/80">
+            <thead className="bg-gradient-to-b from-sky-50 to-white text-slate-600 font-semibold border-b border-slate-200/80">
               <tr>
                 <th className="py-3.5 px-4">Cliente</th>
                 <th className="py-3.5 px-4">Documento</th>
@@ -380,7 +380,7 @@ export const CustomersPage: React.FC = () => {
                   className="hover:bg-sky-50/40 cursor-pointer transition-colors group"
                 >
                   <td className="py-3.5 px-4 whitespace-nowrap">
-                    <span className="font-bold text-slate-900 group-hover:text-[#0F4C81] transition-colors block">
+                    <span className="font-bold text-slate-900 group-hover:text-primary transition-colors block">
                       {cust.fullName}
                     </span>
                     <span className="text-[11px] text-slate-400 font-mono">
@@ -583,11 +583,11 @@ export const CustomersPage: React.FC = () => {
                     <div
                       key={ord.id}
                       onClick={() => navigate(`/operations/orders/${ord.id}`)}
-                      className="p-3 rounded-xl border border-slate-200 hover:border-[#143F73] transition-colors cursor-pointer flex items-center justify-between"
+                      className="p-3 rounded-xl border border-slate-200 hover:border-sky-500 transition-colors cursor-pointer flex items-center justify-between"
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-bold text-[#143F73] font-mono">
+                          <span className="font-bold text-primary font-mono">
                             {ord.id}
                           </span>
                           <span className="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 text-slate-700">
@@ -617,7 +617,7 @@ export const CustomersPage: React.FC = () => {
                   {currentUser.role === 'ADMIN' && (
                     <button
                       onClick={() => setIsAdjustingPoints(true)}
-                      className="text-[11px] font-bold text-[#143F73] bg-[#E8EEF5] hover:bg-[#d8e3ef] px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1"
+                      className="text-[11px] font-bold text-primary bg-sky-50 hover:bg-sky-100 px-2.5 py-1 rounded-lg transition-colors flex items-center gap-1"
                     >
                       <Plus className="w-3 h-3" />
                       Ajuste Manual
@@ -630,7 +630,7 @@ export const CustomersPage: React.FC = () => {
                     onSubmit={handleAdjustPointsSubmit}
                     className="p-3.5 bg-blue-50/70 rounded-xl border border-blue-200 space-y-2"
                   >
-                    <span className="font-bold text-[#143F73] block">
+                    <span className="font-bold text-primary block">
                       Ajuste Administrativo de Puntos (Regla #39)
                     </span>
                     <div className="grid grid-cols-2 gap-2">
@@ -671,7 +671,7 @@ export const CustomersPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={adjustSaving}
-                        className="px-3 py-1.5 bg-[#0F4C81] hover:bg-[#0A3660] disabled:opacity-50 text-white font-bold rounded-lg text-xs cursor-pointer"
+                        className="btn-sheen px-3 py-1.5 bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover disabled:opacity-50 text-white font-bold rounded-full text-xs cursor-pointer"
                       >
                         {adjustSaving ? 'Guardando...' : 'Guardar Ajuste'}
                       </button>
@@ -685,7 +685,7 @@ export const CustomersPage: React.FC = () => {
                   </p>
                 )}
 
-                <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden bg-white">
+                <div className="divide-y divide-slate-100 border border-sky-900/10 rounded-xl overflow-hidden bg-white">
                   {ledgerLoading ? (
                     <p className="text-slate-400 italic p-4 text-center">
                       Cargando movimientos de puntos...
@@ -733,7 +733,7 @@ export const CustomersPage: React.FC = () => {
                   </span>
                   <p className="text-slate-700">
                     Plan:{' '}
-                    <span className="font-semibold text-[#0F4C81]">
+                    <span className="font-semibold text-primary">
                       {selectedCustomer.membership ?? 'Sin membresía'}
                     </span>
                   </p>
@@ -751,7 +751,7 @@ export const CustomersPage: React.FC = () => {
                 {currentUser.role === 'ADMIN' && (
                   <form
                     onSubmit={handleAssignMembership}
-                    className="p-3.5 rounded-xl border border-slate-200 bg-white space-y-3"
+                    className="p-3.5 rounded-xl border border-sky-900/10 bg-white space-y-3"
                   >
                     <span className="font-bold text-slate-900 block">
                       Gestión Administrativa de Membresía
@@ -763,7 +763,7 @@ export const CustomersPage: React.FC = () => {
                       <select
                         value={selectedPlanId}
                         onChange={(e) => setSelectedPlanId(e.target.value)}
-                        className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                        className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
                       >
                         <option value="">Sin membresía (cancelar actual)</option>
                         {membershipPlans.map((p) => (
@@ -783,14 +783,14 @@ export const CustomersPage: React.FC = () => {
                         value={membershipReason}
                         onChange={(e) => setMembershipReason(e.target.value)}
                         placeholder="Ej.: Cortesía comercial o cambio de plan"
-                        className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                        className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
                       />
                     </div>
                     <div className="flex justify-end">
                       <button
                         type="submit"
                         disabled={savingMembership}
-                        className="px-4 py-2 bg-[#0F4C81] hover:bg-[#0A3660] disabled:opacity-50 text-white font-semibold rounded-lg text-xs cursor-pointer"
+                        className="btn-sheen px-4 py-2 bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover disabled:opacity-50 text-white font-semibold rounded-full text-xs cursor-pointer"
                       >
                         {savingMembership ? 'Guardando...' : 'Guardar membresía'}
                       </button>

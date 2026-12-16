@@ -458,7 +458,7 @@ export const RewardsPage: React.FC = () => {
 
       {/* Tab 2: Reglas de acumulación */}
       {activeTab === 'RULES' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-5">
+        <div className="bg-white rounded-2xl border border-sky-900/10 p-7 shadow-[0_1px_3px_rgba(0,0,0,0.03)] space-y-5">
           <h3 className="text-sm font-bold text-slate-900">
             Reglas de Acumulación y Equivalencias de Puntos Clean & Fresh
           </h3>
@@ -489,7 +489,7 @@ export const RewardsPage: React.FC = () => {
           <div>
             <Link
               to="/settings"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0F4C81] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0A3660]"
+              className="btn-sheen inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-primary-bright to-primary px-4 py-2 text-xs font-semibold text-white hover:from-sky-600 hover:to-primary-hover"
             >
               Configurar tasa en Política de Negocio
             </Link>
@@ -499,7 +499,7 @@ export const RewardsPage: React.FC = () => {
 
       {/* Tab 3: Solicitudes de Canje (servidor) */}
       {activeTab === 'REDEMPTIONS' && (
-        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden">
+        <div className="bg-white rounded-2xl border border-sky-900/10 shadow-[0_1px_3px_rgba(0,0,0,0.03)] overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <div>
               <h3 className="text-sm font-bold text-slate-900">Canjes del servidor</h3>
@@ -512,7 +512,7 @@ export const RewardsPage: React.FC = () => {
               type="button"
               onClick={() => void loadRedemptions()}
               disabled={redemptionState === 'loading'}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-sky-50/70 disabled:opacity-50 cursor-pointer"
             >
               <RefreshCw
                 size={14}
@@ -534,7 +534,7 @@ export const RewardsPage: React.FC = () => {
               <p className="mt-1">{redemptionError}</p>
               <button
                 type="button"
-                className="mt-3 rounded-xl bg-[#0F4C81] px-4 py-2 text-xs font-bold text-white cursor-pointer"
+                className="mt-3 rounded-full bg-gradient-to-b from-primary-bright to-primary px-4 py-2 text-xs font-bold text-white cursor-pointer"
                 onClick={() => void loadRedemptions()}
               >
                 Reintentar
@@ -552,7 +552,7 @@ export const RewardsPage: React.FC = () => {
             <>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50/80 text-slate-600 font-semibold border-b border-slate-200/80">
+                  <thead className="bg-gradient-to-b from-sky-50 to-white text-slate-600 font-semibold border-b border-slate-200/80">
                     <tr>
                       <th className="py-3.5 px-4">Cliente</th>
                       <th className="py-3.5 px-4">Recompensa</th>
@@ -564,7 +564,7 @@ export const RewardsPage: React.FC = () => {
                   </thead>
                   <tbody className="divide-y divide-slate-100">
                     {redemptionPages.rows.map((red) => (
-                      <tr key={red.id} className="hover:bg-slate-50/70 transition-colors">
+                      <tr key={red.id} className="hover:bg-sky-50/70 transition-colors">
                         <td className="py-3.5 px-4 font-bold text-slate-900">
                           {red.customerName}
                         </td>
@@ -679,7 +679,7 @@ export const RewardsPage: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ej: Lavado de Edredón Gratis"
-                className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
               />
             </div>
 
@@ -692,7 +692,7 @@ export const RewardsPage: React.FC = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Condiciones de aplicación para el cliente..."
-                className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
               />
             </div>
 
@@ -708,7 +708,7 @@ export const RewardsPage: React.FC = () => {
                   aria-label="Costo en puntos"
                   value={pointsCost}
                   onChange={(e) => setPointsCost(parseInt(e.target.value) || 0)}
-                  className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs font-mono"
+                  className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs font-mono"
                 />
               </div>
               <div>
@@ -721,7 +721,7 @@ export const RewardsPage: React.FC = () => {
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   placeholder="Ej: Descuentos, Billetera, Productos"
-                  className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                  className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
                 />
               </div>
             </div>
@@ -735,7 +735,7 @@ export const RewardsPage: React.FC = () => {
                 onChange={(e) =>
                   setFulfillmentType(e.target.value as RewardFulfillmentType)
                 }
-                className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
               >
                 <option value="NONE">Entrega operativa / física manual</option>
                 <option value="WALLET_CREDIT">Crédito automático en billetera</option>
@@ -757,7 +757,7 @@ export const RewardsPage: React.FC = () => {
                   onChange={(e) =>
                     setWalletCreditAmount(parseFloat(e.target.value) || 0)
                   }
-                  className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs font-mono"
+                  className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs font-mono"
                 />
               </div>
             )}
@@ -836,7 +836,7 @@ export const RewardsPage: React.FC = () => {
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as Reward['status'])}
-                  className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                  className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
                 >
                   <option value="ACTIVE">Activa</option>
                   <option value="INACTIVE">Inactiva</option>
@@ -854,7 +854,7 @@ export const RewardsPage: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#0F4C81] hover:bg-[#0A3660] text-white font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="btn-sheen px-5 py-2.5 bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover text-white font-bold rounded-full shadow-xs transition-colors cursor-pointer"
               >
                 {editingReward ? 'Guardar Cambios' : 'Crear Recompensa'}
               </button>

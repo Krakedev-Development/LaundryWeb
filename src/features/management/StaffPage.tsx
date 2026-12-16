@@ -37,7 +37,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 const field =
   'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-2 focus:outline-sky-700';
 const button =
-  'inline-flex items-center justify-center gap-2 rounded-xl bg-[#0F4C81] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0A3660] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700';
+  'inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-b from-primary-bright to-primary px-4 py-2.5 text-sm font-semibold text-white hover:from-sky-600 hover:to-primary-hover disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700';
 const danger =
   'inline-flex items-center justify-center gap-2 rounded-xl bg-rose-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-800 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700';
 const ghost =
@@ -130,7 +130,7 @@ export function StaffPage() {
 
   if (!isAdmin)
     return (
-      <p role="alert" className="rounded-xl border border-slate-200 bg-white p-8 text-center">
+      <p role="alert" className="rounded-xl border border-sky-900/10 bg-white p-8 text-center">
         La gestión de personal está disponible para el Administrador.
       </p>
     );
@@ -210,7 +210,7 @@ export function StaffPage() {
             <Search size={16} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               aria-label="Buscar supervisores"
-              className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-3.5 text-sm text-ink placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-xl border border-sky-900/10 bg-slate-50/70 py-2.5 pl-10 pr-3.5 text-sm text-ink placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15"
               placeholder="Buscar por nombre, correo, teléfono o sede"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -258,7 +258,7 @@ export function StaffPage() {
         ) : visible.length ? (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-slate-50 text-xs text-slate-600">
+              <thead className="bg-gradient-to-b from-sky-50 to-white text-xs text-slate-600">
                 <tr>
                   <th className="px-5 py-3">Supervisor</th>
                   <th className="px-5 py-3">Sede</th>
@@ -270,7 +270,7 @@ export function StaffPage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {pagination.rows.map((m) => (
-                  <tr key={m.id} className="hover:bg-slate-50">
+                  <tr key={m.id} className="hover:bg-sky-50/70">
                     <td className="px-5 py-4">
                       <p className="font-semibold text-slate-900">{m.name}</p>
                       <p className="text-xs text-slate-600">{m.email}</p>
@@ -312,7 +312,7 @@ export function StaffPage() {
                         ) : (
                           <>
                             <button
-                              className={`${ghost} text-[#0F4C81]`}
+                              className={`${ghost} text-primary`}
                               aria-label={`Restablecer contraseña de ${m.name}`}
                               onClick={() => openPending({ kind: 'reset', member: m })}
                             >
@@ -339,7 +339,7 @@ export function StaffPage() {
           </div>
         ) : (
           <div className="px-6 py-16 text-center">
-            <Users size={30} className="mx-auto text-[#0F4C81]" />
+            <Users size={30} className="mx-auto text-primary" />
             <h2 className="mt-4 text-lg font-semibold">
               {supervisors.length ? 'No hay supervisores con estos filtros' : 'Aún no hay supervisores'}
             </h2>

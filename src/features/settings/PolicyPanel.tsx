@@ -86,7 +86,7 @@ export function PolicyPanel() {
   return (
     <section
       aria-label="Políticas globales del sistema"
-      className="min-w-0 rounded-xl border border-slate-200 bg-white"
+      className="min-w-0 rounded-xl border border-sky-900/10 bg-white"
     >
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:px-6">
         <div>
@@ -156,7 +156,7 @@ export function PolicyPanel() {
                   aria-current={category === c.id ? 'page' : undefined}
                   disabled={model.busy}
                   onClick={() => setCategory(c.id)}
-                  className={`flex w-full items-start gap-2.5 rounded-lg px-3 py-3 text-left text-[13px] leading-5 transition-colors ${category === c.id ? 'bg-primary-soft font-semibold text-primary' : 'text-slate-600 hover:bg-slate-50'} disabled:opacity-50 ${focusRing}`}
+                  className={`flex w-full items-start gap-2.5 rounded-lg px-3 py-3 text-left text-[13px] leading-5 transition-colors ${category === c.id ? 'bg-primary-soft font-semibold text-primary' : 'text-slate-600 hover:bg-sky-50/70'} disabled:opacity-50 ${focusRing}`}
                 >
                   <Icon size={17} className="mt-0.5 shrink-0" aria-hidden />
                   <span className="min-w-0 flex-1">
@@ -184,7 +184,7 @@ export function PolicyPanel() {
                 aria-current={category === 'history' ? 'page' : undefined}
                 disabled={model.busy}
                 onClick={() => setCategory('history')}
-                className={`flex w-full items-start gap-2.5 rounded-lg px-3 py-3 text-left text-[13px] leading-5 ${category === 'history' ? 'bg-primary-soft font-semibold text-primary' : 'text-slate-600 hover:bg-slate-50'} ${focusRing}`}
+                className={`flex w-full items-start gap-2.5 rounded-lg px-3 py-3 text-left text-[13px] leading-5 ${category === 'history' ? 'bg-primary-soft font-semibold text-primary' : 'text-slate-600 hover:bg-sky-50/70'} ${focusRing}`}
               >
                 <History size={17} className="mt-0.5 shrink-0" aria-hidden />
                 Historial de versiones

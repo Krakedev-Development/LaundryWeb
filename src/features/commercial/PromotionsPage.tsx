@@ -189,7 +189,7 @@ export const PromotionsPage: React.FC = () => {
           <>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-50/80 text-slate-600 font-semibold border-b border-slate-200/80">
+                <thead className="bg-gradient-to-b from-sky-50 to-white text-slate-600 font-semibold border-b border-slate-200/80">
                   <tr>
                     <th className="py-3.5 px-4">Campaña / Promoción</th>
                     <th className="py-3.5 px-4">Código Cupón</th>
@@ -204,7 +204,7 @@ export const PromotionsPage: React.FC = () => {
                   {pagination.rows.map((promo) => (
                     <tr
                       key={promo.id}
-                      className="hover:bg-slate-50/70 transition-colors"
+                      className="hover:bg-sky-50/70 transition-colors"
                     >
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">

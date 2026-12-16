@@ -46,13 +46,13 @@ function buildZonePopupHtml(
     ? '<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#ECFDF5;color:#047857;font-weight:700;font-size:11px;">Activa</span>'
     : '<span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#B45309;font-weight:700;font-size:11px;">Inactiva</span>';
   const metricsBlock = metrics
-    ? `<div style="margin-top:8px;padding-top:6px;border-top:1px solid #E2E8F0;font-size:12px;color:#334155;display:grid;gap:3px;">
+    ? `<div style="margin-top:8px;padding-top:6px;border-top:1px solid #DCE6F1;font-size:12px;color:#33435C;display:grid;gap:3px;">
         <div>Sedes activas: <strong>${metrics.activeFacilities}/${metrics.totalFacilities}</strong></div>
         <div>Choferes online: <strong>${metrics.onlineDrivers}</strong> (${metrics.availableDrivers} libres)</div>
         <div>Pedidos activos: <strong>${metrics.activeOrders}</strong> (${metrics.activePickups} rec. / ${metrics.activeDeliveries} ent.)</div>
       </div>`
     : '';
-  return `<div style="font-family:system-ui,-apple-system,sans-serif;min-width:170px;color:#0F172A;">
+  return `<div style="font-family:system-ui,-apple-system,sans-serif;min-width:170px;color:#0F1D38;">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
       <strong style="font-size:13px;">${escapeHtml(name)}</strong>
       ${badge}
@@ -63,14 +63,14 @@ function buildZonePopupHtml(
 
 function markerColorsFor(point: MapPoint): { bg: string; ring: string; tag: string } {
   if (point.kind === 'facility') {
-    return { bg: '#0F4C81', ring: '#BAE6FD', tag: 'Sede' };
+    return { bg: '#0D3E7C', ring: '#B9DEFF', tag: 'Sede' };
   }
   if (point.kind === 'driver') {
     if (point.stale || point.status === 'OFFLINE') {
-      return { bg: '#64748B', ring: '#CBD5E1', tag: 'Chofer' };
+      return { bg: '#5F7089', ring: '#C3D1E2', tag: 'Chofer' };
     }
     if (point.status === 'ON_SERVICE') {
-      return { bg: '#0284C7', ring: '#7DD3FC', tag: 'En servicio' };
+      return { bg: '#1579E6', ring: '#8CC8FC', tag: 'En servicio' };
     }
     if (point.status === 'BREAK') {
       return { bg: '#D97706', ring: '#FDE68A', tag: 'En pausa' };
@@ -78,7 +78,7 @@ function markerColorsFor(point: MapPoint): { bg: string; ring: string; tag: stri
     return { bg: '#16A34A', ring: '#BBF7D0', tag: 'Disponible' };
   }
   if (point.kind === 'pickup') {
-    return { bg: '#0EA5E9', ring: '#BAE6FD', tag: 'Recogida' };
+    return { bg: '#3592F0', ring: '#B9DEFF', tag: 'Recogida' };
   }
   if (point.kind === 'delivery') {
     return { bg: '#10B981', ring: '#A7F3D0', tag: 'Entrega' };
@@ -192,10 +192,10 @@ export function MapboxZoneMap({
             'fill-color': [
               'case',
               ['==', ['get', 'selected'], true],
-              '#0284C7',
+              '#1579E6',
               ['==', ['get', 'active'], true],
-              '#0EA5E9',
-              '#94A3B8',
+              '#3592F0',
+              '#8496AF',
             ],
             'fill-opacity': [
               'case',
@@ -217,10 +217,10 @@ export function MapboxZoneMap({
             'line-color': [
               'case',
               ['==', ['get', 'selected'], true],
-              '#0F4C81',
+              '#0D3E7C',
               ['==', ['get', 'active'], true],
-              '#0284C7',
-              '#64748B',
+              '#1579E6',
+              '#5F7089',
             ],
             'line-width': ['case', ['==', ['get', 'selected'], true], 3, 2],
           },
@@ -415,10 +415,10 @@ export function MapboxZoneMap({
         onSelectRef.current?.(point.id, point.kind);
       });
       const { tag } = markerColorsFor(point);
-      const popupHtml = `<div style="font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#0F172A;">
-        <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#64748B;">${escapeHtml(tag)}</div>
+      const popupHtml = `<div style="font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#0F1D38;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#5F7089;">${escapeHtml(tag)}</div>
         <strong style="font-size:13px;">${escapeHtml(point.label)}</strong>
-        ${point.detail ? `<div style="color:#475569;margin-top:2px;">${escapeHtml(point.detail)}</div>` : ''}
+        ${point.detail ? `<div style="color:#475873;margin-top:2px;">${escapeHtml(point.detail)}</div>` : ''}
       </div>`;
       const marker = new mapboxgl.Marker({ element: el, anchor: 'center' })
         .setLngLat([point.coordinates.lng, point.coordinates.lat])
@@ -470,7 +470,7 @@ export function MapboxZoneMap({
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+      className="relative w-full overflow-hidden rounded-2xl border border-sky-900/15 bg-sky-50 shadow-[0_18px_40px_-20px_rgba(10,31,68,0.45)]"
       style={{ height }}
     >
       <div
@@ -482,7 +482,7 @@ export function MapboxZoneMap({
         type="button"
         onClick={fitToZones}
         title="Ajustar vista a las zonas"
-        className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs hover:bg-slate-50 cursor-pointer"
+        className="absolute bottom-3 right-3 z-10 flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-xs hover:bg-sky-50/70 cursor-pointer"
       >
         <LocateFixed className="h-3.5 w-3.5 text-sky-600" />
         <span>Centrar</span>
