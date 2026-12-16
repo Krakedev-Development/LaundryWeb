@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { focusRing } from '../../shared/ui/controls';
 
@@ -21,17 +22,21 @@ export function DashboardSection({
   return (
     <section
       aria-label={title}
-      className={`col-span-12 flex h-full flex-col rounded-xl border border-line bg-white p-5 sm:p-6 ${className}`}
+      data-spotlight=""
+      className={`fintech-card rise-in col-span-12 flex h-full flex-col p-5 sm:p-6 ${className}`}
     >
       <header className="mb-4 flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-base font-bold tracking-tight text-ink">{title}</h2>
+          <h2 className="flex items-center gap-2 text-base font-bold tracking-tight text-ink">
+            <span aria-hidden className="h-4 w-1 rounded-full bg-gradient-to-b from-brand-lime to-sky-500" />
+            {title}
+          </h2>
           {description && <p className="mt-0.5 text-[13px] text-subtle">{description}</p>}
         </div>
         {action && (
           <Link
             to={action.to}
-            className={`shrink-0 rounded-md px-1 text-[13px] font-semibold text-primary hover:underline ${focusRing}`}
+            className={`shrink-0 rounded-full border border-sky-900/10 bg-sky-50 px-3 py-1 text-[13px] font-semibold text-primary transition-colors hover:border-sky-500/40 hover:bg-sky-100 ${focusRing}`}
           >
             {action.label}
           </Link>
@@ -43,7 +48,7 @@ export function DashboardSection({
 }
 
 export const ChartEmptyState = ({ children }: { children: React.ReactNode }) => (
-  <p className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-line px-4 py-8 text-center text-[13px] text-subtle">
+  <p className="flex flex-1 items-center justify-center rounded-2xl border border-dashed border-sky-300/60 bg-sky-50/40 px-4 py-8 text-center text-[13px] text-subtle">
     {children}
   </p>
 );
@@ -69,7 +74,7 @@ export function SectionError({ message, onRetry }: { message: string; onRetry: (
   );
 }
 
-const pulse = 'animate-pulse motion-reduce:animate-none rounded bg-slate-100';
+const pulse = 'skeleton-shimmer rounded-lg';
 
 /** Bloques grises con la forma del contenido final: evita saltos al cargar. */
 export const Skeleton = ({ className = '' }: { className?: string }) => (
@@ -90,9 +95,9 @@ export function SectionSkeleton({ rows = 3 }: { rows?: number }) {
 }
 
 export const UTILIZATION_COLORS = {
-  normal: 'bg-primary',
-  high: 'bg-amber-500',
-  over: 'bg-rose-600',
+  normal: 'bg-gradient-to-r from-sky-500 to-primary-bright shadow-[0_0_12px_-2px_rgba(21,121,230,0.65)]',
+  high: 'bg-gradient-to-r from-amber-400 to-amber-500 shadow-[0_0_12px_-2px_rgba(245,158,11,0.6)]',
+  over: 'bg-gradient-to-r from-rose-500 to-rose-600 shadow-[0_0_12px_-2px_rgba(225,29,72,0.6)]',
 } as const;
 
 /** Barra de progreso simple. El valor también se dice con texto: el color no es el único canal. */
@@ -114,9 +119,14 @@ export function UtilizationBar({
       aria-valuemax={100}
       aria-valuenow={Math.min(100, Math.max(0, percent))}
       aria-valuetext={`${percent}%`}
-      className="h-2 w-full overflow-hidden rounded-full bg-slate-100"
+      className="h-2.5 w-full overflow-hidden rounded-full bg-sky-100/80 shadow-[inset_0_1px_2px_rgba(10,31,68,0.1)]"
     >
-      <div className={`h-full rounded-full ${UTILIZATION_COLORS[tone]}`} style={{ width: `${width}%` }} />
+      <motion.div
+        className={`h-full rounded-full ${UTILIZATION_COLORS[tone]}`}
+        initial={{ width: 0 }}
+        animate={{ width: `${width}%` }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+      />
     </div>
   );
 }

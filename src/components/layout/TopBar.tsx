@@ -200,7 +200,7 @@ export function TopBar({
   const totalBadgeCount = serverUnread + notices.length;
 
   return (
-    <header className="fintech-glass sticky top-0 z-20 flex h-24 shrink-0 items-center justify-between gap-3 border-b border-slate-200/75 px-4 sm:px-6 lg:px-8 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+    <header className="glass sticky top-0 z-20 flex h-24 shrink-0 items-center justify-between gap-3 border-b border-sky-900/10 px-4 shadow-[0_10px_30px_-20px_rgba(13,62,124,0.45)] after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-gradient-to-r after:from-transparent after:via-sky-400/70 after:to-transparent sm:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
         <motion.button
           type="button"
@@ -221,7 +221,7 @@ export function TopBar({
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className="min-w-0"
           >
-            <h1 className="truncate text-xl font-bold leading-tight tracking-tight text-ink sm:text-2xl lg:text-[1.65rem]">
+            <h1 className="text-gradient-brand truncate pb-0.5 text-xl font-extrabold leading-tight tracking-tight sm:text-2xl lg:text-[1.65rem]">
               {pageTitle}
             </h1>
             {pageSubtitle && (
@@ -233,7 +233,7 @@ export function TopBar({
         )}
       </div>
       <div ref={menus} className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <p className="mr-1 hidden rounded-full border border-slate-200/80 bg-slate-50/90 px-3.5 py-1.5 text-xs font-medium first-letter:uppercase text-slate-600 xl:block">
+        <p className="capsule mr-1 hidden rounded-full border border-sky-900/10 bg-white/80 px-4 py-1.5 text-xs font-medium text-slate-600 first-letter:uppercase xl:block">
           {date}
         </p>
         <div className="relative">
@@ -248,11 +248,11 @@ export function TopBar({
             onClick={() => {
               setShowNotifications((previous) => !previous);
             }}
-            className="sidebar-focus relative flex size-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200/75 bg-white text-slate-600 shadow-2xs transition-colors hover:bg-slate-50 hover:text-ink"
+            className="sidebar-focus capsule relative flex size-10 cursor-pointer items-center justify-center rounded-full border border-sky-900/10 bg-white text-slate-600 transition-all hover:border-sky-500/50 hover:bg-sky-50 hover:text-primary hover:shadow-[0_6px_18px_-8px_rgba(21,121,230,0.55)]"
           >
             <Bell className="size-[18px]" aria-hidden="true" />
             {totalBadgeCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex min-w-4.5 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold leading-4 text-white ring-2 ring-white tabular-nums">
+              <span className="absolute -right-1 -top-1 flex min-w-4.5 items-center justify-center rounded-full bg-gradient-to-b from-primary-bright to-primary px-1 text-[10px] font-bold leading-4 text-white shadow-[0_0_12px_rgba(21,121,230,0.7)] ring-2 ring-white tabular-nums">
                 {totalBadgeCount > 99 ? '99+' : totalBadgeCount}
               </span>
             )}
@@ -266,9 +266,9 @@ export function TopBar({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 4, scale: 0.97 }}
                 transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed inset-x-4 top-[104px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-[380px]"
+                className="fixed inset-x-4 top-[104px] overflow-hidden rounded-2xl border border-sky-900/10 bg-white/95 shadow-[0_24px_60px_-18px_rgba(10,31,68,0.45)] backdrop-blur-xl sm:absolute sm:left-auto sm:right-0 sm:top-auto sm:mt-3 sm:w-[380px]"
               >
-                <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/70 px-4 py-3">
+                <div className="flex items-center justify-between gap-2 border-b border-sky-900/10 bg-gradient-to-r from-sky-50 to-lime-50/60 px-4 py-3">
                   <div className="flex items-center gap-2">
                     <h2 className="text-sm font-bold tracking-tight text-ink">
                       Notificaciones

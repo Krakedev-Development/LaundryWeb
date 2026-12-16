@@ -135,23 +135,23 @@ export function OperationsSection({ report }: Props) {
         <div className="h-56 w-full pt-2">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={series} margin={{ top: 8, right: 8, left: -24, bottom: 0 }} barGap={4}>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#E2E8F0" />
+              <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="#DCE7F3" />
               <XAxis
                 dataKey="label"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#64748B', fontSize: 11 }}
+                tick={{ fill: '#55657F', fontSize: 11 }}
                 interval="preserveStartEnd"
               />
               <YAxis
                 allowDecimals={false}
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#64748B', fontSize: 11 }}
+                tick={{ fill: '#55657F', fontSize: 11 }}
               />
               <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(241, 245, 249, 0.7)' }} />
-              <Bar dataKey="created" name="Solicitudes creadas" fill="#0F4C81" radius={[6, 6, 0, 0]} maxBarSize={22} />
-              <Bar dataKey="delivered" name="Entregas completadas" fill="#38BDF8" radius={[6, 6, 0, 0]} maxBarSize={22} />
+              <Bar dataKey="created" name="Solicitudes creadas" fill="#136FD8" radius={[6, 6, 0, 0]} maxBarSize={22} />
+              <Bar dataKey="delivered" name="Entregas completadas" fill="#5B8F43" radius={[6, 6, 0, 0]} maxBarSize={22} />
             </BarChart>
           </ResponsiveContainer>
         </div>

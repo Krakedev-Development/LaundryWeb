@@ -26,8 +26,8 @@ import {
 import type { Source } from './useDashboardData';
 
 const SERIES = [
-  { key: 'created', label: 'Solicitudes recibidas', color: '#0F4C81' },
-  { key: 'delivered', label: 'Solicitudes finalizadas', color: '#55A88B' },
+  { key: 'created', label: 'Solicitudes recibidas', color: '#1579E6' },
+  { key: 'delivered', label: 'Solicitudes finalizadas', color: '#5B8F43' },
 ] as const;
 type SeriesKey = (typeof SERIES)[number]['key'];
 
@@ -40,7 +40,7 @@ function ActivityTooltip({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-line bg-white px-3 py-2 text-xs shadow-md">
+    <div className="rounded-xl border border-sky-900/10 bg-white/90 px-3 py-2 text-xs shadow-[0_14px_34px_-12px_rgba(10,31,68,0.45)] backdrop-blur-md">
       <p className="mb-1 font-semibold capitalize text-ink">{payload[0].payload?.title}</p>
       {payload.map((entry) => {
         const serie = SERIES.find((s) => s.key === entry.dataKey);
@@ -117,12 +117,12 @@ export function RequestsActivityChart({
               <div className="h-64 w-full" role="img" aria-label={`Solicitudes recibidas y finalizadas, ${ACTIVITY_PERIOD_LABELS[period].toLowerCase()}`}>
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={series} margin={{ top: 8, right: 12, bottom: 0, left: -16 }}>
-                    <CartesianGrid vertical={false} stroke="#E5EAF0" />
+                    <CartesianGrid vertical={false} stroke="#DCE7F3" />
                     <XAxis
                       dataKey="label"
                       tickLine={false}
                       axisLine={false}
-                      tick={{ fontSize: 12, fill: '#6B7280' }}
+                      tick={{ fontSize: 12, fill: '#55657F' }}
                       interval="preserveStartEnd"
                       minTickGap={16}
                     />
@@ -130,9 +130,9 @@ export function RequestsActivityChart({
                       allowDecimals={false}
                       tickLine={false}
                       axisLine={false}
-                      tick={{ fontSize: 12, fill: '#6B7280' }}
+                      tick={{ fontSize: 12, fill: '#55657F' }}
                     />
-                    <Tooltip content={<ActivityTooltip />} cursor={{ stroke: '#CBD5E1' }} />
+                    <Tooltip content={<ActivityTooltip />} cursor={{ stroke: '#8CC8FC', strokeDasharray: '4 4' }} />
                     {SERIES.filter((s) => !hidden.has(s.key)).map((s) => (
                       <Line
                         key={s.key}
@@ -140,10 +140,12 @@ export function RequestsActivityChart({
                         dataKey={s.key}
                         name={s.label}
                         stroke={s.color}
-                        strokeWidth={2}
+                        strokeWidth={2.75}
+                        style={{ filter: `drop-shadow(0 6px 8px ${s.color}55)` }}
                         dot={series.length <= 8}
-                        activeDot={{ r: 4 }}
-                        isAnimationActive={false}
+                        activeDot={{ r: 5, strokeWidth: 3, stroke: '#fff' }}
+                        animationDuration={900}
+                        animationEasing="ease-out"
                       />
                     ))}
                   </LineChart>

@@ -141,7 +141,7 @@ export function AppSidebar() {
         initial={false}
         animate={{ width: compact ? SIDEBAR_MINI_WIDTH : SIDEBAR_EXPANDED_WIDTH }}
         transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-        className={`sidebar-motion fixed inset-y-0 left-0 z-40 flex flex-col overflow-hidden border-r border-white/15 bg-primary-hover text-white transition-transform duration-200 ease-out ${isLargeScreen || mobileOpen ? 'translate-x-0' : '-translate-x-full'} ${hover.previewOpen ? 'shadow-2xl ring-1 ring-white/15' : 'shadow-xs'}`}
+        className={`sidebar-motion fixed inset-y-0 left-0 z-40 flex flex-col overflow-hidden border-r border-sky-200/10 surface-deep grain text-white transition-transform duration-200 ease-out ${isLargeScreen || mobileOpen ? 'translate-x-0' : '-translate-x-full'} ${hover.previewOpen ? 'shadow-2xl ring-1 ring-sky-200/20' : 'shadow-[8px_0_32px_-12px_rgba(10,31,68,0.55)]'}`}
         onPointerEnter={hover.onPointerEnter}
         onPointerLeave={hover.onPointerLeave}
         onFocusCapture={hover.onFocusCapture}
@@ -154,14 +154,14 @@ export function AppSidebar() {
         />
         <nav
           aria-label="Navegación principal"
-          className={`sidebar-nav-scroll min-h-0 flex-1 overflow-y-auto py-5 ${compact ? 'px-2.5' : 'px-3'}`}
+          className={`sidebar-nav-scroll relative z-10 min-h-0 flex-1 overflow-y-auto py-5 ${compact ? 'px-2.5' : 'px-3'}`}
         >
           <div className={compact ? 'space-y-2.5' : 'space-y-1.5'}>
             {modules.map((module) => {
               const Icon = module.icon;
               const active = module.id === accordion.activeModuleId;
               const expanded = !compact && accordion.expanded.has(module.id);
-              const moduleStyle = `sidebar-focus relative flex items-center rounded-xl border text-xs font-semibold tracking-wide transition-colors active:scale-[0.99] ${compact ? 'mx-auto size-10 justify-center' : 'min-h-11 w-full gap-3 px-3'} ${active ? 'border-white/20 bg-white/14 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]' : 'border-transparent text-blue-100/90 hover:bg-white/10 hover:text-white'}`;
+              const moduleStyle = `sidebar-focus relative flex items-center rounded-xl border text-xs font-semibold tracking-wide transition-colors active:scale-[0.99] ${compact ? 'mx-auto size-10 justify-center' : 'min-h-11 w-full gap-3 px-3'} ${active ? 'border-sky-200/25 bg-gradient-to-r from-white/18 to-white/5 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_0_28px_-8px_rgba(143,207,106,0.55)] before:absolute before:inset-y-2.5 before:left-0 before:w-[3px] before:rounded-full before:bg-brand-lime before:shadow-[0_0_10px_rgba(143,207,106,0.95)]' : 'border-transparent text-sky-100/90 hover:border-sky-200/15 hover:bg-white/10 hover:text-white'}`;
               return (
                 <div key={module.id} data-sidebar-module={module.id}>
                   {module.id === 'home' ? (
@@ -261,7 +261,7 @@ export function AppSidebar() {
                                 title={item.label}
                                 onClick={closeMobile}
                                 aria-current={itemActive ? 'page' : false}
-                                className={`sidebar-focus relative flex min-h-10 items-center gap-2 rounded-xl px-3 text-[13px] transition-colors ${itemActive ? 'font-semibold text-white' : 'text-blue-100/85 hover:bg-white/10 hover:text-white'}`}
+                                className={`sidebar-focus relative flex min-h-10 items-center gap-2 rounded-xl px-3 text-[13px] transition-colors ${itemActive ? 'font-semibold text-white' : 'text-sky-100/85 hover:bg-white/10 hover:text-white'}`}
                               >
                                 {itemActive && (
                                   <motion.span
@@ -271,14 +271,14 @@ export function AppSidebar() {
                                       bounce: 0.2,
                                       duration: 0.4,
                                     }}
-                                    className="absolute inset-0 rounded-xl bg-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+                                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-white/20 to-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] ring-1 ring-sky-200/20"
                                     aria-hidden="true"
                                   />
                                 )}
                                 <span className="relative z-10 flex min-w-0 flex-1 items-center gap-2">
                                   {itemActive && (
                                     <span
-                                      className="size-1.5 shrink-0 rounded-full bg-brand-lime shadow-[0_0_8px_rgba(165,205,57,0.85)]"
+                                      className="pulse-dot size-1.5 shrink-0 rounded-full bg-brand-lime shadow-[0_0_8px_rgba(143,207,106,0.9)]"
                                       aria-hidden="true"
                                     />
                                   )}
@@ -288,7 +288,7 @@ export function AppSidebar() {
                                   {count > 0 && (
                                     <span
                                       aria-label={`${count} pendientes`}
-                                      className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${item.badge === 'incidents' ? 'bg-amber-50 text-amber-800' : 'bg-white/15 text-white'}`}
+                                      className={`capsule-dark rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${item.badge === 'incidents' ? 'bg-amber-100 text-amber-900' : 'bg-brand-lime text-lime-950'}`}
                                     >
                                       {count}
                                     </span>
@@ -306,7 +306,7 @@ export function AppSidebar() {
             })}
           </div>
         </nav>
-        <div className="shrink-0 space-y-3 pt-3">
+        <div className="relative z-10 shrink-0 space-y-3 pt-3">
           <SidebarControls compact={compact} />
           <SidebarUserCard compact={compact} onNavigate={closeMobile} />
         </div>

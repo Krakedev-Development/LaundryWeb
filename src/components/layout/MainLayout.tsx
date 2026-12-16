@@ -26,7 +26,7 @@ function Workspace() {
     : 0;
 
   return (
-    <div className="min-h-screen bg-canvas text-slate-900">
+    <div className="app-backdrop min-h-screen text-slate-900">
       <a
         href="#main-content"
         className="sidebar-focus sr-only fixed left-3 top-3 z-50 rounded-xl bg-white px-4 py-3 text-sm font-medium text-primary shadow-lg focus:not-sr-only"
@@ -50,7 +50,7 @@ function Workspace() {
           <Suspense
             fallback={
               <div className="space-y-6 py-2" role="status">
-                <div className="inline-flex items-center gap-2.5 rounded-full border border-slate-200/80 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-500 shadow-2xs">
+                <div className="inline-flex items-center gap-2.5 capsule rounded-full border border-sky-900/10 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-500">
                   <LoaderCircle
                     className="size-3.5 animate-spin text-primary motion-reduce:animate-none"
                     aria-hidden="true"
