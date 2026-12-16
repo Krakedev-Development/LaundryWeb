@@ -57,9 +57,9 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({ status, size = 'md' })
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 font-semibold rounded-full border shadow-2xs ${tone.badge} ${py} whitespace-nowrap`}
+      className={`inline-flex items-center gap-1.5 capsule font-semibold rounded-full border ${tone.badge} ${py} whitespace-nowrap`}
     >
-      <span className={`w-1.5 h-1.5 rounded-full ${tone.dot} shrink-0`} aria-hidden />
+      <span className={`w-1.5 h-1.5 rounded-full ${tone.dot} shrink-0 ${ORDER_STATUS_TONE[status] === 'blocked' ? 'pulse-dot' : ''}`} aria-hidden />
       {label}
     </span>
   );

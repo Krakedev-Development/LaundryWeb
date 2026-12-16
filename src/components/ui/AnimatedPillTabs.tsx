@@ -36,7 +36,7 @@ export function AnimatedPillTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-2xl border border-slate-200/80 bg-slate-100/90 p-1 ${className}`}
+      className={`inline-flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-sky-900/10 bg-sky-100/70 p-1 shadow-[inset_0_1px_3px_rgba(10,31,68,0.08)] ${className}`}
     >
       {items.map((item) => {
         const active = item.id === value;
@@ -49,7 +49,7 @@ export function AnimatedPillTabs<T extends string>({
             aria-selected={active}
             whileTap={{ scale: 0.98 }}
             onClick={() => onChange(item.id)}
-            className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-xl font-semibold transition-colors ${padding} ${focusRing} ${
+            className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full font-semibold transition-colors ${padding} ${focusRing} ${
               active
                 ? 'text-ink'
                 : 'text-slate-600 hover:text-ink'
@@ -59,7 +59,7 @@ export function AnimatedPillTabs<T extends string>({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: 'spring', bounce: 0.2, duration: 0.45 }}
-                className="absolute inset-0 rounded-xl border border-slate-200/70 bg-white shadow-[0_1px_3px_rgba(15,23,42,0.06)]"
+                className="capsule absolute inset-0 rounded-full border border-sky-900/10 bg-white shadow-[0_6px_16px_-6px_rgba(21,121,230,0.5)]"
                 aria-hidden="true"
               />
             )}

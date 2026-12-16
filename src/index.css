@@ -1,24 +1,98 @@
 @import "tailwindcss";
 
 /*
- * Tokens de color de la marca, registrados en Tailwind: generan utilidades como `bg-primary`,
- * `text-ink` o `ring-primary/20`. Usa estas utilidades en lugar de colores hex escritos a mano.
+ * Sistema visual "Glacier + Pistachio".
+ *
+ * - Glacier Blue (azul hielo, de marino profundo a casi blanco) es la estructura: superficies
+ *   oscuras, acción principal, foco y datos.
+ * - Pistachio (verde pistacho) es el acento de marca: elemento activo, brillo y CTAs sobre oscuro.
+ * - Midnight Emerald queda reservado al verde semántico de éxito ("entregado"), para que el verde
+ *   de marca nunca se confunda con un estado.
+ *
+ * Los tokens se registran en Tailwind: generan utilidades como `bg-primary`, `text-ink` o
+ * `ring-primary/20`. Las escalas `slate`, `sky`, `emerald` y `lime` se redefinen aquí para que
+ * todo el panel adopte la paleta sin tocar cada pantalla. Usa utilidades en lugar de hex.
  */
 @theme {
   /* Acción principal: botones primarios, enlaces, selección y foco. */
-  --color-primary: #0F4C81;
-  --color-primary-hover: #0A3660;
-  --color-primary-soft: #F0F6FC;
+  --color-primary: #0D3E7C;
+  --color-primary-hover: #0A2F63;
+  --color-primary-bright: #136FD8;
+  --color-primary-soft: #EAF6FF;
   /* Títulos y texto de mayor jerarquía. */
-  --color-ink: #102A43;
+  --color-ink: #0A1F44;
   /* Texto secundario (migas de pan, subtítulos). */
-  --color-subtle: #6B7280;
-  /* Superficies y bordes neutros. */
-  --color-canvas: #F8FAFC;
-  --color-surface-muted: #F7F9FC;
-  --color-line: #E5EAF0;
-  /* Verde lima del logo (indicador de la sección activa en el menú). */
-  --color-brand-lime: #A5CD39;
+  --color-subtle: #55657F;
+  /* Superficies y bordes neutros (con matiz azul hielo). */
+  --color-canvas: #F3F8FD;
+  --color-surface-muted: #EEF5FC;
+  --color-line: #DCE7F3;
+  /* Acento de marca: pistacho. `brand-lime` se conserva por compatibilidad. */
+  --color-brand-lime: #8FCF6A;
+  --color-pistachio: #8FCF6A;
+  --color-pistachio-deep: #2E5D2C;
+  /* Fondos profundos de las superficies oscuras (sidebar, login, cabeceras). */
+  --color-deep: #0A1F44;
+  --color-deep-2: #0B2A5C;
+
+  /* Neutros fríos con matiz azul: sustituyen al gris pizarra por defecto. */
+  --color-slate-50: #F4F8FC;
+  --color-slate-100: #EAF1F8;
+  --color-slate-200: #DCE6F1;
+  --color-slate-300: #C3D1E2;
+  --color-slate-400: #8496AF;
+  --color-slate-500: #5F7089;
+  --color-slate-600: #475873;
+  --color-slate-700: #33435C;
+  --color-slate-800: #1E2D47;
+  --color-slate-900: #0F1D38;
+  --color-slate-950: #081833;
+
+  /* Glacier Blue. */
+  --color-sky-50: #EAF6FF;
+  --color-sky-100: #D3EBFF;
+  --color-sky-200: #B9DEFF;
+  --color-sky-300: #8CC8FC;
+  --color-sky-400: #5BAFF9;
+  --color-sky-500: #3592F0;
+  --color-sky-600: #1579E6;
+  --color-sky-700: #0F5CB8;
+  --color-sky-800: #0D4A94;
+  --color-sky-900: #0D3E7C;
+  --color-sky-950: #0A1F44;
+
+  /* Midnight Emerald: solo para estados de éxito. */
+  --color-emerald-50: #ECFAF3;
+  --color-emerald-100: #D6F7E8;
+  --color-emerald-200: #AEEBD0;
+  --color-emerald-300: #84D8B3;
+  --color-emerald-400: #5EBE97;
+  --color-emerald-500: #43A07C;
+  --color-emerald-600: #2E7D5B;
+  --color-emerald-700: #246649;
+  --color-emerald-800: #174D38;
+  --color-emerald-900: #0E3B2E;
+  --color-emerald-950: #071D16;
+
+  /* Pistachio. */
+  --color-lime-50: #F3FBE6;
+  --color-lime-100: #E6F6D0;
+  --color-lime-200: #C7E9A5;
+  --color-lime-300: #A9DB84;
+  --color-lime-400: #8FCF6A;
+  --color-lime-500: #74B44F;
+  --color-lime-600: #5B8F43;
+  --color-lime-700: #46722F;
+  --color-lime-800: #2E5D2C;
+  --color-lime-900: #234A22;
+  --color-lime-950: #1B3B1A;
+
+  --animate-aurora-a: lw-aurora-a 22s ease-in-out infinite;
+  --animate-aurora-b: lw-aurora-b 28s ease-in-out infinite;
+  --animate-aurora-c: lw-aurora-c 34s ease-in-out infinite;
+  --animate-float: lw-float 7s ease-in-out infinite;
+  --animate-breathe: lw-breathe 5s ease-in-out infinite;
+  --animate-rise: lw-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @layer base {
@@ -27,19 +101,21 @@
     --primary: var(--color-primary);
     --primary-hover: var(--color-primary-hover);
     --primary-soft: var(--color-primary-soft);
-    --aqua: #0284C7;
-    --lime: #16A34A;
-    --bg-main: #F8FAFC;
+    --aqua: #1579E6;
+    --lime: #8FCF6A;
+    --bg-main: #F3F8FD;
     --surface: #FFFFFF;
-    --border-subtle: #E2E8F0;
-    --border-card: #E5EBF2;
-    --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #94A3B8;
+    --border-subtle: #DCE7F3;
+    --border-card: #D5E2F0;
+    --text-primary: #0A1F44;
+    --text-secondary: #475873;
+    --text-muted: #8496AF;
     --transition-smooth: 220ms cubic-bezier(0.22, 1, 0.36, 1);
-    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 16px -4px rgba(15, 23, 42, 0.04);
-    --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.05), 0 12px 28px -6px rgba(15, 76, 129, 0.08);
-    --shadow-drawer: -12px 0 40px rgba(15, 23, 42, 0.14);
+    --shadow-card: 0 1px 2px rgba(10, 31, 68, 0.04), 0 8px 24px -10px rgba(13, 62, 124, 0.12);
+    --shadow-card-hover: 0 4px 12px rgba(10, 31, 68, 0.06), 0 18px 40px -12px rgba(21, 121, 230, 0.28);
+    --shadow-drawer: -12px 0 40px rgba(10, 31, 68, 0.2);
+    --glow-blue: 0 0 0 1px rgba(91, 175, 249, 0.35), 0 8px 32px -6px rgba(21, 121, 230, 0.45);
+    --glow-lime: 0 0 0 1px rgba(143, 207, 106, 0.4), 0 8px 32px -6px rgba(143, 207, 106, 0.45);
   }
 
   /* Foco no tapado (WCAG 2.4.11): al moverse con Tab, el navegador desplaza la página dejando
@@ -54,12 +130,17 @@
 
   html, body {
     color-scheme: light !important;
-    background-color: #F8FAFC !important;
-    color: #0F172A !important;
+    background-color: #F3F8FD !important;
+    color: #0F1D38 !important;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  ::selection {
+    background: #B9DEFF;
+    color: #0A1F44;
   }
 
   /* Prevent browser forced dark theme inverting elements */
@@ -73,23 +154,216 @@
   }
 }
 
+/* ------------------------------------------------------------------------------------------
+ * Texturas y superficies. Van en `components` para que las utilidades de Tailwind las puedan
+ * sobrescribir (p. ej. `rounded-2xl`, `bg-transparent`).
+ * ---------------------------------------------------------------------------------------- */
+@layer components {
+  /* Fondo del área de trabajo: lienzo frío con dos luces suaves (hielo arriba, pistacho abajo). */
+  .app-backdrop {
+    background:
+      radial-gradient(900px 520px at 100% -8%, rgba(91, 175, 249, 0.2), transparent 62%),
+      radial-gradient(760px 520px at -8% 108%, rgba(143, 207, 106, 0.16), transparent 62%),
+      linear-gradient(180deg, #F3F8FD 0%, #EEF5FC 100%);
+    background-attachment: fixed;
+  }
+
+  /* Superficie oscura profunda: sidebar, login, cabeceras. Lleva grano y luces de color. */
+  .surface-deep {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(420px 340px at 0% 0%, rgba(21, 121, 230, 0.42), transparent 70%),
+      radial-gradient(360px 320px at 100% 100%, rgba(143, 207, 106, 0.18), transparent 70%),
+      linear-gradient(185deg, #0A1F44 0%, #0B2A5C 58%, #0D3E7C 135%);
+    /* Color base: respaldo si el degradado no carga y valor de referencia para pruebas. */
+    background-color: #0A1F44;
+  }
+
+  /* Grano fino: rompe el degradado plano y da textura de papel. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Vidrio claro: barra superior y paneles flotantes sobre el lienzo. */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(1.5);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  }
+
+  /* Vidrio oscuro: tarjetas sobre fondos profundos. */
+  .glass-dark {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(185, 222, 255, 0.2);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 24px 60px -20px rgba(0, 10, 30, 0.6);
+  }
+
+  /* Cápsula: brillo interior arriba y sombra de volumen abajo (el sello de la paleta). */
+  .capsule {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -10px 18px -10px rgba(13, 62, 124, 0.22),
+      0 1px 2px rgba(10, 31, 68, 0.06);
+  }
+  .capsule-dark {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -10px 18px -10px rgba(0, 10, 30, 0.45),
+      0 8px 20px -8px rgba(0, 10, 30, 0.5);
+  }
+
+  /* Texto con degradado de marca. */
+  .text-gradient-brand {
+    background: linear-gradient(100deg, #0A1F44 0%, #0D3E7C 45%, #1579E6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-ice {
+    background: linear-gradient(100deg, #FFFFFF 10%, #B9DEFF 60%, #8FCF6A 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-gradient-lime {
+    background: linear-gradient(100deg, #C7E9A5, #8FCF6A);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Línea de luz en el borde superior de una superficie. */
+  .hairline-top {
+    position: relative;
+  }
+  .hairline-top::before {
+    content: '';
+    position: absolute;
+    inset: 0 12% auto 12%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(185, 222, 255, 0.9), transparent);
+  }
+
+  /* Destello diagonal que cruza el botón al pasar el cursor. */
+  .btn-sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.38) 48%, transparent 64%);
+    transform: translateX(-130%);
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-sheen:hover:not(:disabled)::after {
+    transform: translateX(130%);
+  }
+
+  /* Foco del cursor: una luz suave sigue al puntero dentro de la tarjeta (ver spotlight.ts). */
+  [data-spotlight] {
+    position: relative;
+  }
+  [data-spotlight]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(91, 175, 249, 0.2), transparent 62%);
+  }
+  [data-spotlight='lime']::before {
+    background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(143, 207, 106, 0.2), transparent 62%);
+  }
+  [data-spotlight='dark']::before {
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(143, 207, 106, 0.16), transparent 62%);
+  }
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+
+  /* Borde de luz que gira alrededor de una tarjeta (login). */
+  .glow-border {
+    position: relative;
+  }
+  .glow-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: conic-gradient(from var(--lw-angle, 0deg), transparent 0deg, rgba(91, 175, 249, 0.9) 70deg, rgba(143, 207, 106, 0.9) 130deg, transparent 200deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: lw-spin-angle 8s linear infinite;
+  }
+
+  /* Punto vivo: pulso suave para estados que esperan atención. */
+  .pulse-dot {
+    position: relative;
+  }
+  .pulse-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: lw-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  /* Entrada escalonada: asigna `style={{ animationDelay }}` para encadenar elementos. */
+  .rise-in {
+    animation: var(--animate-rise);
+  }
+
+  /* Aurora: manchas de luz grandes y lentas detrás del login. */
+  .aurora-blob {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    pointer-events: none;
+    will-change: transform;
+  }
+}
+
 .fintech-card {
   background-color: var(--surface);
-  border: 1px solid rgba(226, 232, 240, 0.85);
+  border: 1px solid rgba(13, 62, 124, 0.1);
   border-radius: 1.25rem;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.9);
   transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth), transform var(--transition-smooth);
 }
 
 .fintech-card-interactive:hover {
-  border-color: rgba(15, 76, 129, 0.22);
-  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(21, 121, 230, 0.35);
+  box-shadow: var(--shadow-card-hover), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .fintech-glass {
-  background-color: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
 }
 
 @keyframes lw-shimmer {
@@ -101,15 +375,90 @@
   }
 }
 
+/* Esqueleto de carga: destello azul hielo en lugar de gris. */
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #f1f5f9 25%,
-    #e2e8f0 50%,
-    #f1f5f9 75%
+    #EAF1F8 25%,
+    #D3EBFF 50%,
+    #EAF1F8 75%
   );
   background-size: 200% 100%;
   animation: lw-shimmer 1.6s infinite linear;
+}
+
+@property --lw-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes lw-spin-angle {
+  to {
+    --lw-angle: 360deg;
+  }
+}
+
+@keyframes lw-aurora-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33% { transform: translate3d(8%, 10%, 0) scale(1.15); }
+  66% { transform: translate3d(-6%, 4%, 0) scale(0.95); }
+}
+@keyframes lw-aurora-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  40% { transform: translate3d(-10%, -8%, 0) scale(1.2); }
+  75% { transform: translate3d(6%, -4%, 0) scale(0.9); }
+}
+@keyframes lw-aurora-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(12%, -10%, 0) scale(1.12); }
+}
+@keyframes lw-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes lw-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@keyframes lw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes lw-ping {
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Quien prefiere menos movimiento recibe la misma interfaz, sin animaciones decorativas. */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob,
+  .glow-border::before,
+  .pulse-dot::after,
+  .rise-in,
+  .skeleton-shimmer,
+  .btn-sheen::after,
+  [class*='animate-aurora'],
+  [class*='animate-float'],
+  [class*='animate-breathe'] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rise-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 
 /* Leaflet tactical popup, tile filter & attribution refinements */
@@ -136,7 +485,7 @@
 
 .leaflet-control-attribution {
   font-size: 10px !important;
-  background: rgba(15, 23, 42, 0.65) !important;
+  background: rgba(10, 31, 68, 0.68) !important;
   color: #cbd5e1 !important;
   backdrop-filter: blur(4px);
   border-radius: 6px 0 0 0;
@@ -144,7 +493,7 @@
 }
 
 .leaflet-control-attribution a {
-  color: #38bdf8 !important;
+  color: #8CC8FC !important;
 }
 
 /* Custom crisp light scrollbar */
@@ -158,10 +507,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #C3D1E2;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #8496AF;
 }
