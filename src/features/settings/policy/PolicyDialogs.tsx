@@ -52,7 +52,7 @@ export function PublishPolicyDialog({
         <div className="overflow-x-auto rounded-lg border border-slate-200">
           <table className="w-full min-w-[380px] text-left text-sm">
             <caption className="sr-only">Resumen de cambios</caption>
-            <thead className="bg-slate-50 text-xs text-slate-500">
+            <thead className="bg-gradient-to-b from-sky-50 to-white text-xs text-slate-500">
               <tr>
                 <th className="px-3 py-2">Configuración</th>
                 <th className="px-3 py-2">Anterior</th>

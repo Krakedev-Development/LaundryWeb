@@ -363,7 +363,7 @@ export const CatalogPage: React.FC = () => {
             <>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50/80 text-slate-600 font-semibold border-b border-slate-200/80">
+                  <thead className="bg-gradient-to-b from-sky-50 to-white text-slate-600 font-semibold border-b border-slate-200/80">
                     <tr>
                       <th className="py-3.5 px-4">Nombre</th>
                       <th className="py-3.5 px-4">Tipo / Subcategoría</th>
@@ -377,7 +377,7 @@ export const CatalogPage: React.FC = () => {
                     {pagination.rows.map((item) => (
                       <tr
                         key={item.id}
-                        className="hover:bg-slate-50/70 transition-colors"
+                        className="hover:bg-sky-50/70 transition-colors"
                       >
                         <td className="py-3.5 px-4">
                           <span className="font-bold text-slate-900 block">
@@ -458,7 +458,7 @@ export const CatalogPage: React.FC = () => {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ej: Camisa de lino o Lavado por Kilos"
-                className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
               />
             </div>
 
@@ -472,7 +472,7 @@ export const CatalogPage: React.FC = () => {
                   value={type}
                   onChange={(e) => setType(e.target.value)}
                   placeholder="Ej: Prendas superiores, Hogar, Formal..."
-                  className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                  className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
                 />
               </div>
             )}
@@ -486,7 +486,7 @@ export const CatalogPage: React.FC = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Detalles sobre el proceso de lavado y cuidado..."
-                className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
               />
             </div>
 
@@ -502,7 +502,7 @@ export const CatalogPage: React.FC = () => {
                   required
                   value={price}
                   onChange={(e) => setPrice(parseFloat(e.target.value) || 0)}
-                  className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs font-mono"
+                  className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs font-mono"
                 />
               </div>
               {activeCategory !== 'EXTRAS' && (
@@ -520,7 +520,7 @@ export const CatalogPage: React.FC = () => {
                     onChange={(e) =>
                       setEstimatedHours(parseInt(e.target.value) || 0)
                     }
-                    className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs font-mono"
+                    className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs font-mono"
                   />
                 </div>
               )}
@@ -535,7 +535,7 @@ export const CatalogPage: React.FC = () => {
                 onChange={(e) =>
                   setStatus(e.target.value as 'ACTIVE' | 'INACTIVE')
                 }
-                className="w-full p-2 bg-[#F7F9FC] border border-slate-300 rounded-lg text-xs"
+                className="w-full p-2 bg-white/70 border border-sky-900/15 rounded-xl transition-all hover:border-sky-500/40 focus:bg-white focus:border-sky-600 focus:outline-none focus:ring-4 focus:ring-sky-500/15 text-xs"
               >
                 <option value="ACTIVE">Activo (Visible para clientes)</option>
                 <option value="INACTIVE">Inactivo (Pausado)</option>
@@ -552,7 +552,7 @@ export const CatalogPage: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#0F4C81] hover:bg-[#0A3660] text-white font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="btn-sheen px-5 py-2.5 bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover text-white font-bold rounded-full shadow-xs transition-colors cursor-pointer"
               >
                 {editingItem ? 'Guardar Cambios' : 'Crear Ítem'}
               </button>

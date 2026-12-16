@@ -175,7 +175,7 @@ export function OrderRouteMap({
   return (
     <section
       ref={mapSection}
-      className="rounded-xl border border-slate-200 bg-white p-4 space-y-3 overflow-auto"
+      className="rounded-xl border border-sky-900/10 bg-white p-4 space-y-3 overflow-auto"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">

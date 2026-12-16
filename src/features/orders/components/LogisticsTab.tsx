@@ -154,7 +154,7 @@ export const LogisticsTab: React.FC<LogisticsTabProps> = ({
 
           {/* Active Leg Card */}
           {selectedLeg === 'pickup' ? (
-            <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
+            <section className="bg-white rounded-2xl border border-sky-900/10 p-5 shadow-[var(--shadow-card)] space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h2 className="text-sm font-bold text-ink flex items-center gap-2">
                   <MapPin className="w-4 h-4 text-teal-600" aria-hidden />
@@ -230,7 +230,7 @@ export const LogisticsTab: React.FC<LogisticsTabProps> = ({
                 {canAssignPickup(order) && (
                   <Link
                     to={dispatchHref(order.id)}
-                    className="block w-full mt-2 py-2.5 text-center text-xs font-bold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-xs transition-colors"
+                    className="block w-full mt-2 py-2.5 text-center text-xs font-bold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-xl shadow-xs transition-colors"
                   >
                     Asignar en Despacho
                   </Link>
@@ -238,7 +238,7 @@ export const LogisticsTab: React.FC<LogisticsTabProps> = ({
               </div>
             </section>
           ) : (
-            <section className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-4">
+            <section className="bg-white rounded-2xl border border-sky-900/10 p-5 shadow-[var(--shadow-card)] space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <h2 className="text-sm font-bold text-ink flex items-center gap-2">
                   <Truck className="w-4 h-4 text-orange-600" aria-hidden />
@@ -317,7 +317,7 @@ export const LogisticsTab: React.FC<LogisticsTabProps> = ({
                 {canAssignDelivery(order) && (
                   <Link
                     to={deliveriesHref(order.id)}
-                    className="block w-full mt-2 py-2.5 text-center text-xs font-bold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-xs transition-colors"
+                    className="block w-full mt-2 py-2.5 text-center text-xs font-bold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-xl shadow-xs transition-colors"
                   >
                     Asignar en Entregas
                   </Link>

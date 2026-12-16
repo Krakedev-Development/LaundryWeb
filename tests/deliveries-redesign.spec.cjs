@@ -553,6 +553,10 @@ test('responsive: bandeja, modal y footer sin desbordes con sidebar expandido y 
     [390, 844],
   ]) {
     await page.setViewportSize({ width, height });
+    await expect(page.locator('main')).toHaveCSS(
+      'margin-left',
+      width >= 1024 ? '260px' : '0px',
+    );
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
@@ -561,6 +565,11 @@ test('responsive: bandeja, modal y footer sin desbordes con sidebar expandido y 
     await expect(confirm(page)).toBeEnabled();
     const button = await confirm(page).boundingBox(),
       modal = await page.getByRole('dialog').boundingBox();
+    await expect(page.locator('dialog .modal-header-theme')).toHaveCSS(
+      'background-color',
+      'rgb(10, 47, 99)',
+    );
+    await expect(page.locator('dialog > div')).toHaveCSS('border-top-width', '0px');
     expect(button.y + button.height).toBeLessThanOrEqual(height);
     expect(modal.x).toBeGreaterThanOrEqual(0);
     expect(

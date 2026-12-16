@@ -18,7 +18,7 @@ export function OrdersTable({
   return (
     <div
       style={{ boxShadow: 'var(--shadow-card)' }}
-      className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white"
+      className="overflow-hidden rounded-2xl border border-sky-900/10 bg-white"
     >
       {sortedOrders.length === 0 ? (
         <div className="p-4">

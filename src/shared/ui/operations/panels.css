@@ -22,7 +22,7 @@
     justify-content: space-between;
     gap: 1rem;
     padding: 1.25rem;
-    border-bottom: 1px solid #f1f5f9;
+    border-bottom: 1px solid #eaf1f8;
   }
   .ops-ui .ops-panel-title {
     display: flex;
@@ -38,7 +38,7 @@
     min-width: 0;
     padding: 1.25rem;
     background: #f8fafc80;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #dce6f1;
   }
   .ops-ui .ops-zone-items {
     display: flex;
@@ -49,7 +49,7 @@
     padding: 0.125rem;
   }
   .ops-ui .ops-zone-card {
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce6f1;
     border-radius: 0.875rem;
     background: white;
     transition:
@@ -57,11 +57,11 @@
       box-shadow 150ms;
   }
   .ops-ui .ops-zone-card:hover {
-    border-color: #cbd5e1;
+    border-color: #c3d1e2;
   }
   .ops-ui .ops-zone-card-selected {
-    border-color: #93c5fd;
-    box-shadow: 0 0 0 2px #f0f6fc;
+    border-color: #8cc8fc;
+    box-shadow: 0 0 0 2px #eaf6ff;
   }
   .ops-ui .ops-zone-select {
     display: block;
@@ -79,7 +79,7 @@
     flex-wrap: wrap;
     gap: 0.375rem;
     padding: 0.5rem 0.625rem;
-    border-top: 1px solid #f1f5f9;
+    border-top: 1px solid #eaf1f8;
   }
   .ops-ui .ops-map-content {
     min-width: 0;

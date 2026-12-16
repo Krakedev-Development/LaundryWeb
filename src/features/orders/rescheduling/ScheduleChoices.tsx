@@ -162,7 +162,7 @@ export function TimeSlotSelector({
                 </span>
               </span>
               <span
-                className={`flex size-5 shrink-0 items-center justify-center rounded-full border ${selected ? "border-primary bg-primary text-white" : "border-slate-300"}`}
+                className={`flex size-5 shrink-0 items-center justify-center rounded-full border ${selected ? "border-primary bg-gradient-to-b from-primary-bright to-primary text-white" : "border-slate-300"}`}
                 aria-hidden
               >
                 {selected && <Check size={13} />}

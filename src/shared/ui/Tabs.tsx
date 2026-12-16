@@ -54,7 +54,7 @@ export function Tabs<T extends string>({
   };
 
   return (
-    <div className={`border-b border-slate-200/80 ${className}`}>
+    <div className={`border-b border-sky-900/10 ${className}`}>
       <div role="tablist" aria-label={label} className="-mb-px flex gap-1.5 overflow-x-auto">
         {items.map((item, index) => {
           const selected = item.id === value;
@@ -100,7 +100,7 @@ export function Tabs<T extends string>({
                 <motion.span
                   layoutId={`${idPrefix}-active-tab`}
                   transition={{ type: 'spring', bounce: 0.2, duration: 0.45 }}
-                  className="absolute inset-x-1 bottom-0 h-0.5 rounded-full bg-primary"
+                  className="absolute inset-x-1 bottom-0 h-[3px] rounded-full bg-gradient-to-r from-sky-500 via-sky-400 to-brand-lime shadow-[0_0_12px_rgba(21,121,230,0.6)]"
                   aria-hidden="true"
                 />
               )}

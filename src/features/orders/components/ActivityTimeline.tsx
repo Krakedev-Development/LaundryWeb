@@ -26,7 +26,7 @@ export function ActivityTimeline({
   return (
     <section
       aria-label="Historial de actividad"
-      className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
+      className="min-w-0 rounded-xl border border-sky-900/10 bg-white p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>

@@ -1,3 +1,4 @@
+import { logoutTransition } from '../features/auth/bubbles/logoutStore';
 import { session } from '../services/auth/session';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import {
@@ -193,8 +194,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
+  // Con animación, la sesión se cierra cuando las burbujas ya cubren la pantalla (logoutStore).
   const logout = () => {
-    void session.logout();
+    if (!logoutTransition.start()) void session.logout();
   };
 
   const assignDriver = (

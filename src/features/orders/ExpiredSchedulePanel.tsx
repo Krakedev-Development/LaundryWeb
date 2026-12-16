@@ -25,7 +25,7 @@ export function ExpiredSchedulePanel({
     <>
       <section
         aria-label="Horario vencido"
-        className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"
+        className="rounded-2xl border border-sky-900/10 bg-white p-4 sm:p-5"
       >
         <div className="flex items-start gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-800">

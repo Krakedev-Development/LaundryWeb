@@ -351,7 +351,7 @@ export const DriversPage: React.FC = () => {
       <div className="fintech-card overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-50/80 text-slate-600 font-semibold border-b border-slate-200/80">
+            <thead className="bg-gradient-to-b from-sky-50 to-white text-slate-600 font-semibold border-b border-slate-200/80">
               <tr>
                 <th className="py-3.5 px-4">Chofer</th>
                 <th className="py-3.5 px-4">Vehículo / Placa</th>
@@ -372,7 +372,7 @@ export const DriversPage: React.FC = () => {
                 return (
                   <tr
                     key={driver.id}
-                    className="hover:bg-slate-50/70 transition-colors"
+                    className="hover:bg-sky-50/70 transition-colors"
                   >
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <div className="flex items-center gap-2.5">
@@ -681,7 +681,7 @@ export const DriversPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-5 py-2.5 bg-[#0F4C81] hover:bg-[#0A3660] text-white font-bold rounded-xl shadow-xs transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-60"
+                className="btn-sheen px-5 py-2.5 bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover text-white font-bold rounded-full shadow-xs transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-60"
               >
                 {submitting && (
                   <LoaderCircle className="w-4 h-4 animate-spin" />

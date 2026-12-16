@@ -153,7 +153,7 @@ export const PlantPage = () => {
               type="button"
               onClick={() => void load()}
               disabled={loadState === 'loading'}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-slate-200/90 bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-2xs transition-all hover:bg-slate-50 active:scale-[0.98] disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-sky-900/10 bg-white px-3 py-1.5 text-xs font-semibold text-ink shadow-[var(--shadow-card)] transition-all hover:bg-sky-50/70 active:scale-[0.98] disabled:opacity-50"
             >
               <RefreshCw size={14} className={loadState === 'loading' ? 'animate-spin' : ''} />
               Actualizar
@@ -171,12 +171,12 @@ export const PlantPage = () => {
               onChange={(event) => setQuery(event.target.value)}
               aria-label="Buscar pedidos de planta"
               placeholder="Buscar pedido, cliente o servicio"
-              className="w-full rounded-xl border border-slate-200/90 bg-white py-2.5 pl-10 pr-3.5 text-sm text-ink placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+              className="w-full rounded-xl border border-sky-900/10 bg-white py-2.5 pl-10 pr-3.5 text-sm text-ink placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             />
           </div>
           <select
             aria-label="Filtrar sede de planta"
-            className="rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-sm text-ink transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+            className="rounded-xl border border-sky-900/10 bg-white px-3.5 py-2.5 text-sm text-ink transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             value={selectedFacility}
             onChange={(event) => setSelectedFacility(event.target.value)}
           >
@@ -189,7 +189,7 @@ export const PlantPage = () => {
           </select>
           <select
             aria-label="Filtrar etapa de planta"
-            className="rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 text-sm text-ink transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+            className="rounded-xl border border-sky-900/10 bg-white px-3.5 py-2.5 text-sm text-ink transition-all hover:border-slate-300 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             value={phase}
             onChange={(event) => setPhase(event.target.value)}
           >
@@ -275,7 +275,7 @@ export const PlantPage = () => {
             </ul>
             <div className="relative hidden overflow-x-auto md:block">
               <table className="w-full min-w-[800px] text-left text-sm">
-                <thead className="bg-slate-50 text-xs text-slate-600">
+                <thead className="bg-gradient-to-b from-sky-50 to-white text-xs text-slate-600">
                   <tr>
                     <th className="px-5 py-3">Pedido y cliente</th>
                     <th className="px-5 py-3">Servicio</th>

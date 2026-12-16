@@ -78,7 +78,7 @@ export const OperationTab: React.FC<OperationTabProps> = ({
   const manageInPlant = (
     <Link
       to={plantHref(order.id, 'proceso')}
-      className="px-5 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-xs transition-colors flex items-center gap-2"
+      className="px-5 py-2.5 text-xs font-bold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-full shadow-xs transition-colors flex items-center gap-2"
     >
       <Sparkles className="w-4 h-4" />
       <span>Gestionar en Planta</span>
@@ -121,7 +121,7 @@ export const OperationTab: React.FC<OperationTabProps> = ({
           <button
             type="button"
             onClick={() => onSwitchTab('order')}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+            className="px-5 py-2.5 text-xs font-bold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-full shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
           >
             <span>Ver y confirmar pago en Pedido</span>
             <ArrowRight className="w-4 h-4" />
@@ -140,7 +140,7 @@ export const OperationTab: React.FC<OperationTabProps> = ({
         primaryCTA = (
           <Link
             to={dispatchHref(order.id)}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-xs transition-colors flex items-center gap-2"
+            className="px-5 py-2.5 text-xs font-bold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-full shadow-xs transition-colors flex items-center gap-2"
           >
             <Truck className="w-4 h-4" />
             <span>Asignar en Despacho</span>
@@ -211,7 +211,7 @@ export const OperationTab: React.FC<OperationTabProps> = ({
         primaryCTA = (
           <Link
             to={deliveriesHref(order.id)}
-            className="px-5 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-xs transition-colors flex items-center gap-2"
+            className="px-5 py-2.5 text-xs font-bold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-full shadow-xs transition-colors flex items-center gap-2"
           >
             <Truck className="w-4 h-4" />
             <span>Asignar en Entregas</span>
@@ -324,7 +324,7 @@ export const OperationTab: React.FC<OperationTabProps> = ({
         {/* Left: Current Plant Stage & Action (2 cols) */}
         <div className="detail-operation-main">
           {/* Plant Process Main Card */}
-          <section className="detail-state-panel bg-white rounded-xl border border-slate-200/90 p-5 space-y-4">
+          <section className="detail-state-panel bg-white rounded-xl border border-sky-900/10 p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2.5 rounded-xl bg-sky-100 text-primary">
@@ -444,7 +444,7 @@ export const OperationTab: React.FC<OperationTabProps> = ({
         {/* Right: Compact Request Summary & Last Event (1 col) */}
         <div className="detail-operation-aside">
           {/* Compact Summary Card */}
-          <div className="detail-request-summary bg-white rounded-xl border border-slate-200/90 p-5 space-y-4">
+          <div className="detail-request-summary bg-white rounded-xl border border-sky-900/10 p-5 space-y-4">
             <h2 className="text-sm font-bold text-ink flex items-center gap-2">
               <PackageCheck className="w-4 h-4 text-primary" />
               <span>Resumen de la solicitud</span>
@@ -512,7 +512,7 @@ export const OperationTab: React.FC<OperationTabProps> = ({
 
           {/* Last Relevant Event Snippet */}
           {latestEvent && (
-            <div className="detail-latest-activity bg-white rounded-xl border border-slate-200/90 p-5 space-y-3">
+            <div className="detail-latest-activity bg-white rounded-xl border border-sky-900/10 p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold text-ink flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-primary" />

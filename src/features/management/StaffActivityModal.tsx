@@ -105,7 +105,7 @@ export function StaffActivityModal({
             </p>
             <button
               type="button"
-              className="mt-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#0F4C81] hover:bg-white"
+              className="mt-2 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-primary hover:bg-white"
               onClick={() => setAttempt((n) => n + 1)}
             >
               Reintentar
@@ -121,7 +121,7 @@ export function StaffActivityModal({
               {cards.map(({ label, value, Icon }) => (
                 <div key={label} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
                   <p className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                    <Icon size={15} className="text-[#0F4C81]" aria-hidden="true" />
+                    <Icon size={15} className="text-primary" aria-hidden="true" />
                     {label}
                   </p>
                   <p className="mt-1.5 text-base font-semibold text-slate-900">{value}</p>
@@ -168,7 +168,7 @@ export function StaffActivityModal({
                       aria-label="Página anterior de la actividad"
                       disabled={loading || data.page <= 1}
                       onClick={() => setPage((p) => p - 1)}
-                      className="flex size-8 items-center justify-center rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40"
+                      className="flex size-8 items-center justify-center rounded-lg border border-slate-300 bg-white hover:bg-sky-50/70 disabled:opacity-40"
                     >
                       <ChevronLeft size={16} />
                     </button>
@@ -180,7 +180,7 @@ export function StaffActivityModal({
                       aria-label="Página siguiente de la actividad"
                       disabled={loading || data.page >= data.totalPages}
                       onClick={() => setPage((p) => p + 1)}
-                      className="flex size-8 items-center justify-center rounded-lg border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40"
+                      className="flex size-8 items-center justify-center rounded-lg border border-slate-300 bg-white hover:bg-sky-50/70 disabled:opacity-40"
                     >
                       <ChevronRight size={16} />
                     </button>

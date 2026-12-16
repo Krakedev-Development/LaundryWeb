@@ -31,7 +31,7 @@ export function OrderSearchToolbar({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Buscar por N° solicitud, cliente o tracking..."
-          className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-4 text-xs text-ink placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15"
+          className="w-full rounded-xl border border-sky-900/10 bg-slate-50/70 py-2.5 pl-10 pr-4 text-xs text-ink placeholder:text-slate-400 transition-all hover:border-slate-300 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15"
         />
       </div>
 
@@ -44,13 +44,13 @@ export function OrderSearchToolbar({
           className={`flex cursor-pointer items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${focusRing} ${
             showAdvancedFilters || activeFiltersCount > 0
               ? 'border-primary/25 bg-primary-soft text-primary'
-              : 'border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 hover:text-ink'
+              : 'border-slate-200/90 bg-white text-slate-600 hover:border-slate-300 hover:bg-sky-50/70 hover:text-ink'
           }`}
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
           <span>Filtros avanzados</span>
           {activeFiltersCount > 0 && (
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white tabular-nums">
+            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gradient-to-b from-primary-bright to-primary text-[10px] font-bold text-white tabular-nums">
               {activeFiltersCount}
             </span>
           )}

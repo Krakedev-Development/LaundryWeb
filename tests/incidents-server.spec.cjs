@@ -141,7 +141,7 @@ test('el detalle registra la incidencia en el servidor y puede retener la solici
   await mockServerOrder(page, serverOrder(ORDER));
   await page.goto(`/operations/orders/${ORDER}`);
   await page.getByRole('tab', { name: /^Actividad/ }).click();
-  await page.getByRole('button', { name: '+ Registrar' }).click();
+  await page.getByRole('button', { name: 'Registrar', exact: true }).click();
 
   const modal = page.getByRole('dialog', { name: 'Registrar incidencia operacional' });
   await modal.getByLabel('Tipo de incidencia *').selectOption('PERDIDA_PARCIAL');
@@ -170,5 +170,9 @@ test('el detalle registra la incidencia en el servidor y puede retener la solici
   ]);
   // La incidencia nueva aparece en la actividad de la solicitud.
   await expect(page.getByText('Faltan 2 prendas frente a lo declarado')).toBeVisible();
-  await expect(page.getByText('Abierta · Solicitud retenida')).toBeVisible();
+  const incidentCard = page.getByRole('article').filter({
+    hasText: 'Faltan 2 prendas frente a lo declarado',
+  });
+  await expect(incidentCard.getByText('Abierta', { exact: true })).toBeVisible();
+  await expect(incidentCard.getByText(/Solicitud retenida/)).toBeVisible();
 });

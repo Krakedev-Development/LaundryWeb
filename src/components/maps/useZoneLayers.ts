@@ -35,13 +35,13 @@ export function useZoneLayers(
     const isDark = theme === 'tactical';
     const zonePalette = isDark
       ? [
-          { stroke: '#38BDF8', fill: '#0284C7' },
+          { stroke: '#5BAFF9', fill: '#1579E6' },
           { stroke: '#34D399', fill: '#059669' },
           { stroke: '#818CF8', fill: '#4F46E5' },
           { stroke: '#FBBF24', fill: '#D97706' },
         ]
       : [
-          { stroke: '#0F4C81', fill: '#0EA5E9' },
+          { stroke: '#0D3E7C', fill: '#3592F0' },
           { stroke: '#047857', fill: '#10B981' },
           { stroke: '#4338CA', fill: '#6366F1' },
           { stroke: '#B45309', fill: '#F59E0B' },
@@ -57,10 +57,10 @@ export function useZoneLayers(
 
       const geoLayer = L.geoJSON(feature, {
         style: () => ({
-          color: zone.active ? palette.stroke : '#64748B',
+          color: zone.active ? palette.stroke : '#5F7089',
           weight: zone.active ? 2.5 : 1.75,
           opacity: zone.active ? 0.92 : 0.65,
-          fillColor: zone.active ? palette.fill : '#64748B',
+          fillColor: zone.active ? palette.fill : '#5F7089',
           fillOpacity: zone.active ? (isDark ? 0.18 : 0.14) : 0.08,
           dashArray: zone.active ? undefined : '6 6',
         }),
@@ -91,16 +91,16 @@ export function useZoneLayers(
 
       if (vertices.length >= 3) {
         L.polygon(latLngs, {
-          color: isDark ? '#38BDF8' : '#0284C7',
+          color: isDark ? '#5BAFF9' : '#1579E6',
           weight: 2.5,
           dashArray: '6 4',
-          fillColor: '#0EA5E9',
+          fillColor: '#3592F0',
           fillOpacity: isDark ? 0.18 : 0.14,
           interactive: false,
         }).addTo(group);
       } else {
         L.polyline(latLngs, {
-          color: isDark ? '#38BDF8' : '#0284C7',
+          color: isDark ? '#5BAFF9' : '#1579E6',
           weight: 3,
           dashArray: '6 4',
           interactive: false,

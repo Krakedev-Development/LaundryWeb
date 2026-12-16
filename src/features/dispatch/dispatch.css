@@ -17,7 +17,7 @@
   text-align: left;
 }
 .dispatch-table th {
-  background: var(--color-slate-50, #f8fafc);
+  background: linear-gradient(to bottom, var(--color-sky-50), white);
   padding: 10px 20px;
   font-size: 11px;
   font-weight: 500;
@@ -44,7 +44,7 @@
   overflow-wrap: anywhere;
 }
 .dispatch-table tr:hover td {
-  background: var(--color-slate-50, #f8fafc);
+  background: var(--color-sky-50, #eaf6ff);
 }
 .dispatch-table-action {
   text-align: right;
@@ -235,4 +235,10 @@ dialog.dispatch-assignment-dialog {
   .dispatch-assignment-footer > div:last-child {
     justify-content: flex-end;
   }
+}
+
+/* Glacier + Pistachio surfaces on the refactored operational inboxes. */
+.dispatch-inbox {
+  border-color: var(--color-line);
+  box-shadow: var(--shadow-card);
 }

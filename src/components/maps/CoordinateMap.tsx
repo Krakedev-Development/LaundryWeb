@@ -73,9 +73,9 @@ export function CoordinateMap({
               <polygon
                 key={index}
                 points={path(rings[0])}
-                fill={zone.active ? '#0284C7' : '#64748B'}
+                fill={zone.active ? '#1579E6' : '#5F7089'}
                 fillOpacity=".10"
-                stroke="#0F4C81"
+                stroke="#0D3E7C"
                 strokeWidth="2"
                 strokeDasharray={zone.active ? undefined : '8 6'}
                 onClick={(event) => onPick?.(position(event))}
@@ -90,7 +90,7 @@ export function CoordinateMap({
             .map((point) => projection.project(point).join(','))
             .join(' ')}
           fill="none"
-          stroke="#0284C7"
+          stroke="#1579E6"
           strokeWidth="3"
           pointerEvents="none"
         />

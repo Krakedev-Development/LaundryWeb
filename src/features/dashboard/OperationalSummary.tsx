@@ -12,15 +12,16 @@ interface Cell {
 
 function SummaryCell({ label, value, hint }: Cell) {
   return (
-    <div className="px-5 py-4 sm:px-6">
-      <dt className="text-sm font-medium text-slate-600">{label}</dt>
-      <dd className="mt-1 text-3xl font-bold tabular-nums leading-tight text-ink">{value}</dd>
-      <p className="mt-0.5 text-[13px] text-subtle">{hint}</p>
+    <div className="px-5 py-5 sm:px-7">
+      <span aria-hidden className="mb-3 block h-1 w-8 rounded-full bg-gradient-to-r from-brand-lime to-sky-400 shadow-[0_0_10px_rgba(143,207,106,0.7)]" />
+      <dt className="text-sm font-semibold text-sky-100">{label}</dt>
+      <dd className="text-gradient-ice mt-1.5 text-4xl font-extrabold tabular-nums leading-tight">{value}</dd>
+      <p className="mt-1 text-[13px] text-sky-100/80">{hint}</p>
     </div>
   );
 }
 
-const Loading = () => <Skeleton className="mt-1 h-8 w-16" />;
+const Loading = () => <Skeleton className="mt-1 h-9 w-16 bg-none! bg-white/15! animate-pulse" />;
 
 /**
  * Tres indicadores en un solo contenedor. Un dato que no se pudo consultar se muestra con
@@ -71,9 +72,13 @@ export function OperationalSummary({
   ];
 
   return (
-    <section aria-label="Resumen operativo" className="rounded-xl border border-line bg-white">
+    <section
+      aria-label="Resumen operativo"
+      data-spotlight="dark"
+      className="surface-deep grain rise-in overflow-hidden rounded-3xl border border-sky-200/15 shadow-[0_28px_60px_-28px_rgba(10,31,68,0.8)]"
+    >
       <h2 className="sr-only">Resumen operativo</h2>
-      <dl className="grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+      <dl className="relative z-10 grid grid-cols-1 divide-y divide-sky-200/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         {cells.map((cell) => (
           <SummaryCell key={cell.label} {...cell} />
         ))}

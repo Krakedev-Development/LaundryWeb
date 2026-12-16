@@ -112,7 +112,7 @@
 }
 .handoff-table th {
   padding: 10px 20px;
-  background: var(--color-slate-50, #f8fafc);
+  background: linear-gradient(to bottom, var(--color-sky-50), white);
   font-size: 12px;
   font-weight: 500;
   color: var(--color-slate-500, #64748b);
@@ -130,7 +130,7 @@
   width: 25%;
 }
 .handoff-table tbody tr:hover {
-  background: var(--color-slate-50, #f8fafc);
+  background: var(--color-sky-50, #eaf6ff);
 }
 .handoff-row-action {
   text-align: right;
@@ -260,4 +260,11 @@ dialog.handoff-camera-dialog {
     justify-content: flex-end;
     margin-top: 5px;
   }
+}
+
+/* Glacier + Pistachio surfaces on the refactored operational inboxes. */
+.handoff-inbox,
+.handoff-quick {
+  border-color: var(--color-line);
+  box-shadow: var(--shadow-card);
 }

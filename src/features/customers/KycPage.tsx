@@ -322,7 +322,7 @@ const KycReview: React.FC = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar por nombre, correo o cédula..."
               aria-label="Buscar verificación"
-              className="w-full text-xs pl-10 pr-3.5 py-2.5 bg-slate-50/70 border border-slate-200/90 rounded-xl focus:outline-none focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15 transition-all"
+              className="w-full text-xs pl-10 pr-3.5 py-2.5 bg-slate-50/70 border border-sky-900/10 rounded-xl focus:outline-none focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/15 transition-all"
             />
           </div>
         </div>
@@ -357,7 +357,7 @@ const KycReview: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => void load()}
-                      className="px-3 py-1 font-bold text-[#0F4C81] border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                      className="px-3 py-1 font-bold text-primary border border-slate-200 rounded-lg hover:bg-sky-50/70 cursor-pointer"
                     >
                       Reintentar
                     </button>
@@ -377,11 +377,11 @@ const KycReview: React.FC = () => {
                 pagination.rows.map((cust) => (
                   <tr
                     key={cust.id}
-                    className="hover:bg-slate-50/80 transition-colors group"
+                    className="hover:bg-sky-50/70 transition-colors group"
                   >
                     <td className="py-3.5 px-4 font-semibold text-slate-900">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-8 h-8 rounded-full bg-sky-50 text-[#0F4C81] border border-sky-100 flex items-center justify-center font-bold text-xs shrink-0">
+                        <span className="w-8 h-8 rounded-full bg-sky-50 text-primary border border-sky-100 flex items-center justify-center font-bold text-xs shrink-0">
                           {cust.user.name.charAt(0).toUpperCase()}
                         </span>
                         <span className="truncate max-w-[200px]">
@@ -433,7 +433,7 @@ const KycReview: React.FC = () => {
                           onClick={() => setSelectedId(cust.id)}
                           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                             cust.kycStatus === 'PENDING'
-                              ? 'bg-[#0F4C81] text-white hover:bg-[#0c3c66] shadow-2xs'
+                              ? 'bg-gradient-to-b from-primary-bright to-primary text-white hover:from-sky-600 hover:to-primary-hover shadow-2xs'
                               : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                           }`}
                         >
@@ -471,12 +471,12 @@ const KycReview: React.FC = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-              className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-10 flex flex-col max-h-[90vh]"
+              className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl border border-sky-900/10 overflow-hidden z-10 flex flex-col max-h-[90vh]"
             >
               {/* Header del modal */}
               <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50 shrink-0">
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-sky-100/70 text-[#0F4C81]">
+                  <div className="p-2 rounded-xl bg-sky-100/70 text-primary">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
                   <div>
@@ -650,13 +650,13 @@ const KycReview: React.FC = () => {
                                 className={`group flex items-start gap-3 p-3.5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
                                   isChecked
                                     ? 'bg-sky-50/70 border-sky-300/80 shadow-xs ring-1 ring-sky-200'
-                                    : 'bg-white border-slate-200/90 hover:border-slate-300 hover:bg-slate-50/70 shadow-2xs'
+                                    : 'bg-white border-slate-200/90 hover:border-slate-300 hover:bg-sky-50/70 shadow-2xs'
                                 }`}
                               >
                                 <span
                                   className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                                     isChecked
-                                      ? 'bg-[#0F4C81] border-[#0F4C81] text-white shadow-2xs'
+                                      ? 'bg-gradient-to-b from-primary-bright to-primary border-primary text-white shadow-2xs'
                                       : 'bg-white border-slate-300 group-hover:border-slate-400 text-transparent'
                                   }`}
                                 >

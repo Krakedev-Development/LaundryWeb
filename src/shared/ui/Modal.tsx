@@ -117,8 +117,8 @@ export function Modal({
       }}
       className={
         (isDrawer
-          ? `m-0 ml-auto h-dvh max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-slate-900/45 backdrop:backdrop-blur-sm open:flex open:flex-col ${widthClass}`
-          : `m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-slate-900/45 backdrop:backdrop-blur-sm open:flex open:flex-col ${widthClass}`) +
+          ? `m-0 ml-auto h-dvh max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-deep/55 backdrop:backdrop-blur-md open:flex open:flex-col ${widthClass}`
+          : `m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-deep/55 backdrop:backdrop-blur-md open:flex open:flex-col ${widthClass}`) +
         ` ${className}`
       }
     >
@@ -142,7 +142,7 @@ export function Modal({
         className={
           isDrawer
             ? 'flex h-dvh w-full flex-col overflow-hidden border-0 bg-white sm:rounded-l-3xl'
-            : 'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-3xl border-0 bg-white shadow-2xl'
+            : 'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-3xl border-0 bg-white shadow-[0_40px_90px_-24px_rgba(10,31,68,0.55)]'
         }
       >
         <header className="modal-header-theme flex shrink-0 items-start justify-between gap-4 border-b border-slate-200/80 bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5">
@@ -168,7 +168,7 @@ export function Modal({
             onClick={onClose}
             disabled={closeDisabled}
             aria-label="Cerrar modal"
-            className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200/70 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 ${focusRing}`}
+            className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sky-900/10 bg-white text-slate-500 transition-colors hover:border-sky-500/40 hover:bg-sky-50 hover:text-primary ${focusRing}`}
           >
             <X size={18} />
           </motion.button>

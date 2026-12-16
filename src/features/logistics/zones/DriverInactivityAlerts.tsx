@@ -58,7 +58,7 @@ export function DriverInactivityAlerts({
                 type="button"
                 onClick={() => onLocate(alert.driverId)}
                 disabled={alert.lat === null || alert.lng === null}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 cursor-pointer"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 hover:bg-sky-50/70 disabled:opacity-40 cursor-pointer"
               >
                 <LocateFixed className="h-3.5 w-3.5 text-sky-600" />
                 <span>Ubicar</span>

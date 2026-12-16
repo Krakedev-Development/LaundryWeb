@@ -758,7 +758,7 @@ export const FacilitiesPage: React.FC = () => {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 bg-[#0F4C81] hover:bg-[#0A3660] text-white font-bold rounded-xl shadow-xs transition-colors cursor-pointer"
+                className="btn-sheen px-5 py-2.5 bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover text-white font-bold rounded-full shadow-xs transition-colors cursor-pointer"
               >
                 {editingFacility ? 'Guardar Cambios' : 'Registrar Sede'}
               </button>

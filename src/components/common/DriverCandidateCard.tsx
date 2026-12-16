@@ -47,7 +47,7 @@ export function DriverCandidateCard({
         <span className="flex items-start gap-2.5">
           <span
             aria-hidden="true"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-xs font-semibold text-primary"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-sky-50 to-sky-100 text-xs font-semibold text-primary"
           >
             {driver.name
               .trim()

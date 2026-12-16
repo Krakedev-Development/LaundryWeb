@@ -12,6 +12,7 @@ import { OperationalSummary } from './OperationalSummary';
 import { RecentActivityList } from './RecentActivityList';
 import { RequestsActivityChart } from './RequestsActivityChart';
 import { useDashboardData } from './useDashboardData';
+import { washerTransition } from '../auth/washer/washerStore';
 
 // Pantalla de monitoreo: todo sale del servidor (/reports, /kyc, /incidents). No tiene
 // acciones propias; cada bloque enlaza al módulo que gestiona lo que muestra.
@@ -63,6 +64,10 @@ export const DashboardPage: React.FC = () => {
     (summary.loading && !summary.data) ||
     incidents.loading ||
     !!(kyc && kyc.loading && kyc.data === null);
+  // Avisa a la animación de acceso (lavadora) de que la primera carga ya terminó.
+  useEffect(() => {
+    if (!attentionLoading) washerTransition.markReady();
+  }, [attentionLoading]);
   const total = attentionTotal(items);
   const alertsStatus: AlertsStatus = attentionLoading
     ? 'loading'
@@ -78,7 +83,7 @@ export const DashboardPage: React.FC = () => {
     : null;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5" data-emerge-children>
       <PageHeader
         title="Dashboard operativo"
         subtitle="Monitoreo y seguimiento de operaciones"
@@ -112,7 +117,7 @@ export const DashboardPage: React.FC = () => {
         onRetry={() => void data.reload()}
       />
 
-      <div className="grid grid-cols-12 gap-5">
+      <div className="grid grid-cols-12 gap-5" data-emerge-children>
         <RequestsActivityChart summary={summary} onRetry={() => void data.reload()} />
         <OperationalFlowChart live={live} onRetry={() => void data.reload()} />
         <BranchCapacityList live={live} onRetry={() => void data.reload()} />

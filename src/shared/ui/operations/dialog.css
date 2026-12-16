@@ -25,12 +25,12 @@
     gap: 0.875rem;
     flex-shrink: 0;
     padding: 1.25rem 1.5rem;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #dce6f1;
     background: #f8fafccc;
   }
   .ops-ui .ops-dialog-header > .ops-icon {
-    background: #0f4c81;
-    border-color: #0f4c81;
+    background: #0d3e7c;
+    border-color: #0d3e7c;
     color: white;
     width: 2.75rem;
     height: 2.75rem;
@@ -47,7 +47,7 @@
     justify-content: flex-end;
     gap: 0.75rem;
     padding: 1rem 0;
-    border-top: 1px solid #e2e8f0;
+    border-top: 1px solid #dce6f1;
     background: white;
   }
   .ops-ui .ops-drawing-toolbar {
@@ -56,9 +56,9 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce6f1;
     border-radius: 0.875rem;
-    background: #f8fafc;
+    background: #f4f8fc;
   }
   @media (max-width: 639px) {
     .ops-ui .ops-dialog-header,

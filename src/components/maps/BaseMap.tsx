@@ -251,7 +251,7 @@ export function BaseMap({
           } as any,
           {
             style: {
-              color: isDark ? '#38BDF8' : '#0F4C81',
+              color: isDark ? '#5BAFF9' : '#0D3E7C',
               weight: 4.5,
               opacity: 0.9,
               dashArray: (route as any)?.simulated ? '8 6' : undefined,
@@ -373,7 +373,7 @@ export function BaseMap({
                 aria-pressed={theme === 'light'}
                 className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer ${
                   theme === 'light'
-                    ? 'bg-[#0F4C81] text-white shadow-xs'
+                    ? 'bg-gradient-to-b from-primary-bright to-primary text-white shadow-xs'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -390,7 +390,7 @@ export function BaseMap({
               className={`inline-flex size-8 items-center justify-center rounded-xl border shadow-md backdrop-blur-md transition-colors cursor-pointer ${
                 theme === 'tactical'
                   ? 'border-slate-700/80 bg-slate-900/90 text-slate-200 hover:bg-slate-800'
-                  : 'border-slate-200/90 bg-white/95 text-slate-700 hover:bg-slate-50'
+                  : 'border-slate-200/90 bg-white/95 text-slate-700 hover:bg-sky-50/70'
               }`}
             >
               <LocateFixed className="size-4" aria-hidden="true" />
@@ -464,7 +464,7 @@ export function BaseMap({
           aria-label="Leyenda"
         >
           <span className="inline-flex items-center gap-1.5">
-            <Building2 className="size-3.5 text-[#0F4C81]" aria-hidden="true" />
+            <Building2 className="size-3.5 text-primary" aria-hidden="true" />
             <span>S · Sede</span>
           </span>
           <span className="inline-flex items-center gap-1.5">

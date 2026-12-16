@@ -222,7 +222,7 @@ test('blue sidebar appearance, accessible notifications and sidebar logout remai
   const errors = await openOrders(page);
   await expect(page.locator('#app-sidebar')).toHaveCSS(
     'background-color',
-    'rgb(10, 54, 96)',
+    'rgb(10, 31, 68)',
   );
   await expect(page.locator('html')).toHaveCSS('color-scheme', 'light');
   const bell = page.getByRole('button', {

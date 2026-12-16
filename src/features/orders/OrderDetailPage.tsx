@@ -261,14 +261,14 @@ export const OrderDetailPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setAttempt((n) => n + 1)}
-            className="px-5 py-2.5 text-xs font-semibold text-white bg-primary hover:bg-primary-hover rounded-xl transition-colors cursor-pointer"
+            className="px-5 py-2.5 text-xs font-semibold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-full transition-colors cursor-pointer"
           >
             Reintentar
           </button>
           <button
             type="button"
             onClick={() => navigate('/operations/orders')}
-            className="px-5 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer"
+            className="px-5 py-2.5 text-xs font-semibold text-slate-700 bg-white border border-sky-900/10 hover:bg-sky-50/70 rounded-xl transition-colors cursor-pointer"
           >
             Volver a Solicitudes
           </button>
@@ -279,7 +279,7 @@ export const OrderDetailPage: React.FC = () => {
 
   if (load.status === 'notFound' || !order) {
     return (
-      <div className="p-12 text-center bg-white rounded-3xl border border-slate-200/80 shadow-xs max-w-md mx-auto my-12">
+      <div className="p-12 text-center bg-white rounded-3xl border border-sky-900/10 shadow-[var(--shadow-card)] max-w-md mx-auto my-12">
         <h2 className="text-base font-bold text-slate-900">
           Solicitud no encontrada
         </h2>
@@ -289,7 +289,7 @@ export const OrderDetailPage: React.FC = () => {
         </p>
         <button
           onClick={() => navigate('/operations/orders')}
-          className="mt-5 px-5 py-2.5 text-xs font-semibold text-white bg-primary hover:bg-primary-hover rounded-xl transition-colors cursor-pointer"
+          className="mt-5 px-5 py-2.5 text-xs font-semibold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-full transition-colors cursor-pointer"
         >
           Volver a Solicitudes
         </button>
@@ -434,7 +434,7 @@ export const OrderDetailPage: React.FC = () => {
                   aria-expanded={isActionsMenuOpen}
                   aria-controls="detail-actions"
                   onClick={() => setIsActionsMenuOpen(!isActionsMenuOpen)}
-                  className={`px-3.5 py-1.5 text-xs font-semibold text-ink bg-white hover:bg-slate-50 border border-slate-200/90 rounded-xl shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer ${focusRing}`}
+                  className={`px-3.5 py-1.5 text-xs font-semibold text-ink bg-white hover:bg-sky-50/70 border border-sky-900/10 rounded-xl shadow-[var(--shadow-card)] transition-colors flex items-center gap-1.5 cursor-pointer ${focusRing}`}
                   title="Más opciones de la solicitud"
                 >
                   <span>Acciones</span>
@@ -450,11 +450,11 @@ export const OrderDetailPage: React.FC = () => {
                       id="detail-actions"
                       role="group"
                       aria-label="Acciones de la solicitud"
-                      className="absolute right-0 mt-1.5 w-56 bg-white rounded-2xl shadow-xl border border-slate-200/90 py-1.5 z-40 text-xs text-slate-700"
+                      className="absolute right-0 mt-1.5 w-56 bg-white rounded-2xl shadow-xl border border-sky-900/10 py-1.5 z-40 text-xs text-slate-700"
                     >
                       <button
                         onClick={handleCopyIdentifier}
-                        className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center gap-2 cursor-pointer transition-colors"
+                        className="w-full text-left px-3.5 py-2.5 hover:bg-sky-50/70 flex items-center gap-2 cursor-pointer transition-colors"
                       >
                         <Copy className="w-3.5 h-3.5 text-slate-500" />
                         <span>Copiar identificador</span>
@@ -476,7 +476,7 @@ export const OrderDetailPage: React.FC = () => {
                         <Link
                           to={plantHref(order.id, 'proceso')}
                           onClick={() => setIsActionsMenuOpen(false)}
-                          className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center gap-2 text-amber-700 transition-colors"
+                          className="w-full text-left px-3.5 py-2.5 hover:bg-sky-50/70 flex items-center gap-2 text-amber-700 transition-colors"
                         >
                           <AlertTriangle className="w-3.5 h-3.5" />
                           <span>Retener en Planta</span>
@@ -487,7 +487,7 @@ export const OrderDetailPage: React.FC = () => {
                             setIsQuarantineModalOpen(true);
                             setIsActionsMenuOpen(false);
                           }}
-                          className="w-full text-left px-3.5 py-2.5 hover:bg-slate-50 flex items-center gap-2 cursor-pointer text-amber-700 transition-colors"
+                          className="w-full text-left px-3.5 py-2.5 hover:bg-sky-50/70 flex items-center gap-2 cursor-pointer text-amber-700 transition-colors"
                         >
                           <AlertTriangle className="w-3.5 h-3.5" />
                           <span>Retener para revisión técnica</span>
@@ -521,7 +521,7 @@ export const OrderDetailPage: React.FC = () => {
           </span>
           <Link
             to="/operations/transfers"
-            className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold text-primary hover:bg-slate-50"
+            className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold text-primary hover:bg-sky-50/70"
           >
             Verificar comprobante
           </Link>

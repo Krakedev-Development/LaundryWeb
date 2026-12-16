@@ -38,3 +38,12 @@
   margin-top: 4px;
   color: var(--color-ink, #103657);
 }
+
+.dispatch-driver {
+  box-shadow: var(--shadow-card);
+  transition: border-color 150ms, background-color 150ms;
+}
+.dispatch-driver:not(.is-selected):has(input:not(:disabled)):hover {
+  border-color: var(--color-sky-300);
+  background: var(--color-sky-50);
+}
