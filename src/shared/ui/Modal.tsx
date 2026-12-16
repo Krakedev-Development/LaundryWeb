@@ -1,3 +1,4 @@
+import './modalHeader.css';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
@@ -140,11 +141,11 @@ export function Modal({
         style={isDrawer ? { boxShadow: 'var(--shadow-drawer)' } : undefined}
         className={
           isDrawer
-            ? 'flex h-dvh w-full flex-col overflow-hidden border-l border-slate-200/80 bg-white sm:rounded-l-3xl'
-            : 'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-2xl'
+            ? 'flex h-dvh w-full flex-col overflow-hidden border-0 bg-white sm:rounded-l-3xl'
+            : 'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-3xl border-0 bg-white shadow-2xl'
         }
       >
-        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200/80 bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5">
+        <header className="modal-header-theme flex shrink-0 items-start justify-between gap-4 border-b border-slate-200/80 bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5">
           <div className="min-w-0">
             <h2
               id={titleId}

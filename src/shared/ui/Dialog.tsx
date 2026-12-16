@@ -1,3 +1,4 @@
+import './modalHeader.css';
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { MapPinned, X } from 'lucide-react';
@@ -39,7 +40,7 @@ export function Dialog({
         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
         className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-3xl bg-white"
       >
-        <header className="ops-dialog-header">
+        <header className="modal-header-theme ops-dialog-header">
           <span className="ops-icon">
             <MapPinned aria-hidden="true" />
           </span>
