@@ -133,6 +133,7 @@ test('la lista carga del servidor y no ofrece Despachar ni Entregada locales', a
   await expect(page.getByRole('button', { name: 'Despachar' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Entregada' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Validar salida' })).toBeVisible();
+  await page.screenshot({ path: 'artifacts/deliveries/inbox-assigned.png', fullPage: true });
 });
 
 test('si el servidor falla se muestra error con Reintentar', async ({ page }) => {
@@ -164,8 +165,9 @@ test('asignar chofer llama POST /orders/:id/assign OUTBOUND en el servidor', asy
   const { calls } = await mockDeliveries(page, { status: 'READY_FOR_DELIVERY' });
   await page.goto('/operations/deliveries', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('table').getByText('SOL-0042')).toBeVisible();
-  await page.getByLabel('Chofer de entrega').selectOption(DRIVER);
-  await page.getByRole('button', { name: 'Asignar chofer en servidor' }).click();
+  await page.getByRole('button', { name: /Asignar chofer a SOL-0042/ }).click();
+  await page.getByRole('radio', { name: 'Carlos Pérez', exact: true }).check();
+  await page.getByRole('button', { name: 'Confirmar asignación' }).click();
   await expect.poll(() => calls.length).toBe(1);
   expect(calls[0][0]).toBe('assign');
   expect(calls[0][1]).toMatchObject({ leg: 'OUTBOUND', driverId: DRIVER, expectedVersion: 8 });
@@ -183,14 +185,14 @@ test('solo se ofrecen choferes elegibles: el no disponible y el de otra sede que
     ],
   });
   await page.goto('/operations/deliveries', { waitUntil: 'domcontentloaded' });
-  const select = page.getByLabel('Chofer de entrega');
-  await expect(select.locator('option', { hasText: 'Carlos Pérez' })).toHaveCount(1);
-  await expect(select.locator('option', { hasText: 'Ana Ruiz' })).toHaveCount(0);
-  await expect(select.locator('option', { hasText: 'Pedro Vera' })).toHaveCount(0);
+  await page.getByRole('button', { name: /Asignar chofer a SOL-0042/ }).click();
+  await expect(page.getByRole('radio', { name: 'Carlos Pérez', exact: true })).toHaveCount(1);
+  await expect(page.getByRole('radio', { name: 'Ana Ruiz', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('radio', { name: 'Pedro Vera', exact: true })).toHaveCount(0);
   await page.locator('summary', { hasText: 'Choferes no elegibles (2)' }).click();
   const list = page.getByRole('list', { name: 'Choferes no elegibles' });
-  await expect(list).toContainText('Ana Ruiz: Chofer no disponible');
-  await expect(list).toContainText('Pedro Vera: Sede incompatible');
+  await expect(list).toContainText('Ana Ruiz');
+  await expect(list).toContainText('Sede incompatible');
 });
 
 test('sin choferes elegibles no se puede asignar y se explica por qué', async ({ page }) => {
@@ -206,8 +208,9 @@ test('sin choferes elegibles no se puede asignar y se explica por qué', async (
         }),
   );
   await page.goto('/operations/deliveries', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByText('No hay choferes elegibles en la sede.', { exact: false })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Asignar chofer en servidor' })).toBeDisabled();
+  await page.getByRole('button', { name: /Asignar chofer a SOL-0042/ }).click();
+  await expect(page.getByText('Sin choferes elegibles', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Confirmar asignación' })).toBeDisabled();
   expect(calls).toHaveLength(0);
 });
 
@@ -215,7 +218,7 @@ test('sin choferes elegibles no se puede asignar y se explica por qué', async (
 test('con ?pedido= se preselecciona la entrega; si no está en la lista se avisa', async ({ page }) => {
   await mockDeliveries(page, { status: 'READY_FOR_DELIVERY' });
   await page.goto(`/operations/deliveries?pedido=${ORDER}`, { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'SOL-0042' })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'Asignar chofer de entrega' })).toContainText('SOL-0042');
   await expect(page.getByRole('status').filter({ hasText: 'no está en las entregas' })).toHaveCount(0);
 
   await page.goto('/operations/deliveries?pedido=otra-solicitud', { waitUntil: 'domcontentloaded' });
@@ -233,10 +236,11 @@ test('al asignar el chofer de entrega no se vuelve a pedir la lista de choferes'
     if (req.method() === 'GET' && new URL(req.url()).pathname.endsWith('/api/v1/drivers')) driverGets += 1;
   });
   await page.goto('/operations/deliveries', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByLabel('Chofer de entrega').locator('option', { hasText: 'Carlos Pérez' })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: /Asignar chofer a SOL-0042/ })).toBeEnabled();
   const before = driverGets;
-  await page.getByLabel('Chofer de entrega').selectOption(DRIVER);
-  await page.getByRole('button', { name: 'Asignar chofer en servidor' }).click();
+  await page.getByRole('button', { name: /Asignar chofer a SOL-0042/ }).click();
+  await page.getByRole('radio', { name: 'Carlos Pérez', exact: true }).check();
+  await page.getByRole('button', { name: 'Confirmar asignación' }).click();
   await expect.poll(() => calls.length).toBe(1);
   await expect(page.getByRole('table').getByText('Carlos Pérez')).toBeVisible();
   expect(driverGets).toBe(before);

@@ -42,6 +42,8 @@ export interface DeliveryRow {
   driverName: string | null;
   paymentStatus: string;
   trackingNumber: string;
+  slotEndTime?: string | null;
+  scheduling?: BackendOrderDetail['scheduling'];
 }
 
 const isDeliveryStatus = (s: string): s is DeliveryServerStatus =>
@@ -100,11 +102,13 @@ export function mapOrderToDeliveryRow(
       null,
     paymentStatus: raw.paymentStatus,
     trackingNumber: `SOL-${String(raw.number).padStart(4, '0')}`,
+    slotEndTime: outbound?.slot?.endTime ?? null,
+    scheduling: raw.scheduling,
   };
 }
 
 /** Carga las solicitudes de entrega a domicilio desde el servidor (sin localStorage). */
-export async function fetchDeliveryRows(): Promise<DeliveryRow[]> {
+export async function fetchDeliveryRows(options: { onScope?(scope: { partial: boolean; missingDetails: number }): void } = {}): Promise<DeliveryRow[]> {
   const [lists, drivers] = await Promise.all([
     Promise.all(DELIVERY_STATUSES.map((status) => listOrders({ status, pageSize: 100 }))),
     listDrivers().catch(() => [] as BackendDriver[]),
@@ -132,6 +136,7 @@ export async function fetchDeliveryRows(): Promise<DeliveryRow[]> {
     if (da !== db) return da.localeCompare(db);
     return b.number - a.number;
   });
+  options.onScope?.({ partial: lists.some(list => list.total > list.data.length), missingDetails: details.filter(result => result.status === 'rejected').length });
   return rows;
 }
 

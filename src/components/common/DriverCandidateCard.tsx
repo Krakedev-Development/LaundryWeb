@@ -1,5 +1,6 @@
 ﻿import type { Driver } from '../../types';
 import type { DriverCandidate } from '../../services/geo/DispatchService';
+import './driverCandidate.css';
 import {
   formatArrival,
   formatDistance,
@@ -18,19 +19,26 @@ export function DriverCandidateCard({
   selected,
   disabled = false,
   onSelect,
+  destination = 'recogida',
+  showEstimates = true,
 }: {
-  driver: Driver;
-  candidate: DriverCandidate;
+  driver: Pick<
+    Driver,
+    'id' | 'name' | 'status' | 'facilityName' | 'activeOrders'
+  >;
+  candidate: Partial<DriverCandidate>;
   recommended: boolean;
   selected: boolean;
   disabled?: boolean;
   onSelect(): void;
+  destination?: 'recogida' | 'entrega';
+  showEstimates?: boolean;
 }) {
   const max = candidate.maxOrders;
   const load = candidate.activeStopsCount ?? driver.activeOrders;
   const validLoad = Number.isFinite(load) && load >= 0;
   const validMax = max != null && Number.isFinite(max) && max > 0;
-  const reasons = candidate.reasons.filter(
+  const reasons = (candidate.reasons ?? []).filter(
     (reason) => !/^Carga \d/.test(reason) && !/^Disponible · a /.test(reason),
   );
   return (
@@ -69,20 +77,28 @@ export function DriverCandidateCard({
             className="mt-1 size-4 shrink-0 accent-primary"
           />
         </span>
-        <dl className="dispatch-driver-metrics">
-          <div>
-            <dt>Llegada estimada</dt>
-            <dd>{formatArrival(candidate.etaSeconds)}</dd>
-          </div>
-          <div>
-            <dt
-              aria-label="Distancia estimada a recogida"
-              title="Distancia estimada a recogida"
-            >
-              Distancia a recogida
-            </dt>
-            <dd>{formatDistance(candidate.distanceMeters)}</dd>
-          </div>
+        <dl
+          className={
+            showEstimates ? 'dispatch-driver-metrics' : 'dispatch-driver-load'
+          }
+        >
+          {showEstimates && (
+            <>
+              <div>
+                <dt>Llegada estimada</dt>
+                <dd>{formatArrival(candidate.etaSeconds)}</dd>
+              </div>
+              <div>
+                <dt
+                  aria-label={`Distancia estimada a ${destination}`}
+                  title={`Distancia estimada a ${destination}`}
+                >
+                  Distancia a {destination}
+                </dt>
+                <dd>{formatDistance(candidate.distanceMeters)}</dd>
+              </div>
+            </>
+          )}
           <div>
             <dt>Carga actual</dt>
             <dd>
@@ -107,13 +123,20 @@ export function DriverCandidateCard({
         </summary>
         <div className="mt-2 space-y-1.5 leading-relaxed">
           <p>Sede: {driver.facilityName}</p>
-          <p>
-            Desvío adicional estimado: {formatDistance(candidate.detourMeters)}
-          </p>
-          {(candidate.routeFit === 'GPS_PENDING' ||
-            candidate.etaSeconds == null) && (
-            <p>GPS pendiente. No hay una estimación de llegada disponible.</p>
+          {showEstimates && (
+            <p>
+              Desvío adicional estimado:{' '}
+              {formatDistance(candidate.detourMeters)}
+            </p>
           )}
+          {showEstimates &&
+            (candidate.routeFit === 'GPS_PENDING' ? (
+              <p>GPS pendiente. No hay una estimación de llegada disponible.</p>
+            ) : (
+              candidate.etaSeconds == null && (
+                <p>No hay una estimación de llegada disponible.</p>
+              )
+            ))}
           {!validMax && <p>Capacidad máxima no informada.</p>}
           {reasons.map((reason, i) => (
             <p key={i}>{reason}</p>
