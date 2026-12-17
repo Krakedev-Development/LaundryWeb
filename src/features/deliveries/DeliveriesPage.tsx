@@ -1,3 +1,5 @@
+import { CalendarClock, Truck, CheckCircle2, Package } from 'lucide-react';
+import { MetricCard } from '../../components/common/MetricCard';
 import { useEffect, useRef, useState } from 'react';
 import {
   Link,
@@ -63,21 +65,29 @@ export function DeliveriesPage() {
     {
       label: 'A entregar hoy',
       value: metrics.today,
+      icon: CalendarClock,
+      subtitle: 'Programadas para hoy',
       help: 'Entregas cargadas cuya fecha programada es hoy, independientemente de su estado.',
     },
     {
       label: 'En ruta',
       value: metrics.route,
+      icon: Truck,
+      subtitle: 'En ruta o en domicilio',
       help: 'Solicitudes en ruta o en domicilio.',
     },
     {
       label: 'Entregadas (franja hoy)',
       value: metrics.delivered,
+      icon: CheckCircle2,
+      subtitle: 'Franja de hoy',
       help: 'Estado Entregada y fecha programada de hoy. No se calcula por la fecha de confirmación.',
     },
     {
       label: 'En cola',
       value: metrics.queue,
+      icon: Package,
+      subtitle: 'Total cargado',
       help: 'Todas las solicitudes de entrega a domicilio cargadas, incluidas las entregadas.',
     },
   ];
@@ -87,17 +97,22 @@ export function DeliveriesPage() {
         title="Entregas"
         subtitle="Gestiona las asignaciones y el seguimiento de entregas a domicilio."
       />
-      <dl
+      <section
         className="delivery-operational-summary"
         aria-label="Resumen operativo"
       >
-        {summary.map((metric) => (
+        {summary.map(({ icon: Icon, ...metric }, index) => (
           <div key={metric.label} title={metric.help}>
-            <dt>{metric.label}</dt>
-            <dd>{data.hasLoaded ? metric.value : '—'}</dd>
+            <MetricCard
+              title={metric.label}
+              value={data.hasLoaded ? metric.value : '—'}
+              subtitle={metric.subtitle}
+              icon={<Icon className="size-5" aria-hidden="true" />}
+              variant={index === 2 ? 'success' : 'default'}
+            />
           </div>
         ))}
-      </dl>
+      </section>
       {data.error && data.hasLoaded && (
         <p className="text-xs text-amber-800">
           El resumen corresponde a la última consulta disponible.

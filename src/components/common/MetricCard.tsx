@@ -55,6 +55,8 @@ export const MetricCard: React.FC<MetricCardProps> = ({
 
   return (
     <motion.div
+      role="group"
+      aria-label={title}
       onClick={onClick}
       whileHover={{ y: -2 }}
       whileTap={onClick ? { scale: 0.985 } : undefined}
@@ -75,10 +77,15 @@ export const MetricCard: React.FC<MetricCardProps> = ({
             {title}
           </p>
           <div className="mt-2.5 flex flex-wrap items-baseline gap-2">
-            <AnimatedMetricValue
-              value={value}
-              className="text-3xl font-extrabold tracking-tight text-ink"
-            />
+            <span data-metric-value>
+              <span className="sr-only">{value}</span>
+              <span aria-hidden="true">
+                <AnimatedMetricValue
+                  value={value}
+                  className="text-3xl font-extrabold tracking-tight text-ink"
+                />
+              </span>
+            </span>
             {trend && (
               <span
                 className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-bold tabular-nums ${

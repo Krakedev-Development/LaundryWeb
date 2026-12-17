@@ -1,3 +1,5 @@
+import { ChartNoAxesCombined } from 'lucide-react';
+import { MetricCard } from '../../components/common/MetricCard';
 import React from 'react';
 import { motion } from 'motion/react';
 import {
@@ -51,13 +53,10 @@ function Card({
   );
 }
 
-function Stat({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
+function Stat({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
   return (
-    <div className="rounded-2xl border border-sky-900/10 bg-gradient-to-br from-sky-50/80 to-white px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]">
-      <p className="text-xs font-semibold text-slate-600">{label}</p>
-      <p className="mt-1 text-lg font-bold tabular-nums text-ink">{value}</p>
-      {hint && <p className="mt-0.5 text-[11px] text-subtle">{hint}</p>}
-    </div>
+    <MetricCard title={label} value={value} subtitle={hint}
+      icon={<ChartNoAxesCombined className="size-5" aria-hidden="true" />} />
   );
 }
 
@@ -308,7 +307,7 @@ export function PunctualitySection({ report }: Props) {
       <PunctualityCard title="Recogidas" data={p.pickup} overdue={p.overdueNow.pickup} />
       <PunctualityCard title="Entregas" data={p.delivery} overdue={p.overdueNow.delivery} />
       <Card title="Tiempo de ciclo" description="Desde que el cliente crea la solicitud hasta que la recibe.">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Stat label="Promedio solicitud a entrega" value={hours(p.averageCycleHours)} />
           <Stat label="Promedio en planta" value={hours(report.plant.averagePlantHours)} hint="De la recepción a lista" />
         </div>
@@ -326,7 +325,7 @@ export function RevenueSection({ report }: Props) {
         title="Cobrado en el período"
         description="Solicitudes creadas en el rango, pagadas y no canceladas. Los montos incluyen impuestos."
       >
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Stat label="Cobrado" value={money(r.collected)} hint={`${r.paidOrders} solicitudes pagadas`} />
           <Stat label="Neto tras reembolsos" value={money(r.net)} hint={`Reembolsos: ${money(r.refunds)}`} />
           <Stat label="Ticket promedio" value={money(r.averageTicket)} />
@@ -336,7 +335,7 @@ export function RevenueSection({ report }: Props) {
         </div>
       </Card>
       <Card title="Por cobrar" description="Lo que aún falta cobrar o definir.">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Stat label="Pendientes de pago" value={money(r.unpaid.amount)} hint={`${r.unpaid.orders} solicitudes del período`} />
           <Stat label="Importe por definir" value={r.pendingAmount} hint="Solicitudes del período esperando pesaje" />
           <Stat label="Cargos pendientes" value={money(c.chargesPending.amount)} hint={`${c.chargesPending.count} cargos, a hoy`} />
@@ -352,7 +351,7 @@ export function PlantSection({ report }: Props) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card title="Planta" description="Pesaje de las solicitudes del período y carga actual.">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Stat label="En planta ahora" value={current.inPlant} />
           <Stat label="Esperando pesaje ahora" value={current.pendingWeighing} />
           <Stat label="Solicitudes pesadas" value={plant.weighedOrders} />
@@ -369,7 +368,7 @@ export function PlantSection({ report }: Props) {
           </span>
         }
       >
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Stat label="Total" value={incidents.total} />
           <Stat label="Abiertas" value={incidents.open} />
           <Stat label="Resueltas" value={incidents.resolved} />
@@ -403,7 +402,7 @@ export function CustomersSection({ report }: Props) {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       <Card title="Clientes con solicitudes" description="Clientes que crearon al menos una solicitud en el período.">
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <Stat label="Activos" value={c.active} />
           <Stat label="Primera solicitud" value={c.firstTime} hint="Nunca habían pedido" />
           <Stat label="Recurrentes" value={c.returning} hint="Ya habían pedido antes" />

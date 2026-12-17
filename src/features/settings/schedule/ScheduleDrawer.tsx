@@ -1,3 +1,5 @@
+import { MetricCard } from '../../../components/common/MetricCard';
+import { Users } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Modal } from '../../../shared/ui/Modal';
@@ -151,20 +153,20 @@ export function ScheduleDrawer({
             </dl>
             {slot && (
               <div className="space-y-4 border-y border-slate-200 py-5">
-                <dl className="grid grid-cols-3 gap-3 text-xs text-slate-500">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   {[
                     ['Totales', slot.capacity],
                     ['Reservados', slot.reservedCount],
                     ['Disponibles', availableSeats(slot)],
                   ].map(([label, value]) => (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd className="mt-1 text-2xl font-semibold tabular-nums text-ink">
-                        {value}
-                      </dd>
-                    </div>
+                    <MetricCard
+                      key={label}
+                      title={String(label)}
+                      value={value}
+                      icon={<Users className="size-5" aria-hidden="true" />}
+                    />
                   ))}
-                </dl>
+                </div>
                 <OccupancyBar slot={slot} />
                 <span
                   className={`inline-block rounded-md border px-2 py-1 text-xs ${availabilityTone[availability(slot)]}`}

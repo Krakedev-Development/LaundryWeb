@@ -254,8 +254,7 @@ test('bandeja de ancho completo, métricas preservadas y modal contextual sin pr
   const { state, open } = await setup(page);
   await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(state.rankCalls).toHaveLength(0);
-  const metrics = await page.getByRole('definition').allTextContents();
-  expect(metrics).toEqual(['4', '2', '1', '5']);
+  await expect(page.locator('[aria-label="Resumen operativo"] [data-metric-value] > .sr-only')).toHaveText(['4', '2', '1', '5']);
   await expect(page.getByRole('table')).toHaveCount(1);
   await page.screenshot({
     path: 'artifacts/deliveries/inbox.png',
@@ -304,12 +303,7 @@ test('vistas, búsqueda y filtros compatibles no repiten consultas ni alteran el
     page.getByText('No se encontraron entregas.', { exact: true }),
   ).toBeVisible();
   expect(state.listCalls).toBe(calls);
-  expect(await page.getByRole('definition').allTextContents()).toEqual([
-    '4',
-    '2',
-    '1',
-    '5',
-  ]);
+  await expect(page.locator('[aria-label="Resumen operativo"] [data-metric-value] > .sr-only')).toHaveText(['4', '2', '1', '5']);
 });
 
 test('franja pasada es informativa; programación ausente o requerimiento oficial tienen acciones propias', async ({
@@ -569,7 +563,10 @@ test('responsive: bandeja, modal y footer sin desbordes con sidebar expandido y 
       'background-color',
       'rgb(10, 47, 99)',
     );
-    await expect(page.locator('dialog > div')).toHaveCSS('border-top-width', '0px');
+    await expect(page.locator('dialog > div')).toHaveCSS(
+      'border-top-width',
+      '0px',
+    );
     expect(button.y + button.height).toBeLessThanOrEqual(height);
     expect(modal.x).toBeGreaterThanOrEqual(0);
     expect(
@@ -693,11 +690,6 @@ test('un detalle no disponible se omite como antes y el alcance del resumen se i
   await expect(
     page.getByText(/1 detalles no estuvieron disponibles/),
   ).toBeVisible();
-  expect(await page.getByRole('definition').allTextContents()).toEqual([
-    '3',
-    '2',
-    '0',
-    '4',
-  ]);
+  await expect(page.locator('[aria-label="Resumen operativo"] [data-metric-value] > .sr-only')).toHaveText(['3', '2', '0', '4']);
   await expect(page.getByRole('table').getByText('SOL-3005')).toHaveCount(0);
 });

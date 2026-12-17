@@ -5,27 +5,10 @@
 .delivery-operational-summary {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  overflow: hidden;
-  border: 1px solid var(--color-slate-200, #e2e8f0);
-  border-radius: 12px;
-  background: white;
+  gap: 20px;
 }
-.delivery-operational-summary > div {
-  padding: 14px 20px;
-}
-.delivery-operational-summary > div + div {
-  border-left: 1px solid var(--color-slate-200, #e2e8f0);
-}
-.delivery-operational-summary dt {
-  font-size: 12px;
-  color: var(--color-slate-500, #64748b);
-}
-.delivery-operational-summary dd {
-  margin-top: 6px;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--color-ink, #103657);
-  font-variant-numeric: tabular-nums;
+.delivery-operational-summary > div > div {
+  height: 100%;
 }
 .delivery-inbox {
   background: white;
@@ -218,12 +201,6 @@ dialog.delivery-assignment-dialog {
   .delivery-operational-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .delivery-operational-summary > div:nth-child(3) {
-    border-left: 0;
-  }
-  .delivery-operational-summary > div:nth-child(n + 3) {
-    border-top: 1px solid var(--color-slate-200, #e2e8f0);
-  }
   .delivery-tabs {
     gap: 12px;
     padding: 0 16px;
@@ -298,8 +275,13 @@ dialog.delivery-assignment-dialog {
 }
 
 /* Glacier + Pistachio surfaces on the refactored operational inboxes. */
-.delivery-inbox,
-.delivery-operational-summary {
+.delivery-inbox {
   border-color: var(--color-line);
   box-shadow: var(--shadow-card);
+}
+
+@container (max-width: 430px) {
+  .delivery-operational-summary {
+    grid-template-columns: 1fr;
+  }
 }

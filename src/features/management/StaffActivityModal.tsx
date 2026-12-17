@@ -1,3 +1,4 @@
+import { MetricCard } from '../../components/common/MetricCard';
 import { useEffect, useMemo, useState } from 'react';
 import { Activity, CalendarClock, ChevronLeft, ChevronRight, LogIn } from 'lucide-react';
 import { Modal } from '../../shared/ui/Modal';
@@ -117,15 +118,10 @@ export function StaffActivityModal({
           </p>
         ) : (
           <>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {cards.map(({ label, value, Icon }) => (
-                <div key={label} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
-                  <p className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                    <Icon size={15} className="text-primary" aria-hidden="true" />
-                    {label}
-                  </p>
-                  <p className="mt-1.5 text-base font-semibold text-slate-900">{value}</p>
-                </div>
+                <MetricCard key={label} title={label} value={value}
+                  icon={<Icon className="size-5" aria-hidden="true" />} />
               ))}
             </div>
 
