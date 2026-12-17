@@ -164,6 +164,8 @@ export interface OrderTimelineEvent {
 }
 
 export interface Order {
+  /** Datos geográficos y de agenda informados por el servidor, sin respaldos del adaptador. */
+  pickupSource?: { coordinates?: { lat: number; lng: number }; date?: string; timeSlot?: string; address?: string };
   legacyInbound?: import('../services/fulfillment').FulfillmentLeg;
   pickupNeedsScheduling?: boolean;
   businessVersion?: number;
@@ -270,6 +272,8 @@ export interface Driver {
     address: string;
     lastUpdated: string;
     simulated?: boolean;
+    /** El servidor informó ambas coordenadas; distingue GPS de respaldos de la sede. */
+    reported?: boolean;
   };
 }
 

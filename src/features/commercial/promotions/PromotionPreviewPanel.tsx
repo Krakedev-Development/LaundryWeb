@@ -93,7 +93,7 @@ export function PromotionPreviewPanel({
         </button>
       </div>
       <FormatSelector value={format} onChange={setFormat} label="Formato de la vista previa" />
-      <div className="flex justify-center rounded-xl bg-[#E9EDF3] px-4 py-5">
+      <div className="flex justify-center rounded-xl bg-sky-100/60 px-4 py-5">
         <PromotionPreview format={format} data={data} maxBodyHeight={360} />
       </div>
       <p className="text-xs text-subtle">
@@ -111,7 +111,7 @@ export function PromotionPreviewPanel({
             <div className="mx-auto max-w-md">
               <FormatSelector value={format} onChange={setFormat} label="Formato de la vista ampliada" />
             </div>
-            <div className="overflow-x-auto rounded-xl bg-[#E9EDF3] px-4 py-8">
+            <div className="overflow-x-auto rounded-xl bg-sky-100/60 px-4 py-8">
               {/* Mismo componente a mayor escala: conserva las proporciones del teléfono. */}
               <div style={{ zoom: 1.3, width: PROMOTION_FORMATS[format].width }} className="mx-auto">
                 <PromotionPreview format={format} data={data} maxBodyHeight={460} />

@@ -17,6 +17,7 @@ const UUID_RE =
 export function useDriverCandidates(
   order: Order | undefined,
   type: 'pickup' | 'delivery',
+  refreshKey = 0,
 ) {
   const { drivers } = useApp();
   const policy = storageService.getWorkflow().businessPolicy;
@@ -32,9 +33,21 @@ export function useDriverCandidates(
   const snapshot = drivers
     .map(
       (d) =>
-        `${d.id}:${d.status}:${d.activeOrders}:${d.maxOrders}:${d.facilityId}:${d.zoneId}:${d.rating}:${d.authorizedZoneIds?.join(',')}:${isLocationStale(d.location.lastUpdated)}`,
+        `${d.id}:${d.status}:${d.activeOrders}:${d.maxOrders}:${d.facilityId}:${d.zoneId}:${d.rating}:${d.authorizedZoneIds?.join(',')}:${d.location.lat}:${d.location.lng}:${isLocationStale(d.location.lastUpdated)}`,
     )
     .join('|');
+  const scope = JSON.stringify([
+    order?.id,
+    order?.facilityId,
+    type,
+    snapshot,
+    policy.enforceDriverLimit,
+    policy.driverLimit,
+    coordinates?.lat,
+    coordinates?.lng,
+    refreshKey,
+  ]);
+  const [resolvedScope, setResolvedScope] = useState('');
   useEffect(() => {
     setCandidates([]);
     setExcluded([]);
@@ -87,6 +100,7 @@ export function useDriverCandidates(
               detourMeters: c.detourMeters,
               routeFit: c.routeFit,
               activeStopsCount: c.activeStopsCount,
+              maxOrders: c.maxOrders,
               score: c.score,
               reasons: c.reasons,
             })),
@@ -105,18 +119,31 @@ export function useDriverCandidates(
       }
       const value = await evaluateLocalFallback();
       if (controller.signal.aborted) return;
-      setCandidates(value.candidates);
+      setCandidates(
+        value.candidates.map((c) => ({
+          ...c,
+          maxOrders:
+            typeof policy.driverLimit === 'number' && policy.driverLimit > 0
+              ? policy.driverLimit
+              : undefined,
+        })),
+      );
       setExcluded(value.excluded);
     };
 
     void run()
       .catch((e) => {
         if (!controller.signal.aborted) {
-          setError(e instanceof Error ? e.message : 'No se pudieron evaluar choferes.');
+          setError(
+            e instanceof Error ? e.message : 'No se pudieron evaluar choferes.',
+          );
         }
       })
       .finally(() => {
-        if (!controller.signal.aborted) setLoading(false);
+        if (!controller.signal.aborted) {
+          setResolvedScope(scope);
+          setLoading(false);
+        }
       });
     return () => controller.abort();
   }, [
@@ -128,6 +155,13 @@ export function useDriverCandidates(
     policy.driverLimit,
     coordinates?.lat,
     coordinates?.lng,
+    refreshKey,
   ]);
-  return { candidates, excluded, loading, error };
+  const current = resolvedScope === scope;
+  return {
+    candidates: current ? candidates : [],
+    excluded: current ? excluded : [],
+    loading: !!order && !!coordinates && (!current || loading),
+    error: current ? error : '',
+  };
 }

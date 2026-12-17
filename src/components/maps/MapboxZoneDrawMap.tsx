@@ -107,13 +107,13 @@ export function MapboxZoneDrawMap({
           id: 'draw-ref-zones-fill',
           type: 'fill',
           source: REF_ZONES_SOURCE,
-          paint: { 'fill-color': '#94A3B8', 'fill-opacity': 0.12 },
+          paint: { 'fill-color': '#8496AF', 'fill-opacity': 0.12 },
         });
         map.addLayer({
           id: 'draw-ref-zones-line',
           type: 'line',
           source: REF_ZONES_SOURCE,
-          paint: { 'line-color': '#64748B', 'line-width': 1.5, 'line-dasharray': [2, 2] },
+          paint: { 'line-color': '#5F7089', 'line-width': 1.5, 'line-dasharray': [2, 2] },
         });
       }
 
@@ -165,7 +165,7 @@ export function MapboxZoneDrawMap({
 
   return (
     <div
-      className="relative w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+      className="relative w-full overflow-hidden rounded-2xl border border-sky-900/15 bg-sky-50 shadow-[0_18px_40px_-20px_rgba(10,31,68,0.45)]"
       style={{ height }}
     >
       <div

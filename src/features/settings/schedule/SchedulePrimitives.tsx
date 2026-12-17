@@ -1,4 +1,5 @@
-import { Info } from 'lucide-react';
+import { MetricCard } from '../../../components/common/MetricCard';
+import { Info, CalendarClock } from 'lucide-react';
 import { btnSecondary } from '../../../shared/ui/controls';
 import {
   availabilityLabels,
@@ -17,18 +18,18 @@ export function ScheduleSummary({
 }) {
   return (
     <div>
-      <dl
-        className={`grid grid-cols-2 divide-x divide-slate-200 rounded-xl border border-slate-200 bg-slate-50/60 ${items.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-4'}`}
+      <div
+        className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${items.length === 3 ? 'xl:grid-cols-3' : 'xl:grid-cols-4'}`}
       >
         {items.map((item) => (
-          <div key={item.label} className="px-4 py-3">
-            <dt className="text-xs text-slate-500">{item.label}</dt>
-            <dd className="mt-1 text-2xl font-semibold tabular-nums tracking-tight text-ink">
-              {item.value}
-            </dd>
-          </div>
+          <MetricCard
+            key={item.label}
+            title={item.label}
+            value={item.value}
+            icon={<CalendarClock className="size-5" aria-hidden="true" />}
+          />
         ))}
-      </dl>
+      </div>
       <p className="mt-2 text-xs text-slate-500">{scope}</p>
     </div>
   );

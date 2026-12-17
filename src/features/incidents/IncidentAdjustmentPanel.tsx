@@ -242,7 +242,7 @@ export const IncidentAdjustmentPanel: React.FC<IncidentAdjustmentPanelProps> = (
             className={field}
           />
         </label>
-        <div className="rounded-xl border border-slate-200 bg-white p-3">
+        <div className="rounded-xl border border-sky-900/10 bg-white p-3">
           <p className="text-slate-500">
             Total actual: <strong className="text-slate-900">${preview.currentTotal.toFixed(2)}</strong>
           </p>

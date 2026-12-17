@@ -53,19 +53,25 @@ export function OrderRouteMap({
     : order.pickup.driverId;
   const driver = drivers.find((d) => d.id === driverId);
 
-  // Solo hay telemetría si hay conductor asignado con ubicación y está activamente en ruta
+  const hasValidCoord = (
+    c?: { lat: number; lng: number } | null,
+  ): c is { lat: number; lng: number } =>
+    Boolean(c && Number.isFinite(c.lat) && Number.isFinite(c.lng) && (c.lat !== 0 || c.lng !== 0));
+
+  // Solo hay telemetría si hay conductor asignado con ubicación válida y está activamente en ruta
   const hasTelemetry = Boolean(
-    driver?.location &&
+    hasValidCoord(driver?.location) &&
     ((isPickupStage && isPickupInRoute) ||
       isHeadingToFacility ||
       (isDeliveryStage && isDeliveryInRoute)),
   );
 
-  const target = isHeadingToFacility
+  const rawTarget = isHeadingToFacility
     ? facility?.coordinates
     : isDeliveryStage
       ? order.deliveryAddress.coordinates
       : order.customerAddress.coordinates;
+  const target = hasValidCoord(rawTarget) ? rawTarget : undefined;
 
   const origin = hasTelemetry ? driver?.location : null;
 
@@ -169,7 +175,7 @@ export function OrderRouteMap({
   return (
     <section
       ref={mapSection}
-      className="rounded-xl border border-slate-200 bg-white p-4 space-y-3 overflow-auto"
+      className="rounded-xl border border-sky-900/10 bg-white p-4 space-y-3 overflow-auto"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">

@@ -57,13 +57,14 @@ test('la cola de despacho sale del servidor y la asignación se confirma con el 
   await page.goto('/operations/dispatch');
   const item = page.getByRole('button', { name: /SOL-3001/ });
   await expect(item).toBeVisible();
+  await item.click();
   await page.getByRole('radio').first().check();
-  await page.getByRole('button', { name: 'Asignar chofer seleccionado' }).click();
+  await page.getByRole('button', { name: 'Confirmar asignación' }).click();
   await expect(page.getByText('La solicitud SOL-3001 ya tiene chofer.')).toBeVisible();
   expect(calls).toHaveLength(1);
   expect(calls[0]).toMatchObject({ leg: 'INBOUND', expectedVersion: 3 });
   // Se vuelve a consultar la cola: ya no espera chofer.
-  await expect(page.getByText('No hay solicitudes pendientes de asignación.')).toBeVisible();
+  await expect(page.getByText('Sin recogidas pendientes')).toBeVisible();
 });
 
 test('sin conexión la asignación falla con un aviso y nada cambia en el navegador', async ({ page }) => {
@@ -72,11 +73,14 @@ test('sin conexión la asignación falla con un aviso y nada cambia en el navega
   await page.goto('/operations/dispatch');
   await expect(page.getByRole('button', { name: /SOL-3001/ })).toBeVisible();
   const before = await localOrder(page);
+  await page.getByRole('button', { name: /SOL-3001/ }).click();
   await page.getByRole('radio').first().check();
-  await page.getByRole('button', { name: 'Asignar chofer seleccionado' }).click();
-  await expect(page.getByText('No se asignó el chofer')).toBeVisible();
+  await page.getByRole('button', { name: 'Confirmar asignación' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
   await expect(page.getByText(/No se pudo conectar con el servidor. La solicitud sigue sin chofer/)).toBeVisible();
   expect(calls).toHaveLength(1);
+  await expect(page.getByRole('radio').first()).toBeChecked();
+  await page.getByRole('button', { name: 'Cancelar', exact: true }).click();
   // La solicitud sigue en la cola y el almacenamiento local no registró ninguna asignación.
   await expect(page.getByRole('button', { name: /SOL-3001/ })).toBeVisible();
   expect(await localOrder(page)).toEqual(before);
@@ -88,7 +92,7 @@ test('si el servidor no responde no hay cola y se puede reintentar', async ({ pa
   await page.goto('/operations/dispatch');
   const alert = page.getByRole('alert').filter({ hasText: 'No se pudo cargar la cola de despacho' });
   await expect(alert).toContainText('Sin conexión no se puede asignar chofer.');
-  await expect(page.getByText('No hay solicitudes pendientes de asignación.')).toBeVisible();
+  await expect(page.getByText('Sin recogidas pendientes')).toHaveCount(0);
   state.list = 'ok';
   await alert.getByRole('button', { name: 'Reintentar' }).click();
   await expect(page.getByRole('button', { name: /SOL-3001/ })).toBeVisible();
@@ -104,8 +108,8 @@ test('con ?pedido= Despacho preselecciona esa solicitud y no pide notas de asign
     summary('CONFIRMED', facilityId),
   ];
   await page.goto(`/operations/dispatch?pedido=${ORDER}`);
-  await expect(page.getByRole('button', { name: /SOL-3001/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByRole('button', { name: /SOL-3002/ })).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('dialog')).toContainText('Solicitud SOL-3001');
+  await expect(page.getByRole('button', { name: 'Confirmar asignación' })).toBeDisabled();
   await expect(page.getByLabel('Notas de asignación')).toHaveCount(0);
 });
 
@@ -138,7 +142,7 @@ test('Despacho solo muestra recogidas: no hay selector de Entregas', async ({ pa
   await mockServer(page);
   await page.goto('/operations/dispatch');
   await expect(page.getByRole('button', { name: /SOL-3001/ })).toBeVisible();
-  await expect(page.getByText(/recogidas pendientes de chofer/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Recogidas pendientes (1)' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Entregas', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Recogidas', exact: true })).toHaveCount(0);
 });

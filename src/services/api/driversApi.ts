@@ -114,9 +114,6 @@ export async function updateDriver(
 
 // ---------------------------------------------------------------- Mappers
 
-const GYE_LAT = -2.1894;
-const GYE_LNG = -79.8891;
-
 export function mapBackendDriverToDriver(
   raw: BackendDriver,
   existing?: Driver,
@@ -127,12 +124,12 @@ export function mapBackendDriverToDriver(
     raw.facilityName ||
     matchedFacility?.name ||
     existing?.facilityName ||
-    'Sede Operativa Guayaquil';
+    'Sede asignada';
 
   const zoneId =
-    matchedFacility?.zoneId || existing?.zoneId || 'ZONA-GYE-CENTRO';
+    matchedFacility?.zoneId || existing?.zoneId || '';
   const zoneName =
-    matchedFacility?.zone || existing?.zoneName || 'Guayaquil';
+    matchedFacility?.zone || existing?.zoneName || '';
 
   let vehicleType: 'VAN' | 'MOTO' | 'CAMIONETA' = 'VAN';
   const vUpper = (raw.vehicle || existing?.vehicleType || '').toUpperCase();
@@ -142,15 +139,25 @@ export function mapBackendDriverToDriver(
     vehicleType = 'CAMIONETA';
   }
 
-  const lat =
-    raw.latitude !== null && raw.latitude !== undefined && Number.isFinite(raw.latitude)
-      ? Number(raw.latitude)
-      : matchedFacility?.coordinates.lat ?? existing?.location?.lat ?? GYE_LAT;
+  const hasRawCoords =
+    raw.latitude !== null &&
+    raw.latitude !== undefined &&
+    raw.longitude !== null &&
+    raw.longitude !== undefined &&
+    Number.isFinite(Number(raw.latitude)) &&
+    Number.isFinite(Number(raw.longitude));
 
-  const lng =
-    raw.longitude !== null && raw.longitude !== undefined && Number.isFinite(raw.longitude)
-      ? Number(raw.longitude)
-      : matchedFacility?.coordinates.lng ?? existing?.location?.lng ?? GYE_LNG;
+  const lat = hasRawCoords
+    ? Number(raw.latitude)
+    : existing?.location?.lastUpdated
+      ? existing.location.lat
+      : 0;
+
+  const lng = hasRawCoords
+    ? Number(raw.longitude)
+    : existing?.location?.lastUpdated
+      ? existing.location.lng
+      : 0;
 
   return {
     id: raw.id,
@@ -186,6 +193,7 @@ export function mapBackendDriverToDriver(
       // parecer recién ubicado (queda como "sin ubicación registrada").
       lastUpdated: raw.locationAt ? new Date(raw.locationAt).toISOString() : '',
       simulated: existing?.location?.simulated ?? false,
+      reported: raw.latitude != null && raw.longitude != null && Number.isFinite(raw.latitude) && Number.isFinite(raw.longitude),
     },
   };
 }

@@ -1,3 +1,4 @@
+import './modalHeader.css';
 import React, { useEffect, useRef } from 'react';
 import { motion } from 'motion/react';
 import { MapPinned, X } from 'lucide-react';
@@ -39,7 +40,7 @@ export function Dialog({
         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
         className="flex max-h-[92dvh] w-full flex-col overflow-hidden rounded-3xl bg-white"
       >
-        <header className="ops-dialog-header">
+        <header className="modal-header-theme ops-dialog-header">
           <span className="ops-icon">
             <MapPinned aria-hidden="true" />
           </span>
@@ -57,7 +58,7 @@ export function Dialog({
             aria-label="Cerrar"
             whileTap={{ scale: 0.94 }}
             onClick={onClose}
-            className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200/70 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 ${focusRing}`}
+            className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-sky-900/10 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 ${focusRing}`}
           >
             <X size={18} />
           </motion.button>

@@ -1,139 +1,148 @@
-import { motion } from 'motion/react';
-import {
-  Building2,
-  Check,
-  Clock,
-  MapPin,
-  ShieldCheck,
-  UserRound,
-} from 'lucide-react';
-import type { Driver } from '../../types';
+﻿import type { Driver } from '../../types';
 import type { DriverCandidate } from '../../services/geo/DispatchService';
+import './driverCandidate.css';
+import {
+  formatArrival,
+  formatDistance,
+} from '../../shared/logisticsPresentation';
 
-const ROUTE_FIT_BADGE: Record<
-  NonNullable<DriverCandidate['routeFit']>,
-  { label: string; tone: string }
-> = {
-  ON_ROUTE: {
-    label: 'De paso en su ruta',
-    tone: 'border-emerald-200 bg-emerald-50 text-emerald-700',
-  },
-  NEAR_ROUTE: {
-    label: 'Cerca de su ruta',
-    tone: 'border-sky-200 bg-sky-50 text-sky-700',
-  },
-  DIRECT: {
-    label: 'Disponible · ruta directa',
-    tone: 'border-sky-200 bg-sky-50 text-sky-700',
-  },
-  DETOUR: {
-    label: 'Requiere desvío',
-    tone: 'border-amber-200 bg-amber-50 text-amber-800',
-  },
-  GPS_PENDING: {
-    label: 'GPS pendiente',
-    tone: 'border-slate-200 bg-slate-100 text-slate-600',
-  },
+const statusLabel = {
+  AVAILABLE: 'Disponible',
+  ON_SERVICE: 'En servicio',
+  BREAK: 'En pausa',
+  OFFLINE: 'Desconectado',
 };
-
 export function DriverCandidateCard({
   driver,
   candidate,
   recommended,
   selected,
+  disabled = false,
   onSelect,
+  destination = 'recogida',
+  showEstimates = true,
 }: {
-  driver: Driver;
-  candidate: DriverCandidate;
+  driver: Pick<
+    Driver,
+    'id' | 'name' | 'status' | 'facilityName' | 'activeOrders'
+  >;
+  candidate: Partial<DriverCandidate>;
   recommended: boolean;
   selected: boolean;
-  onSelect: () => void;
+  disabled?: boolean;
+  onSelect(): void;
+  destination?: 'recogida' | 'entrega';
+  showEstimates?: boolean;
 }) {
+  const max = candidate.maxOrders;
+  const load = candidate.activeStopsCount ?? driver.activeOrders;
+  const validLoad = Number.isFinite(load) && load >= 0;
+  const validMax = max != null && Number.isFinite(max) && max > 0;
+  const reasons = (candidate.reasons ?? []).filter(
+    (reason) => !/^Carga \d/.test(reason) && !/^Disponible · a /.test(reason),
+  );
   return (
-    <motion.label
-      whileHover={{ y: -2 }}
-      whileTap={{ scale: 0.99 }}
-      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-      className={`group block cursor-pointer rounded-2xl border p-4 transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${selected ? 'border-primary bg-primary-soft ring-1 ring-primary/20 shadow-sm' : 'border-slate-200/90 bg-white shadow-[var(--shadow-card)] hover:border-primary/40 hover:bg-slate-50/70'}`}
-    >
-      <div className="flex items-start gap-3">
-        <span
-          className={`flex size-10 shrink-0 items-center justify-center rounded-xl transition-colors ${selected ? 'bg-primary text-white shadow-xs' : 'bg-slate-100 text-primary'}`}
+    <article className={`dispatch-driver ${selected ? 'is-selected' : ''}`}>
+      <label className="dispatch-driver-choice">
+        <span className="flex items-start gap-2.5">
+          <span
+            aria-hidden="true"
+            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-sky-50 to-sky-100 text-xs font-semibold text-primary"
+          >
+            {driver.name
+              .trim()
+              .split(/\s+/)
+              .map((n) => n[0])
+              .slice(0, 2)
+              .join('')}
+          </span>
+          <span className="min-w-0 flex-1">
+            <strong className="block text-sm text-ink">{driver.name}</strong>
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-subtle">
+              <span>{statusLabel[driver.status]}</span>
+              {recommended && (
+                <span className="text-[10px] font-medium text-emerald-700">
+                  Recomendado por el sistema
+                </span>
+              )}
+            </span>
+          </span>
+          <input
+            type="radio"
+            name="dispatch-driver"
+            aria-label={driver.name}
+            checked={selected}
+            onChange={onSelect}
+            disabled={disabled}
+            className="mt-1 size-4 shrink-0 accent-primary"
+          />
+        </span>
+        <dl
+          className={
+            showEstimates ? 'dispatch-driver-metrics' : 'dispatch-driver-load'
+          }
         >
-          <UserRound className="size-5" aria-hidden="true" />
-        </span>
-        <div className="min-w-0 flex-1">
-          <span className="block text-sm font-bold tracking-tight text-ink">
-            {driver.name}
-          </span>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            {recommended && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/70 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                <ShieldCheck className="size-3" aria-hidden="true" />
-                Recomendado
-              </span>
+          {showEstimates && (
+            <>
+              <div>
+                <dt>Llegada estimada</dt>
+                <dd>{formatArrival(candidate.etaSeconds)}</dd>
+              </div>
+              <div>
+                <dt
+                  aria-label={`Distancia estimada a ${destination}`}
+                  title={`Distancia estimada a ${destination}`}
+                >
+                  Distancia a {destination}
+                </dt>
+                <dd>{formatDistance(candidate.distanceMeters)}</dd>
+              </div>
+            </>
+          )}
+          <div>
+            <dt>Carga actual</dt>
+            <dd>
+              {validLoad
+                ? `${load}${validMax ? `/${max}` : ' tramos'}`
+                : 'Sin información'}
+            </dd>
+            {validLoad && validMax && (
+              <progress
+                className="mt-1 block h-1 w-full max-w-20 accent-primary"
+                value={Math.min(load, max)}
+                max={max}
+                aria-label={`Carga de ${driver.name}: ${load} de ${max}`}
+              />
             )}
-            {candidate.routeFit && ROUTE_FIT_BADGE[candidate.routeFit] ? (
-              <span
-                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold ${ROUTE_FIT_BADGE[candidate.routeFit].tone}`}
-              >
-                {ROUTE_FIT_BADGE[candidate.routeFit].label}
-              </span>
-            ) : null}
           </div>
+        </dl>
+      </label>
+      <details className="px-3 pb-2 text-xs text-subtle">
+        <summary className="w-fit cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-primary">
+          Detalles del chofer
+        </summary>
+        <div className="mt-2 space-y-1.5 leading-relaxed">
+          <p>Sede: {driver.facilityName}</p>
+          {showEstimates && (
+            <p>
+              Desvío adicional estimado:{' '}
+              {formatDistance(candidate.detourMeters)}
+            </p>
+          )}
+          {showEstimates &&
+            (candidate.routeFit === 'GPS_PENDING' ? (
+              <p>GPS pendiente. No hay una estimación de llegada disponible.</p>
+            ) : (
+              candidate.etaSeconds == null && (
+                <p>No hay una estimación de llegada disponible.</p>
+              )
+            ))}
+          {!validMax && <p>Capacidad máxima no informada.</p>}
+          {reasons.map((reason, i) => (
+            <p key={i}>{reason}</p>
+          ))}
         </div>
-        <input
-          type="radio"
-          name="driver"
-          aria-label={driver.name}
-          checked={selected}
-          onChange={onSelect}
-          className="mt-1 size-4 shrink-0 cursor-pointer accent-primary"
-        />
-      </div>
-      <div className="my-3 grid grid-cols-2 gap-2">
-        <span className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
-          <Clock className="size-4 text-primary" aria-hidden="true" />
-          <span>
-            <strong className="font-bold text-ink">
-              {candidate.etaSeconds !== null
-                ? `${Math.ceil(candidate.etaSeconds / 60)} min`
-                : 'GPS pendiente'}
-            </strong>
-            <span className="block text-[10px] text-slate-500">
-              {candidate.etaSeconds !== null
-                ? 'Tiempo de llegada'
-                : 'En sede operativa'}
-            </span>
-          </span>
-        </span>
-        <span className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
-          <MapPin className="size-4 text-primary" aria-hidden="true" />
-          <span>
-            <strong className="font-bold text-ink">
-              {candidate.distanceMeters !== null
-                ? `${(candidate.distanceMeters / 1000).toFixed(1)} km`
-                : 'En sede'}
-            </strong>
-            <span className="block text-[10px] text-slate-500">
-              {candidate.distanceMeters !== null
-                ? 'Distancia estimada'
-                : 'En sede · GPS pendiente'}
-            </span>
-          </span>
-        </span>
-      </div>
-      <span className="flex items-center gap-1.5 text-[11px] text-slate-600">
-        <Building2 className="size-3.5 shrink-0" aria-hidden="true" />
-        {driver.facilityName}
-      </span>
-      <span className="mt-2 flex items-start gap-1.5 border-t border-slate-200/70 pt-2 text-[11px] leading-relaxed text-slate-500">
-        <Check
-          className="mt-0.5 size-3.5 shrink-0 text-emerald-600"
-          aria-hidden="true"
-        />
-        {candidate.reasons.join(' · ')}
-      </span>
-    </motion.label>
+      </details>
+    </article>
   );
 }

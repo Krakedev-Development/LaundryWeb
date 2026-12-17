@@ -95,7 +95,7 @@ export function SlideOverDrawer({
                 whileTap={{ scale: 0.94 }}
                 onClick={onClose}
                 aria-label="Cerrar panel"
-                className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200/70 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 ${focusRing}`}
+                className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-sky-900/10 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 ${focusRing}`}
               >
                 <X className="size-4" aria-hidden="true" />
               </motion.button>

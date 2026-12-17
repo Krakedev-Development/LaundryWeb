@@ -313,9 +313,8 @@ async function openSettings(page, list = true) {
 }
 const metric = (page, label) =>
   panel(page)
-    .locator('dl > div')
-    .filter({ has: page.getByText(label, { exact: true }) })
-    .locator('dd');
+    .getByRole('group', { name: label, exact: true })
+    .locator('[data-metric-value] > .sr-only');
 
 test('calendario predeterminado, navegación semanal y filtros compartidos', async ({
   page,

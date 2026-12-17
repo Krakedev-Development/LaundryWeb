@@ -1,3 +1,4 @@
+import './modalHeader.css';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { X } from 'lucide-react';
@@ -16,6 +17,8 @@ export function Modal({
   closeDisabled = false,
   respectReducedMotion = false,
   trapFocus = false,
+  className = '',
+  bodyClassName = '',
 }: {
   title: string;
   description?: string;
@@ -32,6 +35,8 @@ export function Modal({
   closeDisabled?: boolean;
   respectReducedMotion?: boolean;
   trapFocus?: boolean;
+  className?: string;
+  bodyClassName?: string;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -81,7 +86,7 @@ export function Modal({
           return;
         const controls = [
           ...ref.current!.querySelectorAll<HTMLElement>(
-            'button, input, select, textarea, a[href], [tabindex]',
+            'button, input, select, textarea, summary, a[href], [tabindex]',
           ),
         ].filter(
           (el) =>
@@ -111,9 +116,10 @@ export function Modal({
         if (event.target === ref.current && !closeDisabled) onClose();
       }}
       className={
-        isDrawer
-          ? `m-0 ml-auto h-dvh max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-slate-900/45 backdrop:backdrop-blur-sm open:flex open:flex-col ${widthClass}`
-          : `m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-slate-900/45 backdrop:backdrop-blur-sm open:flex open:flex-col ${widthClass}`
+        (isDrawer
+          ? `m-0 ml-auto h-dvh max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-deep/55 backdrop:backdrop-blur-md open:flex open:flex-col ${widthClass}`
+          : `m-auto max-h-[90dvh] w-[calc(100%_-_2rem)] overflow-hidden rounded-3xl border-0 bg-transparent p-0 text-slate-900 shadow-none backdrop:bg-deep/55 backdrop:backdrop-blur-md open:flex open:flex-col ${widthClass}`) +
+        ` ${className}`
       }
     >
       <motion.div
@@ -135,11 +141,11 @@ export function Modal({
         style={isDrawer ? { boxShadow: 'var(--shadow-drawer)' } : undefined}
         className={
           isDrawer
-            ? 'flex h-dvh w-full flex-col overflow-hidden border-l border-slate-200/80 bg-white sm:rounded-l-3xl'
-            : 'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-2xl'
+            ? 'flex h-dvh w-full flex-col overflow-hidden border-0 bg-white sm:rounded-l-3xl'
+            : 'flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-3xl border-0 bg-white shadow-[0_40px_90px_-24px_rgba(10,31,68,0.55)]'
         }
       >
-        <header className="flex shrink-0 items-start justify-between gap-4 border-b border-slate-200/80 bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5">
+        <header className="modal-header-theme flex shrink-0 items-start justify-between gap-4 border-b border-slate-200/80 bg-slate-50/80 px-5 py-4 sm:px-6 sm:py-5">
           <div className="min-w-0">
             <h2
               id={titleId}
@@ -162,12 +168,14 @@ export function Modal({
             onClick={onClose}
             disabled={closeDisabled}
             aria-label="Cerrar modal"
-            className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200/70 bg-white text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 ${focusRing}`}
+            className={`flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-sky-900/10 bg-white text-slate-500 transition-colors hover:border-sky-500/40 hover:bg-sky-50 hover:text-primary ${focusRing}`}
           >
             <X size={18} />
           </motion.button>
         </header>
-        <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
+        <div
+          className={`relative min-h-0 flex-1 overflow-y-auto overscroll-contain ${bodyClassName}`}
+        >
           {children}
         </div>
         {footer && (

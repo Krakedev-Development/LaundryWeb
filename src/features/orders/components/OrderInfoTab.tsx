@@ -166,7 +166,7 @@ export const OrderInfoTab: React.FC<OrderInfoTabProps> = ({
               type="button"
               onClick={() => setPaymentDialog(true)}
               disabled={confirmingPayment}
-              className="px-4 py-2.5 text-xs font-semibold text-white bg-primary hover:bg-primary-hover disabled:opacity-50 rounded-xl transition-colors flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2.5 text-xs font-semibold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover disabled:opacity-50 rounded-full transition-colors flex items-center gap-2 cursor-pointer"
             >
               {confirmingPayment ? (
                 <LoaderCircle className="w-3.5 h-3.5 animate-spin" />
@@ -185,7 +185,7 @@ export const OrderInfoTab: React.FC<OrderInfoTabProps> = ({
 
       <div className="detail-commerce-grid">
         {/* Customer & Facility Information Card */}
-        <section className="commerce-customer bg-white rounded-xl border border-slate-200/90 p-5">
+        <section className="commerce-customer bg-white rounded-xl border border-sky-900/10 p-5">
           <h2 className="text-sm font-bold text-ink mb-4 flex items-center gap-2">
             <User className="w-4 h-4 text-primary" />
             <span>Información del Cliente y Sede Operativa</span>
@@ -245,7 +245,7 @@ export const OrderInfoTab: React.FC<OrderInfoTabProps> = ({
         </section>
 
         {/* Garments and Services Breakdown */}
-        <section className="commerce-items bg-white rounded-xl border border-slate-200/90 p-5 space-y-4">
+        <section className="commerce-items bg-white rounded-xl border border-sky-900/10 p-5 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-bold text-ink flex items-center gap-2">
               <Receipt className="w-4 h-4 text-primary" />
@@ -300,7 +300,7 @@ export const OrderInfoTab: React.FC<OrderInfoTabProps> = ({
                       </tr>
                     ) : (
                       itemRows.map((item) => (
-                        <tr key={item.id} className="hover:bg-slate-50/50">
+                        <tr key={item.id} className="hover:bg-sky-50/70">
                           <td className="py-2.5 px-3">
                             <span className="font-bold text-slate-800">
                               {item.name?.split(' · ')[0] ||
@@ -388,7 +388,7 @@ export const OrderInfoTab: React.FC<OrderInfoTabProps> = ({
         {/* Financial Breakdown & Payment Reconciliation (Solving Finding H-05) */}
         <div className="commerce-finances">
           {/* Reconciled Breakdown Card */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-3">
+          <section className="bg-white rounded-2xl border border-sky-900/10 p-5 sm:p-6 shadow-[var(--shadow-card)] space-y-3">
             <h2 className="text-sm font-bold text-ink flex items-center gap-2">
               <Receipt className="w-4 h-4 text-primary" />
               <span>Desglose Económico Conciliado</span>
@@ -480,7 +480,7 @@ export const OrderInfoTab: React.FC<OrderInfoTabProps> = ({
           </section>
 
           {/* Payment Method & Confirm Action */}
-          <section className="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-2xs space-y-4">
+          <section className="bg-white rounded-2xl border border-sky-900/10 p-5 sm:p-6 shadow-[var(--shadow-card)] space-y-4">
             <h2 className="text-sm font-bold text-ink flex items-center gap-2">
               <CreditCard className="w-4 h-4 text-primary" />
               <span>Método y Estado de Pago</span>

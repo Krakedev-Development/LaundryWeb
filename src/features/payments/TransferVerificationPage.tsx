@@ -260,7 +260,7 @@ export const TransferVerificationPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar solicitud, cliente o referencia..."
-                className="w-full rounded-xl border border-slate-200/90 bg-slate-50/70 py-2.5 pl-10 pr-4 text-xs text-ink placeholder:text-slate-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15"
+                className="w-full rounded-xl border border-sky-900/10 bg-slate-50/70 py-2.5 pl-10 pr-4 text-xs text-ink placeholder:text-slate-400 focus:border-primary focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/15"
               />
             </div>
             <button
@@ -290,7 +290,7 @@ export const TransferVerificationPage: React.FC = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200/80 bg-slate-50 font-semibold text-slate-600">
+              <thead className="border-b border-slate-200/80 bg-gradient-to-b from-sky-50 to-white font-semibold text-slate-600">
                 <tr>
                   <th className="px-4 py-3.5">Solicitud</th>
                   <th className="px-4 py-3.5">Cliente</th>
@@ -310,7 +310,7 @@ export const TransferVerificationPage: React.FC = () => {
                     <tr
                       key={proof.id}
                       onClick={() => setSelected(proof)}
-                      className="cursor-pointer hover:bg-slate-50/70"
+                      className="cursor-pointer hover:bg-sky-50/70"
                     >
                       <td className="px-4 py-3.5 font-mono font-semibold text-sky-800">{sol}</td>
                       <td className="px-4 py-3.5 font-medium text-slate-900">

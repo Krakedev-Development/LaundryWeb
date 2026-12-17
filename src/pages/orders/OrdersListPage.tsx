@@ -94,7 +94,7 @@ export const OrdersListPage = () => {
           </div>
           <button
             onClick={() => navigate('/operations/dispatch')}
-            className="self-start sm:self-center shrink-0 px-4 py-2.5 text-xs font-bold text-white bg-primary hover:bg-primary-hover rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
+            className="self-start sm:self-center shrink-0 px-4 py-2.5 text-xs font-bold text-white btn-sheen bg-gradient-to-b from-primary-bright to-primary hover:from-sky-600 hover:to-primary-hover rounded-full shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
           >
             <Truck className="w-3.5 h-3.5" />
             <span>Consola de Despacho</span>

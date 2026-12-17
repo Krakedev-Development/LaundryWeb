@@ -79,7 +79,7 @@ export function CoordinateMarkers({
               cy={cy}
               r="12"
               fill="white"
-              stroke="#0284C7"
+              stroke="#1579E6"
               strokeWidth="3"
             />
             <text x={cx} y={cy + 5} textAnchor="middle" fontSize="13">

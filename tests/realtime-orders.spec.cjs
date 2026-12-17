@@ -75,7 +75,7 @@ test('la cola de despacho se actualiza sola cuando el cliente cancela la solicit
     orderId: ORDER, orderNumber: 3001, status: 'CANCELLED', activeLeg: null,
     facilityId, updatedAt: new Date().toISOString(),
   });
-  await expect(page.getByText('No hay solicitudes pendientes de asignación.')).toBeVisible();
+  await expect(page.getByText('Sin recogidas pendientes')).toBeVisible();
   expect(state.listCalls).toBeGreaterThan(before);
 });
 
@@ -147,7 +147,7 @@ test('tras un corte con la sesión vencida, la web renueva el token, reconecta y
     .poll(() => socket.connections.some((c) => c.accepted && c.token === 'token-renovado'), { timeout: 30000 })
     .toBe(true);
   // Al reconectar recarga la cola y refleja la cancelación perdida, sin recargar la página.
-  await expect(page.getByText('No hay solicitudes pendientes de asignación.')).toBeVisible();
+  await expect(page.getByText('Sin recogidas pendientes')).toBeVisible();
 
   // Y los avisos siguientes llegan por la conexión nueva.
   state.queue = [summary('CONFIRMED', facilityId)];

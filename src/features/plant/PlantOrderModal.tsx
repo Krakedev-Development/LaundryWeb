@@ -146,7 +146,7 @@ export function PlantOrderModal({
                 {(itemRows) => (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-sm">
-                      <thead className="border-y border-slate-200 bg-slate-50 text-xs text-slate-600">
+                      <thead className="border-y border-slate-200 bg-gradient-to-b from-sky-50 to-white text-xs text-slate-600">
                         <tr>
                           <th className="px-3 py-3">Prenda</th>
                           <th className="px-3 py-3">Cantidad</th>

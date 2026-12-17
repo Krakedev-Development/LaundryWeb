@@ -38,7 +38,7 @@ export function RecentActivityList({
               <li key={event.id}>
                 <Link
                   to={`/operations/orders/${event.orderId}`}
-                  className={`flex items-start gap-3 py-3 first:pt-0 last:pb-0 hover:bg-slate-50/70 ${focusRing}`}
+                  className={`flex items-start gap-3 py-3 first:pt-0 last:pb-0 hover:bg-sky-50/70 ${focusRing}`}
                 >
                   <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary/60" aria-hidden />
                   <span className="min-w-0 flex-1">

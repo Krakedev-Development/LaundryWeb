@@ -97,7 +97,7 @@ export function TablePagination<T>({
           aria-label={`Página anterior de ${label}`}
           disabled={page <= 1}
           onClick={() => setPage(page - 1)}
-          className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-ink shadow-2xs transition-all hover:bg-slate-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-ink shadow-2xs transition-all hover:bg-sky-50/70 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronLeft size={16} aria-hidden="true" />
         </button>
@@ -109,7 +109,7 @@ export function TablePagination<T>({
           aria-label={`Página siguiente de ${label}`}
           disabled={page >= totalPages}
           onClick={() => setPage(page + 1)}
-          className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-ink shadow-2xs transition-all hover:bg-slate-50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-white text-ink shadow-2xs transition-all hover:bg-sky-50/70 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronRight size={16} aria-hidden="true" />
         </button>

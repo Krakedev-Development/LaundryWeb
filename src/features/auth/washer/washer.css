@@ -1,0 +1,130 @@
+/* Lavadora de la animación de acceso. Solo transform/opacity para mantener 60 fps. */
+
+.washer {
+  display: block;
+  overflow: visible;
+}
+
+/* Todos los grupos animados giran en torno al centro de la puerta (viewBox 160x210). */
+.washer-swirl,
+.washer-door {
+  transform-origin: 80px 112px;
+}
+
+.washer-body {
+  transform-origin: 80px 105px;
+}
+
+/* ---- Agua: en reposo queda baja y quieta ---- */
+.washer-water {
+  transform: translate(0, 128px);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.washer-wave {
+  transform: translateX(0);
+}
+.washer-swirl {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.washer-bubble {
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* ---- Lavando ---- */
+.washer[data-washer-state='washing'] .washer-water {
+  transform: translate(0, 92px);
+}
+.washer[data-washer-state='washing'] .washer-wave {
+  animation: washer-wave 1.4s linear infinite;
+}
+.washer[data-washer-state='washing'] .washer-swirl {
+  opacity: 1;
+  animation: washer-spin 1.05s linear infinite;
+}
+.washer[data-washer-state='washing'] .washer-body {
+  animation: washer-shake 0.22s ease-in-out infinite;
+}
+.washer[data-washer-state='washing'] .washer-bubble {
+  animation: washer-bubble 1.6s ease-in-out infinite;
+}
+.washer[data-washer-state='washing'] .washer-bubble.b2 { animation-delay: -0.35s; }
+.washer[data-washer-state='washing'] .washer-bubble.b3 { animation-delay: -0.7s; }
+.washer[data-washer-state='washing'] .washer-bubble.b4 { animation-delay: -1.05s; }
+.washer[data-washer-state='washing'] .washer-bubble.b5 { animation-delay: -1.3s; }
+.washer[data-washer-state='washing'] .washer-leaf {
+  transform-box: fill-box;
+  transform-origin: 20% 90%;
+  animation: washer-leaf 1.2s ease-in-out infinite;
+}
+
+/* ---- Rechazo (credenciales incorrectas) ---- */
+.washer[data-washer-state='rejected'] .washer-body {
+  animation: washer-reject 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) 1;
+}
+
+/* ---- Puerta abierta (salida): el cristal se agranda y se desvanece ---- */
+.washer-door {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+.washer[data-washer-open='true'] .washer-door {
+  transform: scale(1.9);
+  opacity: 0;
+}
+
+@keyframes washer-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes washer-wave {
+  to { transform: translateX(-80px); }
+}
+@keyframes washer-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(0.9px, -0.5px) rotate(0.35deg); }
+  75% { transform: translate(-0.9px, 0.5px) rotate(-0.35deg); }
+}
+@keyframes washer-bubble {
+  0% { transform: translate(0, 10px) scale(0.6); opacity: 0; }
+  25% { opacity: 0.95; }
+  100% { transform: translate(var(--bx, 4px), -34px) scale(1.15); opacity: 0; }
+}
+.washer-bubble.b1 { --bx: -6px; }
+.washer-bubble.b2 { --bx: 5px; }
+.washer-bubble.b3 { --bx: 8px; }
+.washer-bubble.b4 { --bx: -4px; }
+.washer-bubble.b5 { --bx: 3px; }
+@keyframes washer-leaf {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg); }
+}
+@keyframes washer-reject {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-7px) rotate(-1.2deg); }
+  35% { transform: translateX(6px) rotate(1deg); }
+  55% { transform: translateX(-4px) rotate(-0.6deg); }
+  75% { transform: translateX(2px); }
+}
+
+/* Con "reducir movimiento" solo queda el estado estático: sin giro, ondas ni sacudidas. */
+@media (prefers-reduced-motion: reduce) {
+  .washer *,
+  .washer *::before,
+  .washer *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+  .washer[data-washer-state='washing'] .washer-swirl {
+    opacity: 0.6;
+  }
+}
+
+/* Durante la salida el espacio de trabajo queda por encima del overlay de la lavadora para que sus
+   bloques salgan por delante de ella. Se revela con clip-path (ver washerEmerge.ts). */
+.washer-emerging {
+  position: relative;
+  z-index: 210;
+}

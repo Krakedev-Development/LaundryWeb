@@ -30,7 +30,7 @@ export function OperationalAlerts({
 }) {
   if (status === 'loading')
     return (
-      <div className="rounded-xl border border-line bg-white px-5 py-4" role="status" aria-label="Cargando alertas">
+      <div className="fintech-card px-5 py-4" role="status" aria-label="Cargando alertas">
         <Skeleton className="h-4 w-48" />
       </div>
     );
@@ -54,7 +54,7 @@ export function OperationalAlerts({
   if (!items.length) {
     if (status === 'ready')
       return (
-        <div className="flex items-center gap-3 rounded-xl border border-line bg-white px-5 py-3.5">
+        <div className="rise-in flex items-center gap-3 rounded-2xl border border-lime-200 bg-gradient-to-r from-lime-50 via-white to-sky-50 px-5 py-3.5 shadow-[0_8px_24px_-14px_rgba(91,143,67,0.45)]">
           <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" aria-hidden />
           <p className="text-[13px] text-slate-600">
             <strong className="font-semibold text-ink">Todo al día.</strong> No existen casos que requieran
@@ -63,11 +63,11 @@ export function OperationalAlerts({
         </div>
       );
     // Algo no respondió: no se afirma que todo esté bien.
-    return <div className="rounded-xl border border-amber-200 bg-amber-50/60 px-5 py-3.5">{warning}</div>;
+    return <div className="rounded-2xl border border-amber-200 bg-amber-50/60 px-5 py-3.5">{warning}</div>;
   }
 
   return (
-    <section aria-label="Atención requerida" className="rounded-xl border border-line bg-white">
+    <section aria-label="Atención requerida" className="fintech-card rise-in overflow-hidden">
       <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-3.5 sm:px-6">
         <h2 className="text-base font-bold tracking-tight text-ink">Atención requerida</h2>
         <span className="text-[13px] text-subtle tabular-nums">
@@ -79,9 +79,9 @@ export function OperationalAlerts({
           <li key={item.id}>
             <Link
               to={item.path}
-              className={`group flex items-center gap-3 px-5 py-3 transition-colors hover:bg-slate-50 sm:px-6 ${focusRing}`}
+              className={`group flex items-center gap-3 px-5 py-3 transition-colors hover:bg-sky-50/70 sm:px-6 ${focusRing}`}
             >
-              <span className={`size-2 shrink-0 rounded-full ${DOT[item.tone]}`} aria-hidden />
+              <span className={`pulse-dot size-2 shrink-0 rounded-full ${DOT[item.tone]}`} aria-hidden />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold text-ink">
                   {item.title} <span className="font-normal text-subtle">({item.count})</span>

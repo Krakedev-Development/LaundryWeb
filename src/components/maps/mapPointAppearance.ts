@@ -79,9 +79,9 @@ export const mapSymbols = {
 
 export const driverStates = {
   AVAILABLE: { label: 'Disponible', color: '#10B981' },
-  ON_SERVICE: { label: 'En servicio', color: '#0284C7' },
+  ON_SERVICE: { label: 'En servicio', color: '#1579E6' },
   BREAK: { label: 'En pausa (sin conexión)', color: '#F59E0B' },
-  OFFLINE: { label: 'Desconectado', color: '#64748B' },
+  OFFLINE: { label: 'Desconectado', color: '#5F7089' },
 };
 
 export function pointColor(point: MapPoint) {
@@ -91,9 +91,9 @@ export function pointColor(point: MapPoint) {
       '#10B981'
     );
   return {
-    facility: '#0F4C81',
+    facility: '#0D3E7C',
     pickup: '#059669',
-    delivery: '#0284C7',
+    delivery: '#1579E6',
     incident: '#E11D48',
   }[point.kind];
 }
@@ -249,7 +249,7 @@ export function renderTacticalMarkerHtml(
             'div',
             {
               className:
-                'relative z-10 flex size-10 items-center justify-center rounded-2xl border-2 border-white bg-[#0F4C81] text-white shadow-xl ring-4 ring-sky-500/30 transition-transform duration-200 group-hover:scale-110',
+                'relative z-10 flex size-10 items-center justify-center rounded-2xl border-2 border-white bg-[#0D3E7C] text-white shadow-xl ring-4 ring-sky-500/30 transition-transform duration-200 group-hover:scale-110',
             },
             React.createElement(Building2, {
               className: 'size-5 stroke-[2.2]',

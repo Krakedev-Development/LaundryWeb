@@ -3,7 +3,7 @@
     display: block;
     font-size: 0.6875rem;
     font-weight: 600;
-    color: #475569;
+    color: #475873;
   }
   .ops-ui .ops-field {
     display: block;
@@ -12,10 +12,10 @@
     min-height: 2.5rem;
     margin-top: 0.375rem;
     padding: 0.625rem 0.875rem;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #dce6f1;
     border-radius: 0.75rem;
-    background: #f8fafc;
-    color: #0f172a;
+    background: #f4f8fc;
+    color: #0f1d38;
     font-family: inherit;
     font-size: 0.75rem;
     line-height: 1.5;
@@ -24,12 +24,12 @@
       box-shadow 150ms;
   }
   .ops-ui .ops-field::placeholder {
-    color: #94a3b8;
+    color: #8496af;
   }
   .ops-ui .ops-field:focus {
     outline: none;
-    border-color: #0284c7;
-    box-shadow: 0 0 0 3px #0284c70d;
+    border-color: #1579e6;
+    box-shadow: 0 0 0 4px rgba(21, 121, 230, 0.15);
   }
   .ops-ui select.ops-field {
     appearance: none;
@@ -48,7 +48,7 @@
     width: 1rem;
     height: 1rem;
     transform: translateY(-50%);
-    color: #94a3b8;
+    color: #8496af;
     pointer-events: none;
   }
   .ops-ui .ops-search .ops-field {
@@ -60,15 +60,15 @@
     width: 0.9375rem;
     height: 0.9375rem;
     margin: 0;
-    border: 1px solid #cbd5e1;
+    border: 1px solid #c3d1e2;
     border-radius: 0.25rem;
     background: white;
     cursor: pointer;
     flex-shrink: 0;
   }
   .ops-ui .ops-check:checked {
-    background-color: #0f4c81;
-    border-color: #0f4c81;
+    background-color: #0d3e7c;
+    border-color: #0d3e7c;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='m4 10 4 4 8-8'/%3E%3C/svg%3E");
   }
   .ops-ui .ops-check-label {
@@ -77,7 +77,7 @@
     gap: 0.625rem;
     font-size: 0.75rem;
     font-weight: 500;
-    color: #475569;
+    color: #475873;
     cursor: pointer;
   }
 }

@@ -135,10 +135,10 @@ export function flowModel(open: ReportLive['open']): FlowModel {
 // ---- Flota
 
 export const FLEET_STATES: { id: DriverState; label: string; color: string }[] = [
-  { id: 'AVAILABLE', label: 'Disponibles', color: '#55A88B' },
-  { id: 'ON_SERVICE', label: 'En servicio', color: '#2F6FA3' },
+  { id: 'AVAILABLE', label: 'Disponibles', color: '#2E7D5B' },
+  { id: 'ON_SERVICE', label: 'En servicio', color: '#1579E6' },
   { id: 'BREAK', label: 'En pausa', color: '#D6AE52' },
-  { id: 'OFFLINE', label: 'Desconectados', color: '#9AA5B1' },
+  { id: 'OFFLINE', label: 'Desconectados', color: '#8496AF' },
 ];
 
 export function fleetModel(fleet: ReportLive['fleet']) {

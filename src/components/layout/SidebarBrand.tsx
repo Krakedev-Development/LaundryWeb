@@ -13,7 +13,7 @@ export function SidebarBrand({
   onNavigate: () => void;
 }) {
   return (
-    <div className="relative flex h-24 shrink-0 items-center overflow-hidden border-b border-white/15">
+    <div className="hairline-top relative z-10 flex h-24 shrink-0 items-center overflow-hidden border-b border-sky-200/15 bg-gradient-to-b from-white/[0.06] to-transparent">
       <PrefetchNavLink
         to="/dashboard"
         onClick={onNavigate}

@@ -67,7 +67,7 @@ function SlotActions({
         popover="auto"
         style={{ ...position, position: 'fixed', margin: 0 }}
         aria-label="Acciones de la franja"
-        className="w-44 rounded-xl border border-slate-200 bg-white p-1 text-slate-700 shadow-md"
+        className="w-44 rounded-xl border border-sky-900/10 bg-white p-1 text-slate-700 shadow-md"
       >
         {[
           'Ver detalle',
@@ -77,7 +77,7 @@ function SlotActions({
           <button
             key={label}
             type="button"
-            className={`block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-slate-50 ${focusRing}`}
+            className={`block w-full rounded-lg px-3 py-2 text-left text-xs hover:bg-sky-50/70 ${focusRing}`}
             onClick={() => {
               menu.current?.hidePopover();
               trigger.current?.focus();
@@ -131,7 +131,7 @@ export function ScheduleCalendar({
               >
                 <span className="block">{WEEKDAYS[i].short}</span>
                 <span
-                  className={`mt-1 inline-flex size-7 items-center justify-center rounded-full text-sm font-semibold ${date === today ? 'bg-primary text-white' : ''}`}
+                  className={`mt-1 inline-flex size-7 items-center justify-center rounded-full text-sm font-semibold ${date === today ? 'bg-gradient-to-b from-primary-bright to-primary text-white' : ''}`}
                 >
                   {Number(date.slice(8))}
                 </span>
@@ -231,7 +231,7 @@ export function ScheduleList({
       <div className="overflow-x-auto">
         <table className="w-full min-w-[680px] text-left text-sm">
           <caption className="sr-only">Franjas horarias</caption>
-          <thead className="bg-slate-50 text-xs text-slate-500">
+          <thead className="bg-gradient-to-b from-sky-50 to-white text-xs text-slate-500">
             <tr>
               {[
                 'Horario',
@@ -265,7 +265,7 @@ export function ScheduleList({
                   .map((slot) => (
                     <tr
                       key={slot.id}
-                      className="border-b border-slate-100 last:border-0 hover:bg-slate-50/60"
+                      className="border-b border-slate-100 last:border-0 hover:bg-sky-50/70"
                     >
                       <th
                         scope="row"
@@ -384,7 +384,7 @@ export function WeeklyTemplateGrid({
                     ) : (
                       <button
                         type="button"
-                        className={`${cell} border-transparent text-slate-400 hover:bg-slate-50`}
+                        className={`${cell} border-transparent text-slate-400 hover:bg-sky-50/70`}
                         aria-label={`Crear franja ${day.label} ${timeRange(range)}`}
                         onClick={() => onCreate(day.value, range)}
                       >

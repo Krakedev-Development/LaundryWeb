@@ -62,7 +62,8 @@ export function GlobalProgressStepper({
   return (
     <section
       aria-label="Progreso global"
-      className="detail-progress rounded-xl border border-slate-200 bg-white p-4"
+      data-spotlight=""
+      className="detail-progress fintech-card rise-in p-4"
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-sm font-semibold text-ink">
@@ -93,11 +94,11 @@ export function GlobalProgressStepper({
               {i < 4 && (
                 <span
                   aria-hidden
-                  className={`absolute left-1/2 top-3 w-full border-t-2 ${complete ? 'border-emerald-400' : 'border-slate-200'}`}
+                  className={`absolute left-1/2 top-[11px] h-0.5 w-full rounded-full ${complete ? 'bg-gradient-to-r from-emerald-500 to-sky-500' : 'bg-slate-200'}`}
                 />
               )}
               <span
-                className={`relative mx-auto flex size-6 items-center justify-center rounded-full text-[11px] font-semibold ${complete ? 'bg-emerald-600 text-white' : current ? (blocked ? 'bg-amber-100 text-amber-900 ring-1 ring-amber-300' : 'bg-primary text-white') : 'border border-slate-200 bg-slate-50 text-slate-400'}`}
+                className={`relative mx-auto flex size-6 items-center justify-center rounded-full text-[11px] font-semibold ${complete ? 'bg-gradient-to-b from-emerald-500 to-emerald-700 text-white shadow-[0_0_12px_-2px_rgba(46,125,91,0.6)]' : current ? (blocked ? 'pulse-dot bg-amber-100 text-amber-900 ring-1 ring-amber-300' : 'pulse-dot bg-gradient-to-b from-primary-bright to-primary text-white ring-4 ring-sky-500/20 shadow-[0_0_14px_-2px_rgba(21,121,230,0.7)]') : 'border border-slate-200 bg-slate-50 text-slate-400'}`}
               >
                 {complete ? (
                   <Check size={13} aria-hidden />

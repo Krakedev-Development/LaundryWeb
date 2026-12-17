@@ -1,0 +1,28 @@
+.modal-header-theme {
+  background: var(--color-primary-hover, #0a3660) !important;
+  border-bottom-color: rgb(255 255 255 / 15%) !important;
+  color: white;
+}
+.modal-header-theme h2 {
+  color: white;
+}
+.modal-header-theme p {
+  color: var(--color-sky-100, #dbeafe);
+}
+.modal-header-theme > button {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 25%);
+  color: white;
+}
+.modal-header-theme > button:hover {
+  background: rgb(255 255 255 / 20%);
+  color: white;
+}
+.modal-header-theme > button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.modal-header-theme .ops-icon {
+  background: rgb(255 255 255 / 10%);
+  color: white;
+}

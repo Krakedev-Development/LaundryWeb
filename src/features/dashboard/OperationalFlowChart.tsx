@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { focusRing } from '../../shared/ui/controls';
 import type { ReportLive } from '../../services/api/reportsApi';
 import { flowModel, type Phase } from './dashboardModel';
 import { ChartEmptyState, DashboardSection, SectionError, SectionSkeleton } from './DashboardShared';
 import type { Source } from './useDashboardData';
 
-const PHASE_COLORS: Record<Phase, string> = {
-  PICKUP: '#4386B4',
-  PLANT: '#245981',
-  DELIVERY: '#55A88B',
+const PHASE_GRADIENT: Record<Phase, string> = {
+  PICKUP: 'from-sky-400 to-sky-600 shadow-[0_0_14px_-2px_rgba(21,121,230,0.6)]',
+  PLANT: 'from-sky-800 to-sky-950 shadow-[0_0_14px_-2px_rgba(13,62,124,0.6)]',
+  DELIVERY: 'from-lime-400 to-lime-600 shadow-[0_0_14px_-2px_rgba(143,207,106,0.75)]',
 };
 
 export function OperationalFlowChart({
@@ -56,13 +57,12 @@ export function OperationalFlowChart({
                     <span className="text-sm font-semibold text-ink group-hover:text-primary">{phase.label}</span>
                     <span className="text-lg font-bold tabular-nums text-ink">{phase.count}</span>
                   </div>
-                  <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden>
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${flow.max ? (phase.count / flow.max) * 100 : 0}%`,
-                        backgroundColor: PHASE_COLORS[phase.id],
-                      }}
+                  <div className="h-3 w-full overflow-hidden rounded-full bg-sky-100/80 shadow-[inset_0_1px_2px_rgba(10,31,68,0.1)]" aria-hidden>
+                    <motion.div
+                      className={`h-full rounded-full bg-gradient-to-r ${PHASE_GRADIENT[phase.id]}`}
+                      initial={{ width: 0 }}
+                      animate={{ width: `${flow.max ? (phase.count / flow.max) * 100 : 0}%` }}
+                      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
                     />
                   </div>
                   <p className="mt-1.5 text-[13px] text-subtle">

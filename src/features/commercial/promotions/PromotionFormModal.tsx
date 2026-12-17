@@ -213,7 +213,7 @@ export function PromotionFormModal({
           </div>
           <aside
             aria-label="Presentación visual"
-            className="border-t border-slate-200/80 bg-[#F4F6F9] p-5 sm:p-6 lg:border-t-0 lg:border-l"
+            className="border-t border-slate-200/80 bg-sky-50/60 p-5 sm:p-6 lg:border-t-0 lg:border-l"
           >
             {/* En escritorio queda a la vista mientras se edita el formulario; si no cabe, se desplaza sola. */}
             <div className="space-y-6 lg:sticky lg:top-6 lg:-mr-3 lg:max-h-[calc(90dvh-14rem)] lg:overflow-y-auto lg:overscroll-contain lg:pr-3">
