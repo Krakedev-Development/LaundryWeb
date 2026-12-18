@@ -113,7 +113,7 @@ export function HandoffsPage() {
       (row) => row.id === confirming.row.id,
     );
   return (
-    <div className="handoffs-page space-y-4">
+    <div className="operations-visual-theme handoffs-page space-y-4">
       <PageHeader
         title="Recepción y retiros"
         subtitle="Identifica los movimientos de prendas y accede a su validación."

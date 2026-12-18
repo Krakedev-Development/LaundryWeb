@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "./shared/ui/operations/visual-theme.css";
+@import "./shared/ui/tab-bars.css";
 
 /*
  * Sistema visual "Glacier + Pistachio".

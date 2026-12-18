@@ -48,7 +48,7 @@ export function DispatchPage() {
   }, [requestedId, state]);
   const current = active ? queue.find((o) => o.id === active.id) : undefined;
   return (
-    <div className="dispatch-page space-y-4">
+    <div className="operations-visual-theme dispatch-page space-y-4">
       <PageHeader
         title="Despacho"
         subtitle="Gestiona la asignación de choferes para recogidas a domicilio."
