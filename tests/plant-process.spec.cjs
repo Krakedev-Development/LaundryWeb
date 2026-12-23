@@ -60,7 +60,9 @@ const panelOf = async (page) => {
   await page.locator('table').getByRole('button', { name: 'Abrir pedido SOL-1001' }).click();
   const modal = page.getByRole('dialog', { name: /^Pedido SOL-1001/ });
   await modal.getByRole('tab', { name: 'Gestionar proceso' }).click();
-  return modal.getByRole('region', { name: 'Proceso en planta' });
+  const panel = modal.getByRole('region', { name: 'Proceso en planta' });
+  await expect(panel).toBeVisible({ timeout: 30000 });
+  return panel;
 };
 
 test('servicio por peso: pesaje, ajuste con aprobación del cliente, precio, lavado y lista para entrega', async ({ page }) => {
@@ -77,6 +79,9 @@ test('servicio por peso: pesaje, ajuste con aprobación del cliente, precio, lav
   await expect(panel).toContainText('Inspección');
 
   // Ajuste que sube el precio: requiere aprobación del cliente.
+  await expect(panel.getByRole('combobox', { name: 'Tipo de ajuste' })).toHaveValue('NONE');
+  await expect(panel.getByRole('button', { name: 'Agregar ajuste', exact: true })).toBeDisabled();
+  await panel.getByRole('combobox', { name: 'Tipo de ajuste' }).selectOption('EXTRA_ITEM');
   await panel.getByRole('button', { name: 'Agregar ajuste', exact: true }).click();
   await expect(panel.getByText('Escribe el mensaje que verá el cliente.')).toBeVisible();
   await panel.getByRole('textbox', { name: 'Monto ($)' }).fill('2.50');
@@ -84,6 +89,7 @@ test('servicio por peso: pesaje, ajuste con aprobación del cliente, precio, lav
   await panel.getByRole('textbox', { name: 'Motivo interno' }).fill('Mancha de vino en camisa');
   await panel.getByRole('button', { name: 'Agregar ajuste', exact: true }).click();
   await expect(panel.getByRole('list', { name: 'Ajustes de precio' })).toContainText('+$2.50 · Esperando al cliente');
+  await expect(panel.getByRole('combobox', { name: 'Tipo de ajuste' })).toHaveValue('NONE');
 
   await panel.getByRole('button', { name: 'Pasar a cálculo del precio', exact: true }).click();
   await panel.getByRole('button', { name: 'Fijar precio', exact: true }).click();
@@ -125,7 +131,22 @@ test('servicio por prenda: no se pesa, pasa directo a la inspección', async ({ 
   await expect(page.getByRole('button', { name: /^Iniciar inspección/ })).toHaveCount(1);
   await panel.getByRole('button', { name: 'Iniciar inspección', exact: true }).click();
   await expect(panel).toContainText('Inspección');
-  expect(calls).toEqual([['/transitions', expect.objectContaining({ to: 'INSPECTION' })]]);
+  const type = panel.getByRole('combobox', { name: 'Tipo de ajuste' });
+  await type.selectOption('PRICE_ADJUSTMENT');
+  await panel.getByRole('textbox', { name: 'Monto ($)' }).fill('2.50');
+  await panel.getByRole('textbox', { name: 'Mensaje para el cliente' }).fill('Borrador de ajuste');
+  await panel.getByRole('textbox', { name: 'Motivo interno' }).fill('Borrador interno');
+  await type.selectOption('NONE');
+  for (const name of ['Monto ($)', 'Mensaje para el cliente', 'Motivo interno']) {
+    await expect(panel.getByRole('textbox', { name, exact: true })).toBeDisabled();
+    await expect(panel.getByRole('textbox', { name, exact: true })).toHaveValue('');
+  }
+  await expect(panel.getByRole('button', { name: 'Agregar ajuste', exact: true })).toBeDisabled();
+  await panel.getByRole('button', { name: 'Pasar a cálculo del precio', exact: true }).click();
+  await expect(panel.getByRole('button', { name: 'Fijar precio', exact: true })).toBeEnabled();
+  await panel.getByRole('button', { name: 'Fijar precio', exact: true }).click();
+  await expect(panel.getByRole('button', { name: 'Pasar a control de calidad', exact: true })).toBeVisible();
+  expect(calls.map(([path]) => path)).toEqual(['/transitions', '/transitions', '/pricing/resolve']);
 });
 
 test('con saldo pendiente por transferencia, la sede confirma el pago', async ({ page }) => {

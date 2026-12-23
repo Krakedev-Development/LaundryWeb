@@ -38,6 +38,8 @@ const STEP_LABEL: Record<string, string> = {
   INCIDENT: 'Retenida por incidencia',
 };
 const ADJ_STATUS = { PENDING_CUSTOMER: 'Esperando al cliente', APPROVED: 'Aprobado', REJECTED: 'Rechazado' };
+const EMPTY_ADJUSTMENT = { type: 'NONE' as AdjustmentType | 'NONE', internalReason: '', customerMessage: '', amount: '' };
+const adjustmentField = `${field} disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none disabled:hover:border-sky-900/12`;
 
 /**
  * Proceso en planta contra el servidor, paso a paso. El servidor es la única fuente de verdad:
@@ -68,7 +70,7 @@ export function PlantProcessPanel({
   const [busy, setBusy] = useState(false);
   const [weight, setWeight] = useState('');
   const [weightError, setWeightError] = useState('');
-  const [adj, setAdj] = useState({ type: 'EXTRA_ITEM' as AdjustmentType, internalReason: '', customerMessage: '', amount: '' });
+  const [adj, setAdj] = useState({ ...EMPTY_ADJUSTMENT });
   const [adjErrors, setAdjErrors] = useState<ReturnType<typeof validateAdjustment>>({});
 
   const load = useCallback(async () => {
@@ -88,6 +90,11 @@ export function PlantProcessPanel({
   useEffect(() => {
     void load();
   }, [load, refreshKey]);
+
+  useEffect(() => {
+    setAdj({ ...EMPTY_ADJUSTMENT });
+    setAdjErrors({});
+  }, [orderId]);
 
   const active =
     state === 'ready' && !!order && (PLANT_STATUSES as readonly string[]).includes(order.status);
@@ -151,18 +158,20 @@ export function PlantProcessPanel({
 
   const submitAdjustment = (e: FormEvent) => {
     e.preventDefault();
+    if (busy || adj.type === 'NONE') return;
+    const type = adj.type;
     const errors = validateAdjustment(adj);
     setAdjErrors(errors);
     if (Object.keys(errors).length) return;
     void run(async () => {
       await createAdjustment(order.id, {
-        type: adj.type,
+        type,
         internalReason: adj.internalReason.trim(),
         customerMessage: adj.customerMessage.trim(),
         amountDifference: Number(adj.amount.replace(',', '.')),
         expectedVersion: order.version,
       });
-      setAdj({ type: 'EXTRA_ITEM', internalReason: '', customerMessage: '', amount: '' });
+      setAdj({ ...EMPTY_ADJUSTMENT });
     }, 'Ajuste registrado');
   };
 
@@ -313,8 +322,14 @@ export function PlantProcessPanel({
                 <select
                   className={field}
                   value={adj.type}
-                  onChange={(e) => setAdj({ ...adj, type: e.target.value as AdjustmentType })}
+                  disabled={busy}
+                  onChange={(e) => {
+                    const type = e.target.value as AdjustmentType | 'NONE';
+                    setAdj(type === 'NONE' ? { ...EMPTY_ADJUSTMENT } : { ...adj, type });
+                    setAdjErrors({});
+                  }}
                 >
+                  <option value="NONE">Ninguno</option>
                   {ADJUSTMENT_TYPES.map((t) => (
                     <option key={t.value} value={t.value}>
                       {t.label}
@@ -327,8 +342,9 @@ export function PlantProcessPanel({
                   Monto ($)
                   <input
                     inputMode="decimal"
+                    disabled={busy || adj.type === 'NONE'}
                     aria-invalid={!!adjErrors.amount}
-                    className={`${field} ${adjErrors.amount ? fieldInvalid : ''}`}
+                    className={`${adjustmentField} ${adjErrors.amount ? fieldInvalid : ''}`}
                     value={adj.amount}
                     onChange={(e) => setAdj({ ...adj, amount: e.target.value })}
                     placeholder="Ej: 2.50 o -1.00"
@@ -341,8 +357,9 @@ export function PlantProcessPanel({
                   Mensaje para el cliente
                   <input
                     maxLength={300}
+                    disabled={busy || adj.type === 'NONE'}
                     aria-invalid={!!adjErrors.customerMessage}
-                    className={`${field} ${adjErrors.customerMessage ? fieldInvalid : ''}`}
+                    className={`${adjustmentField} ${adjErrors.customerMessage ? fieldInvalid : ''}`}
                     value={adj.customerMessage}
                     onChange={(e) => setAdj({ ...adj, customerMessage: e.target.value })}
                   />
@@ -356,8 +373,9 @@ export function PlantProcessPanel({
                   Motivo interno
                   <input
                     maxLength={300}
+                    disabled={busy || adj.type === 'NONE'}
                     aria-invalid={!!adjErrors.internalReason}
-                    className={`${field} ${adjErrors.internalReason ? fieldInvalid : ''}`}
+                    className={`${adjustmentField} ${adjErrors.internalReason ? fieldInvalid : ''}`}
                     value={adj.internalReason}
                     onChange={(e) => setAdj({ ...adj, internalReason: e.target.value })}
                   />
@@ -367,11 +385,13 @@ export function PlantProcessPanel({
                 )}
               </div>
               <div className="md:col-span-2">
-                <button type="submit" className={btnSecondary} disabled={busy}>
+                <button type="submit" className={btnSecondary} disabled={busy || adj.type === 'NONE'}>
                   Agregar ajuste
                 </button>
                 <p className="mt-1 text-xs text-slate-500">
-                  Un aumento requiere la aprobación del cliente; un descuento se aplica directamente.
+                  {adj.type === 'NONE'
+                    ? 'No se agregará un nuevo ajuste. Puedes continuar con el precio vigente.'
+                    : 'Un aumento requiere la aprobación del cliente; un descuento se aplica directamente.'}
                 </p>
               </div>
             </form>
