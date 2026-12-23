@@ -632,7 +632,7 @@ export const OrderDetailPage: React.FC = () => {
         {activeTab === 'chat' && (
           <OrderChatTab
             orderId={serverOrder?.id ?? order.id}
-            orderStatus={order.status}
+            orderStatus={serverOrder?.status ?? order.status}
             currentUserId={currentUser.id}
             requestLabel={order.trackingNumber}
             customerName={order.customerName}
