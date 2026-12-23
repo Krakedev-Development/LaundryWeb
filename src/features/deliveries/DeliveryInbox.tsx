@@ -314,7 +314,7 @@ export function DeliveryInbox({
                       <DeliveryStatusBadge status={row.status} />
                     </td>
                     <td className="delivery-row-action">
-                      {requiresDeliveryReschedule(row) ? (
+                      {requiresDeliveryReschedule(row) || (row.status === 'READY_FOR_DELIVERY' && !row.slotId) ? (
                         <Link
                           className={btnSecondarySm}
                           to={orderDetailHref(row.id, 'operation')}
@@ -365,7 +365,7 @@ export function DeliveryInbox({
                       )}
                       {row.status === 'READY_FOR_DELIVERY' && !row.slotId && (
                         <p className="mt-2 text-xs text-subtle">
-                          El cliente debe programar la franja desde su app.
+                          Administración o supervisión debe programar la entrega.
                         </p>
                       )}
                     </td>

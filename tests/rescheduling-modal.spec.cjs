@@ -13,6 +13,11 @@ async function setup(page, options = {}) {
     legs: [{ id: 'leg', kind: leg, method: 'DRIVER', status: 'SCHEDULED', slotId: 'old', scheduledDate: '2026-12-09', addressText: 'Dirección', latitude: 0, longitude: 0,
       slot: { id: 'old', date: '2026-12-09', startTime: '08:00', endTime: '10:00', capacity: 2, reservedCount: 1 } }],
   };
+  if (options.missingOutbound) {
+    order.status = 'READY_FOR_DELIVERY';
+    order.scheduling = { ...order.scheduling, requiresReschedule: false, expiredLegs: [] };
+    order.legs[0] = { ...order.legs[0], slotId: null, slot: null, scheduledDate: null, status: 'PENDING' };
+  }
   const slot = (id, date, startTime, extra = {}) => ({ id, date, startTime, endTime: startTime === '14:00' ? '16:00' : '18:00', capacity: 2, reservedCount: 0, active: true, facilityId, context: leg === 'INBOUND' ? 'DRIVER_PICKUP' : 'DRIVER_DELIVERY', ...extra });
   const state = { order, posts: [], gets: 0, failQuery: false, conflict: false, failSave: false, delay: 0,
     slots: [slot('first', '2026-12-11', '14:00'), slot('full', '2026-12-11', '16:00', { reservedCount: 2 }), slot('second', '2026-12-12', '14:00', { capacity: 1 })] };
@@ -34,6 +39,10 @@ async function setup(page, options = {}) {
       }
       if (state.failSave) return json(route, 503, { message: 'No se pudo guardar el horario.' });
       order.version++;
+      if (options.missingOutbound) {
+        const selected = state.slots.find(s => s.id === body.slotId);
+        order.legs[0] = { ...order.legs[0], slotId: selected.id, slot: selected, scheduledDate: selected.date, status: 'SCHEDULED' };
+      }
       order.scheduling = { ...order.scheduling, requiresReschedule: false, expiredLegs: [] };
       return json(route, 200, order);
     }
@@ -41,11 +50,22 @@ async function setup(page, options = {}) {
     return json(route, 200, []);
   });
   await page.goto(`/operations/orders/${ORDER}`);
-  const panel = page.getByRole('region', { name: 'Horario vencido', exact: true });
+  const panel = page.getByRole('region', { name: options.missingOutbound ? 'Programación requerida' : 'Horario vencido', exact: true });
   await expect(panel).toBeVisible({ timeout: 20000 });
   const open = async () => { await panel.getByRole('button', { name: `Reprogramar ${leg === 'INBOUND' ? 'recogida' : 'entrega'}`, exact: true }).click(); return page.getByRole('dialog', { name: `Reprogramar ${leg === 'INBOUND' ? 'recogida' : 'entrega'}`, exact: true }); };
   return { state, panel, open };
 }
+
+test('la sede programa una entrega sin franja desde la web conservando el pago', async ({ page }) => {
+  const { state, open } = await setup(page, { leg: 'OUTBOUND', missingOutbound: true });
+  const dialog = await open();
+  await dialog.getByRole('radio', { name: '14:00 – 16:00, 2 cupos disponibles', exact: true }).check();
+  await dialog.getByRole('button', { name: 'Confirmar reprogramación', exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  expect(state.posts).toEqual([{ expectedVersion: 5, leg: 'OUTBOUND', slotId: 'first' }]);
+  expect(state.order.paymentStatus).toBe('PAID');
+  await expect(page.getByRole('region', { name: 'Programación requerida', exact: true })).toHaveCount(0);
+});
 
 test('alerta compacta, consulta diferida, selección por fecha y cancelar sin cambios', async ({ page }) => {
   const { state, panel, open } = await setup(page);
