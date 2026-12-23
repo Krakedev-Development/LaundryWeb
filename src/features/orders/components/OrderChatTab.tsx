@@ -96,6 +96,20 @@ export const OrderChatTab: React.FC<OrderChatTabProps> = ({
   }, [orderId, onUnreadReset]);
 
   useEffect(() => {
+    if (isClosed) return;
+    const timer = window.setInterval(() => {
+      void listOrderMessages(orderId)
+        .then((rows) => {
+          setMessages((prev) => mergeChatMessages(prev, rows));
+        })
+        .catch(() => {
+          // El sondeo es respaldo del socket: un fallo puntual no borra el hilo.
+        });
+    }, 4000);
+    return () => window.clearInterval(timer);
+  }, [orderId, isClosed]);
+
+  useEffect(() => {
     endRef.current?.scrollIntoView({
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
         ? 'auto'
