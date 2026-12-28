@@ -7,11 +7,8 @@ import {
   CircleAlert,
   Layers3,
   MapPinned,
-  Moon,
-  Sun,
 } from 'lucide-react';
 import type { Zone } from '../../../entities/zone/model/zone.types';
-import { useMapTheme } from '../../../components/maps/mapPointAppearance';
 
 const layerItems = {
   facility: { label: 'Sedes', icon: Building2 },
@@ -22,12 +19,7 @@ const layerItems = {
 };
 type Layers = Record<keyof typeof layerItems, boolean>;
 export type DriverMapStatusFilter =
-  | ''
-  | 'AVAILABLE'
-  | 'ON_SERVICE'
-  | 'BREAK'
-  | 'OFFLINE'
-  | 'INACTIVE_ALERT';
+  '' | 'AVAILABLE' | 'ON_SERVICE' | 'BREAK' | 'OFFLINE' | 'INACTIVE_ALERT';
 
 export function MapLayersToolbar({
   layers,
@@ -50,7 +42,6 @@ export function MapLayersToolbar({
   driverStatus?: DriverMapStatusFilter;
   onDriverStatusChange?(value: DriverMapStatusFilter): void;
 }) {
-  const [theme, setTheme] = useMapTheme();
   return (
     <section className="ops-panel" aria-label="Filtros del mapa">
       <div className="ops-panel-header">
@@ -61,43 +52,11 @@ export function MapLayersToolbar({
           <div>
             <h2 className="ops-heading">Vista operativa</h2>
             <p className="ops-caption">
-              Selecciona la zona, capas operativas y modo cartográfico.
+              Selecciona la zona y las capas operativas.
             </p>
           </div>
         </div>
         <div className="flex flex-wrap items-end gap-3 w-full sm:w-auto">
-          <div
-            role="group"
-            aria-label="Modo de capa cartográfica"
-            className="inline-flex items-center rounded-xl border border-slate-200 bg-slate-100/80 p-1"
-          >
-            <button
-              type="button"
-              onClick={() => setTheme('tactical')}
-              aria-pressed={theme === 'tactical'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                theme === 'tactical'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Moon className="size-3.5 text-sky-400" aria-hidden="true" />
-              <span>Modo Táctico</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setTheme('light')}
-              aria-pressed={theme === 'light'}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
-                theme === 'light'
-                  ? 'bg-white text-primary shadow-xs ring-1 ring-slate-200'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Sun className="size-3.5 text-amber-500" aria-hidden="true" />
-              <span>Modo Claro</span>
-            </button>
-          </div>
           <label className="ops-label w-full sm:w-60">
             Zona de operación
             <select

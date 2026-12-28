@@ -2,7 +2,9 @@ export const GUAYAQUIL_CENTER = { lat: -2.1894, lng: -79.8891 };
 
 const parseCoord = (value: string | undefined, fallback: number) => {
   const n = Number(value);
-  return Number.isFinite(n) && value !== undefined && value !== '' ? n : fallback;
+  return Number.isFinite(n) && value !== undefined && value !== ''
+    ? n
+    : fallback;
 };
 
 export const geoConfig = {
@@ -19,8 +21,7 @@ export const geoConfig = {
       GUAYAQUIL_CENTER.lng,
     ),
   },
-  style:
-    import.meta.env.VITE_MAPBOX_STYLE ?? 'mapbox://styles/mapbox/streets-v12',
+  style: 'mapbox://styles/mapbox/streets-v12',
   permanentGeocoding:
     import.meta.env.VITE_MAPBOX_PERMANENT_GEOCODING === 'true',
   useBackendGeo: import.meta.env.VITE_USE_BACKEND_GEO === 'true',

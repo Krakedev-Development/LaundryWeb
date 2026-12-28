@@ -7,16 +7,10 @@ import {
   Package,
   ArrowUpRight,
   AlertTriangle,
-  Moon,
-  Sun,
   Radar,
   LocateFixed,
 } from 'lucide-react';
-import {
-  MAP_TILE_URLS,
-  renderTacticalMarkerHtml,
-  useMapTheme,
-} from './mapPointAppearance';
+import { MAP_TILE_URL, renderMapMarkerHtml } from './mapPointAppearance';
 import { useZoneBounds } from './useZoneBounds';
 import { useMapCoverage } from './useMapCoverage';
 import { useZoneLayers } from './useZoneLayers';
@@ -48,7 +42,6 @@ export function BaseMap({
   onVertexMove,
   onClosePolygon,
   fitZones = false,
-  initialTheme,
   compact = false,
   fitRouteKey = 0,
 }: {
@@ -61,7 +54,6 @@ export function BaseMap({
   compact?: boolean;
   fitRouteKey?: number;
   fitZones?: boolean;
-  initialTheme?: 'light' | 'tactical';
 } & ZoneMapOptions) {
   const center = centerProp ?? geoConfig.center ?? GUAYAQUIL_CENTER;
   const zones = useMapCoverage(providedZones);
@@ -76,14 +68,10 @@ export function BaseMap({
   pick.current = onPick;
   select.current = onSelect;
 
-  const [sharedTheme, setSharedTheme] = useMapTheme();
-  const [localTheme, setLocalTheme] = useState(initialTheme);
-  const theme = initialTheme ? localTheme! : sharedTheme;
-  const setTheme = initialTheme ? setLocalTheme : setSharedTheme;
   const [ready, setReady] = useState(false);
   const [liveCenter, setLiveCenter] = useState<Coordinates>(center);
 
-  useZoneLayers(map, ready, { zones, vertices, onPick, theme });
+  useZoneLayers(map, ready, { zones, vertices, onPick });
   useZoneBounds(map, ready, zones, fitZones);
   useVertexMarkers(map, ready, {
     vertices,
@@ -107,7 +95,7 @@ export function BaseMap({
 
     if (!compact) L.control.zoom({ position: 'bottomright' }).addTo(instance);
 
-    const tiles = L.tileLayer(MAP_TILE_URLS[theme], {
+    const tiles = L.tileLayer(MAP_TILE_URL, {
       attribution:
         '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19,
@@ -166,11 +154,6 @@ export function BaseMap({
   }, []);
 
   useEffect(() => {
-    if (!ready || !tileLayerRef.current) return;
-    tileLayerRef.current.setUrl(MAP_TILE_URLS[theme]);
-  }, [theme, ready]);
-
-  useEffect(() => {
     if (!ready || !map.current) return;
     const svgEl = host.current?.querySelector('svg');
     if (svgEl && !svgEl.getAttribute('aria-label')) {
@@ -192,10 +175,7 @@ export function BaseMap({
     group.clearLayers();
 
     points.forEach((point) => {
-      const { html, iconSize, iconAnchor } = renderTacticalMarkerHtml(
-        point,
-        theme,
-      );
+      const { html, iconSize, iconAnchor } = renderMapMarkerHtml(point);
       const title = `${point.label}${point.detail ? ` · ${point.detail}` : ''}`;
 
       const icon = L.divIcon({
@@ -227,7 +207,7 @@ export function BaseMap({
           direction: 'top',
           offset: [0, -14],
           className:
-            'rounded-xl border border-slate-700 bg-slate-900/95 px-3 py-1.5 text-white shadow-xl',
+            'rounded-xl border border-slate-200 bg-white/95 px-3 py-1.5 text-slate-900 shadow-xl',
         },
       );
 
@@ -242,7 +222,6 @@ export function BaseMap({
     if (routeLayerRef.current) {
       routeLayerRef.current.clearLayers();
       if (route && route.geometry) {
-        const isDark = theme === 'tactical';
         L.geoJSON(
           {
             type: 'Feature',
@@ -251,7 +230,7 @@ export function BaseMap({
           } as any,
           {
             style: {
-              color: isDark ? '#5BAFF9' : '#0D3E7C',
+              color: '#0D3E7C',
               weight: 4.5,
               opacity: 0.9,
               dashArray: (route as any)?.simulated ? '8 6' : undefined,
@@ -260,7 +239,7 @@ export function BaseMap({
         ).addTo(routeLayerRef.current);
       }
     }
-  }, [points, route, theme, ready]);
+  }, [points, route, ready]);
 
   // Fit only on explicit request, retaining the operator's view when selecting drivers.
   useEffect(() => {
@@ -303,15 +282,11 @@ export function BaseMap({
             : 'relative isolate z-0 overflow-hidden rounded-2xl border border-slate-200/90 shadow-sm ring-1 ring-slate-900/5'
         }
       >
-        {/* Tactical HUD Top Overlay */}
+        {/* Controles del mapa */}
         <div className="pointer-events-none absolute inset-x-3 top-3 z-[500] flex flex-wrap items-center justify-between gap-2">
           {!compact && (
             <div
-              className={`pointer-events-auto inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition-colors ${
-                theme === 'tactical'
-                  ? 'border-slate-700/80 bg-slate-900/90 text-slate-100'
-                  : 'border-slate-200/90 bg-white/90 text-slate-800'
-              }`}
+              className={`pointer-events-auto inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-[11px] font-semibold shadow-md backdrop-blur-md transition-colors ${'border-slate-200/90 bg-white/90 text-slate-800'}`}
             >
               <span className="relative flex size-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -345,53 +320,13 @@ export function BaseMap({
                 </button>
               </div>
             )}
-            <div
-              role="group"
-              aria-label="Modo visual del mapa"
-              className={`inline-flex items-center rounded-xl border p-1 shadow-md backdrop-blur-md transition-colors ${
-                theme === 'tactical'
-                  ? 'border-slate-700/80 bg-slate-900/90'
-                  : 'border-slate-200/90 bg-white/95'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setTheme('tactical')}
-                aria-pressed={theme === 'tactical'}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer ${
-                  theme === 'tactical'
-                    ? 'bg-sky-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                <Moon className="size-3.5" aria-hidden="true" />
-                <span>Táctico</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setTheme('light')}
-                aria-pressed={theme === 'light'}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer ${
-                  theme === 'light'
-                    ? 'bg-gradient-to-b from-primary-bright to-primary text-white shadow-xs'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <Sun className="size-3.5" aria-hidden="true" />
-                <span>Claro</span>
-              </button>
-            </div>
 
             <button
               type="button"
               onClick={handleRecenter}
               title="Centrar vista cartográfica"
               aria-label="Centrar vista cartográfica"
-              className={`inline-flex size-8 items-center justify-center rounded-xl border shadow-md backdrop-blur-md transition-colors cursor-pointer ${
-                theme === 'tactical'
-                  ? 'border-slate-700/80 bg-slate-900/90 text-slate-200 hover:bg-slate-800'
-                  : 'border-slate-200/90 bg-white/95 text-slate-700 hover:bg-sky-50/70'
-              }`}
+              className={`inline-flex size-8 items-center justify-center rounded-xl border shadow-md backdrop-blur-md transition-colors cursor-pointer ${'border-slate-200/90 bg-white/95 text-slate-700 hover:bg-sky-50/70'}`}
             >
               <LocateFixed className="size-4" aria-hidden="true" />
             </button>
@@ -405,11 +340,7 @@ export function BaseMap({
               ? { position: 'absolute', inset: 0, height: '100%' }
               : { height }
           }
-          className={`w-full transition-colors duration-300 ${
-            theme === 'tactical'
-              ? 'lw-map-tactical bg-slate-950'
-              : 'lw-map-light bg-slate-100'
-          }`}
+          className={`w-full transition-colors duration-300 ${'lw-map-light bg-slate-100'}`}
           aria-label="Mapa de ubicaciones Laundry"
         />
       </div>

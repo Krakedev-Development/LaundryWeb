@@ -56,7 +56,12 @@ export function OrderRouteMap({
   const hasValidCoord = (
     c?: { lat: number; lng: number } | null,
   ): c is { lat: number; lng: number } =>
-    Boolean(c && Number.isFinite(c.lat) && Number.isFinite(c.lng) && (c.lat !== 0 || c.lng !== 0));
+    Boolean(
+      c &&
+      Number.isFinite(c.lat) &&
+      Number.isFinite(c.lng) &&
+      (c.lat !== 0 || c.lng !== 0),
+    );
 
   // Solo hay telemetría si hay conductor asignado con ubicación válida y está activamente en ruta
   const hasTelemetry = Boolean(
@@ -203,7 +208,6 @@ export function OrderRouteMap({
         points={points}
         route={route}
         center={target}
-        initialTheme={selectedLeg ? 'light' : undefined}
         height={expanded ? Math.max(320, window.innerHeight - 180) : 430}
       />
       {loading && <p role="status">Calculando ruta…</p>}

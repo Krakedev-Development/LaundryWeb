@@ -15,7 +15,7 @@ import type { Zone } from '../../entities/zone/model/zone.types';
 import type { Coordinates } from '../../services/geo/geo.types';
 import type { ZoneMetricsSummary } from '../../services/api/geoApi';
 import { BaseMap, type MapPoint } from './BaseMap';
-import { renderTacticalMarkerHtml } from './mapPointAppearance';
+import { renderMapMarkerHtml } from './mapPointAppearance';
 import {
   getZonesCenter,
   zoneRingLngLat,
@@ -61,7 +61,11 @@ function buildZonePopupHtml(
   </div>`;
 }
 
-function markerColorsFor(point: MapPoint): { bg: string; ring: string; tag: string } {
+function markerColorsFor(point: MapPoint): {
+  bg: string;
+  ring: string;
+  tag: string;
+} {
   if (point.kind === 'facility') {
     return { bg: '#0D3E7C', ring: '#B9DEFF', tag: 'Sede' };
   }
@@ -89,7 +93,7 @@ function markerColorsFor(point: MapPoint): { bg: string; ring: string; tag: stri
 function createMarkerElement(point: MapPoint): HTMLDivElement {
   const el = document.createElement('div');
   el.style.cursor = 'pointer';
-  el.innerHTML = renderTacticalMarkerHtml(point, 'light').html;
+  el.innerHTML = renderMapMarkerHtml(point).html;
   return el;
 }
 
@@ -143,7 +147,10 @@ export function MapboxZoneMap({
     }
     if (!hasCoords) {
       for (const p of points) {
-        if (Number.isFinite(p.coordinates.lat) && Number.isFinite(p.coordinates.lng)) {
+        if (
+          Number.isFinite(p.coordinates.lat) &&
+          Number.isFinite(p.coordinates.lng)
+        ) {
           bounds.extend([p.coordinates.lng, p.coordinates.lat]);
           hasCoords = true;
         }
@@ -172,7 +179,10 @@ export function MapboxZoneMap({
     });
 
     configureMapboxMap(map);
-    map.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
+    map.addControl(
+      new mapboxgl.NavigationControl({ showCompass: false }),
+      'top-right',
+    );
     mapRef.current = map;
 
     const ensureZoneLayers = () => {
@@ -269,7 +279,8 @@ export function MapboxZoneMap({
       if (!feat?.properties) return;
       const id = String(feat.properties.id ?? '');
       const name = String(feat.properties.name ?? 'Zona');
-      const active = feat.properties.active === true || feat.properties.active === 'true';
+      const active =
+        feat.properties.active === true || feat.properties.active === 'true';
       const metric = metricsRef.current.find((m) => m.zoneId === id);
       popupRef.current?.remove();
       popupRef.current = new mapboxgl.Popup({ closeOnClick: true })
@@ -303,8 +314,7 @@ export function MapboxZoneMap({
       historyMarkersRef.current = [];
 
       const source = map.getSource(HISTORY_SOURCE) as
-        | mapboxgl.GeoJSONSource
-        | undefined;
+        mapboxgl.GeoJSONSource | undefined;
       if (!source) return;
 
       const coords = historyRoute
@@ -367,7 +377,8 @@ export function MapboxZoneMap({
     if (!USE_MAPBOX || !map) return;
 
     const applyData = () => {
-      const source = map.getSource(ZONES_SOURCE) as mapboxgl.GeoJSONSource | undefined;
+      const source = map.getSource(ZONES_SOURCE) as
+        mapboxgl.GeoJSONSource | undefined;
       if (!source) return;
       const features = zones
         .map((z) =>
