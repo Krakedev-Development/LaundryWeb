@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import {
   Truck,
@@ -10,64 +10,7 @@ import {
 } from 'lucide-react';
 import type { MapPoint } from './BaseMap';
 
-export type MapTheme = 'tactical' | 'light';
-
-export const MAP_THEME_STORAGE_KEY = 'lw_map_theme_v1';
-const MAP_THEME_EVENT = 'lw:map-theme-change';
-
-export const MAP_TILE_URLS: Record<MapTheme, string> = {
-  tactical: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  light: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-};
-
-export function readMapTheme(): MapTheme {
-  if (typeof window === 'undefined') return 'tactical';
-  try {
-    const saved = window.localStorage.getItem(MAP_THEME_STORAGE_KEY);
-    return saved === 'light' || saved === 'tactical' ? saved : 'tactical';
-  } catch {
-    return 'tactical';
-  }
-}
-
-export function writeMapTheme(theme: MapTheme): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(MAP_THEME_STORAGE_KEY, theme);
-    window.dispatchEvent(new CustomEvent(MAP_THEME_EVENT, { detail: theme }));
-  } catch {
-    // Ignore storage quota errors
-  }
-}
-
-export function useMapTheme(): [MapTheme, (next: MapTheme) => void] {
-  const [theme, setTheme] = useState<MapTheme>(() => readMapTheme());
-
-  useEffect(() => {
-    const sync = () => setTheme(readMapTheme());
-    const onCustom = (event: Event) => {
-      const detail = (event as CustomEvent<MapTheme>).detail;
-      if (detail === 'light' || detail === 'tactical') {
-        setTheme(detail);
-      } else {
-        sync();
-      }
-    };
-    window.addEventListener('storage', sync);
-    window.addEventListener(MAP_THEME_EVENT, onCustom);
-    return () => {
-      window.removeEventListener('storage', sync);
-      window.removeEventListener(MAP_THEME_EVENT, onCustom);
-    };
-  }, []);
-
-  const update = (next: MapTheme) => {
-    setTheme(next);
-    writeMapTheme(next);
-  };
-
-  return [theme, update];
-}
+export const MAP_TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 export const mapSymbols = {
   facility: 'S',
@@ -104,11 +47,10 @@ function computeDriverHeading(point: MapPoint): {
 } {
   const seed =
     Math.abs(
-      Math.round((point.coordinates.lat * 1000 + point.coordinates.lng * 1000) * 17),
-    ) +
-    point.id
-      .split('')
-      .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      Math.round(
+        (point.coordinates.lat * 1000 + point.coordinates.lng * 1000) * 17,
+      ),
+    ) + point.id.split('').reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
   const directions = [
     { angle: 0, cardinal: 'N' },
     { angle: 45, cardinal: 'NE' },
@@ -122,15 +64,16 @@ function computeDriverHeading(point: MapPoint): {
   return directions[seed % directions.length];
 }
 
-export function renderTacticalMarkerHtml(
-  point: MapPoint,
-  theme: MapTheme = 'tactical',
-): { html: string; iconSize: [number, number]; iconAnchor: [number, number] } {
-  const isDark = theme === 'tactical';
+export function renderMapMarkerHtml(point: MapPoint): {
+  html: string;
+  iconSize: [number, number];
+  iconAnchor: [number, number];
+} {
   const staleClass = point.stale ? 'opacity-50 saturate-50' : 'opacity-100';
 
   if (point.kind === 'driver') {
-    const statusKey = (point.status ?? 'AVAILABLE') as keyof typeof driverStates;
+    const statusKey = (point.status ??
+      'AVAILABLE') as keyof typeof driverStates;
     const isAvailable = statusKey === 'AVAILABLE';
     const isOnRoute = statusKey === 'ON_SERVICE';
     const isOffline = statusKey === 'OFFLINE';
@@ -138,7 +81,7 @@ export function renderTacticalMarkerHtml(
       ? 'En ruta'
       : isAvailable
         ? 'Disponible'
-        : driverStates[statusKey]?.label ?? 'En ruta';
+        : (driverStates[statusKey]?.label ?? 'En ruta');
 
     const { angle, cardinal } = computeDriverHeading(point);
     const pulseColor = isOnRoute
@@ -154,12 +97,12 @@ export function renderTacticalMarkerHtml(
           ? 'bg-slate-600 border-slate-400 text-slate-100 shadow-slate-900/30'
           : 'bg-amber-600 border-amber-300 text-white shadow-amber-500/40';
     const chipTone = isOnRoute
-      ? 'bg-sky-950/90 text-sky-200 border-sky-500/40'
+      ? 'bg-sky-50 text-sky-900 border-sky-200'
       : isAvailable
-        ? 'bg-emerald-950/90 text-emerald-200 border-emerald-500/40'
+        ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
         : isOffline
-          ? 'bg-slate-900/90 text-slate-300 border-slate-600/40'
-          : 'bg-amber-950/90 text-amber-200 border-amber-500/40';
+          ? 'bg-slate-50 text-slate-700 border-slate-200'
+          : 'bg-amber-50 text-amber-900 border-amber-200';
 
     const shortName = point.label.split(' ').slice(0, 2).join(' ');
 
@@ -192,7 +135,7 @@ export function renderTacticalMarkerHtml(
             'span',
             {
               className:
-                'absolute -right-5 -top-2 z-20 inline-flex items-center gap-0.5 rounded-full border border-slate-700 bg-slate-900/95 px-1.5 py-0.5 font-mono text-[9px] font-bold text-sky-300 shadow-md',
+                'absolute -right-5 -top-2 z-20 inline-flex items-center gap-0.5 rounded-full border border-slate-200 bg-white/95 px-1.5 py-0.5 font-mono text-[9px] font-bold text-sky-800 shadow-md',
             },
             React.createElement(Navigation, {
               className: 'size-2.5 text-sky-400',
@@ -228,15 +171,13 @@ export function renderTacticalMarkerHtml(
   }
 
   if (point.kind === 'facility') {
-    const badgeTone = isDark
-      ? 'bg-slate-900/95 text-white border-sky-500/40 shadow-sky-950/60'
-      : 'bg-white/95 text-slate-900 border-slate-200 shadow-slate-900/15';
+    const badgeTone =
+      'bg-white/95 text-slate-900 border-slate-200 shadow-slate-900/15';
     const html = renderToStaticMarkup(
       React.createElement(
         'div',
         {
-          className:
-            'group relative flex flex-col items-center select-none',
+          className: 'group relative flex flex-col items-center select-none',
         },
         React.createElement(
           'div',
@@ -276,8 +217,7 @@ export function renderTacticalMarkerHtml(
       React.createElement(
         'div',
         {
-          className:
-            'group relative flex flex-col items-center select-none',
+          className: 'group relative flex flex-col items-center select-none',
         },
         React.createElement(
           'div',
@@ -291,7 +231,7 @@ export function renderTacticalMarkerHtml(
           'span',
           {
             className:
-              'mt-1 rounded-md border border-emerald-500/40 bg-emerald-950/90 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-200 whitespace-nowrap shadow-sm',
+              'mt-1 rounded-md border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-900 whitespace-nowrap shadow-sm',
           },
           'Recogida',
         ),
@@ -305,8 +245,7 @@ export function renderTacticalMarkerHtml(
       React.createElement(
         'div',
         {
-          className:
-            'group relative flex flex-col items-center select-none',
+          className: 'group relative flex flex-col items-center select-none',
         },
         React.createElement(
           'div',
@@ -322,7 +261,7 @@ export function renderTacticalMarkerHtml(
           'span',
           {
             className:
-              'mt-1 rounded-md border border-indigo-500/40 bg-indigo-950/90 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-indigo-200 whitespace-nowrap shadow-sm',
+              'mt-1 rounded-md border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-indigo-900 whitespace-nowrap shadow-sm',
           },
           'Entrega',
         ),
@@ -360,7 +299,7 @@ export function renderTacticalMarkerHtml(
         'span',
         {
           className:
-            'mt-1 rounded-md border border-rose-500/40 bg-rose-950/90 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-200 whitespace-nowrap shadow-sm',
+            'mt-1 rounded-md border border-rose-200 bg-rose-50 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-rose-900 whitespace-nowrap shadow-sm',
         },
         'Incidencia',
       ),
