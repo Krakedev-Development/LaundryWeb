@@ -142,11 +142,6 @@ dialog.dispatch-assignment-dialog {
   color: var(--color-amber-800, #92400e);
   background: var(--color-amber-50, #fffbeb);
 }
-.lw-map-point-selected {
-  outline: 3px solid var(--color-primary, #0f4c81);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
 @media (max-width: 1100px) {
   .dispatch-table th,
   .dispatch-table td {
