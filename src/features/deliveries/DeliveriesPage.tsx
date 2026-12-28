@@ -92,7 +92,7 @@ export function DeliveriesPage() {
     },
   ];
   return (
-    <div className="deliveries-page space-y-4">
+    <div className="operations-visual-theme deliveries-page space-y-4">
       <PageHeader
         title="Entregas"
         subtitle="Gestiona las asignaciones y el seguimiento de entregas a domicilio."

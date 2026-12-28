@@ -1,0 +1,48 @@
+/* Un mismo acabado para las pestañas compartidas y las bandejas operativas. */
+[role='tablist'] {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  border-color: var(--color-line);
+  background: var(--surface);
+  box-shadow: none;
+}
+
+[role='tablist'] [role='tab'] {
+  position: relative;
+  border-radius: 0;
+  border-bottom-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-subtle);
+  transition: color var(--transition-smooth), background-color var(--transition-smooth);
+}
+
+[role='tablist'] [role='tab']:hover {
+  color: var(--color-primary);
+  background-color: var(--color-sky-50);
+}
+
+[role='tablist'] [role='tab'][aria-selected='true'] {
+  color: var(--color-primary);
+  background: linear-gradient(0deg, var(--color-sky-50), transparent 85%);
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+/* Conserva el indicador animado de Tabs y AnimatedPillTabs. */
+[role='tablist'] [role='tab'] > span[aria-hidden='true'],
+[role='tablist'] [role='tab'][aria-selected='true']:not(:has(> span[aria-hidden='true']))::after {
+  position: absolute;
+  content: '';
+  inset: auto 4px 0;
+  height: 3px;
+  border: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-sky-500), var(--color-sky-400), var(--color-brand-lime));
+  box-shadow: 0 0 12px rgb(21 121 230 / 30%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [role='tablist'] [role='tab'] { transition: none; }
+}

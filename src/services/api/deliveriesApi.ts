@@ -4,8 +4,8 @@ import { ApiError } from './apiConfig';
 import { eligibilityReasons } from '../geo/DispatchService';
 
 // Entregas a domicilio contra el servidor. La salida a ruta y la confirmación con el cliente
-// pasan por custodia (handoffs), no por botones locales. El personal asigna chofer; la franja
-// la programa el cliente (PUT /outbound es solo CLIENT).
+// pasan por custodia (handoffs), no por botones locales. La sede programa salidas sin horario
+// y sustituye franjas vencidas mediante PUT /reschedule, conservando dirección y pago.
 
 export const DELIVERY_STATUSES = [
   'READY_FOR_DELIVERY',

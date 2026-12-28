@@ -17,14 +17,21 @@ export function ExpiredSchedulePanel({
   onChanged(): Promise<void>;
 }) {
   const [open, setOpen] = useState(false);
-  const leg = order.scheduling?.expiredLegs[0];
-  if (!order.scheduling?.requiresReschedule || !leg) return null;
+  const outbound = order.legs?.find(item => item.kind === 'OUTBOUND');
+  const missingOutbound = !!outbound && !outbound.slotId && !outbound.slot &&
+    ['PENDING', 'SCHEDULED'].includes(outbound.status) &&
+    ['AT_FACILITY', 'WEIGHING', 'INSPECTION', 'PRICING_PENDING',
+      'CUSTOMER_APPROVAL_PENDING', 'IN_PROCESS', 'QUALITY_CONTROL',
+      'READY_FOR_DELIVERY', 'READY_FOR_PICKUP', 'DELIVERY_ASSIGNED'].includes(order.status);
+  const expiredLeg = order.scheduling?.requiresReschedule ? order.scheduling.expiredLegs[0] : undefined;
+  const leg = expiredLeg ?? (missingOutbound ? 'OUTBOUND' : undefined);
+  if (!order.scheduling || !leg) return null;
   const label = leg === "INBOUND" ? "recogida" : "entrega";
   const previous = previousSlot(order, leg);
   return (
     <>
       <section
-        aria-label="Horario vencido"
+        aria-label={expiredLeg ? "Horario vencido" : "Programación requerida"}
         className="rounded-2xl border border-sky-900/10 bg-white p-4 sm:p-5"
       >
         <div className="flex items-start gap-3">
@@ -33,11 +40,12 @@ export function ExpiredSchedulePanel({
           </span>
           <div className="min-w-0 flex-1">
             <h2 className="text-sm font-bold text-ink">
-              Reprogramación requerida
+              {expiredLeg ? 'Reprogramación requerida' : 'Programación de salida requerida'}
             </h2>
             <p className="mt-1 text-sm text-subtle">
-              La franja de {label} ha finalizado. Selecciona un nuevo horario
-              para continuar.
+              {expiredLeg
+                ? `La franja de ${label} ha finalizado. Selecciona un nuevo horario para continuar.`
+                : 'La salida no tiene una franja programada. Administración o supervisión debe elegir un horario con cupo.'}
             </p>
           </div>
         </div>

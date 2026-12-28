@@ -123,6 +123,18 @@ async function mockDeliveries(page, { listFail = false, status = 'DELIVERY_ASSIG
   return { state, calls };
 }
 
+test('una entrega sin franja se gestiona desde la sede y no se deriva al cliente', async ({ page }) => {
+  const { state, calls } = await mockDeliveries(page, { status: 'READY_FOR_DELIVERY' });
+  Object.assign(state.order.legs[0], { slotId: null, slot: null, scheduledDate: null, status: 'PENDING' });
+  await page.goto('/operations/deliveries', { waitUntil: 'domcontentloaded' });
+  const row = page.getByRole('row').filter({ hasText: 'SOL-0042' });
+  await expect(row.getByRole('link', { name: 'Gestionar horario', exact: true })).toHaveAttribute('href', /\/operations\/orders\/ord-del-001.*operation/);
+  await expect(row).toContainText('Administración o supervisión debe programar la entrega.');
+  await expect(page.getByText('El cliente debe programar la franja desde su app.')).toHaveCount(0);
+  await expect(row.getByRole('button', { name: /Asignar chofer/ })).toHaveCount(0);
+  expect(calls).toHaveLength(0);
+});
+
 test('la lista carga del servidor y no ofrece Despachar ni Entregada locales', async ({ page }) => {
   await mockDeliveries(page, { status: 'DELIVERY_ASSIGNED' });
   await page.goto('/operations/deliveries', { waitUntil: 'domcontentloaded' });

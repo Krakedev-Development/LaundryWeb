@@ -49,4 +49,5 @@ test('mergeChatMessages deduplicates by id and sorts chronologically', () => {
     merged.map((m) => m.id),
     ['m1', 'm2'],
   );
+  assert.equal(merged[1].senderRole, 'DRIVER');
 });

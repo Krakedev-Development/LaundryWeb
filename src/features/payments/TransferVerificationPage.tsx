@@ -204,7 +204,7 @@ export const TransferVerificationPage: React.FC = () => {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="operations-visual-theme space-y-8">
       <PageHeader
         title="Verificación de transferencias"
         subtitle="Revisa los comprobantes adjuntados por los clientes para confirmar sus pagos o solicitar un nuevo envío."

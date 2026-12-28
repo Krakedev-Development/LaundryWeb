@@ -251,7 +251,7 @@ export const IncidentsPage: React.FC = () => {
   const loading = state === 'loading' || state === 'idle';
 
   return (
-    <div className="space-y-8">
+    <div className="operations-visual-theme space-y-8">
       <PageHeader
         title="Incidencias operacionales"
         subtitle="Casos reportados por choferes y personal de sede. Resolver una incidencia que retuvo la solicitud la devuelve a la etapa en que estaba."

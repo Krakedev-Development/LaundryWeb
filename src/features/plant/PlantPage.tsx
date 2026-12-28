@@ -102,7 +102,7 @@ export const PlantPage = () => {
   );
   const selected = orders.find((order) => order.id === selectedId);
   return (
-    <div className="space-y-6">
+    <div className="operations-visual-theme space-y-6">
       <PageHeader
         title="Planta de lavado"
         subtitle="Consulta el avance de cada pedido y abre su proceso, historial y bitácora."
@@ -242,7 +242,7 @@ export const PlantPage = () => {
               className="divide-y divide-slate-200 md:hidden"
             >
               {pagination.rows.map((order) => (
-                <li key={order.id} className="px-5 py-5">
+                <li key={order.id} className="operations-work-row px-5 py-5">
                   <div className="flex items-start justify-between gap-3">
                     <button
                       aria-label={`Abrir pedido ${order.trackingNumber || order.id}`}
