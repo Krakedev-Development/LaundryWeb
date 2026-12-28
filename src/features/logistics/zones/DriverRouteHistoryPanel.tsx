@@ -59,7 +59,7 @@ export function DriverRouteHistoryPanel({
           <div>
             <h2 className="ops-heading">Historial de recorrido</h2>
             <p className="ops-caption">
-              Consulta la traza GPS persistida en PostgreSQL sobre el mapa.
+              Consulta el recorrido registrado del chofer sobre el mapa.
             </p>
           </div>
         </div>
@@ -72,8 +72,8 @@ export function DriverRouteHistoryPanel({
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-end gap-3">
-        <label className="ops-label min-w-[200px] flex-1">
+      <div className="ops-driver-controls">
+        <label className="ops-label min-w-0 flex-[1_1_14rem]">
           Chofer
           <select
             aria-label="Chofer para historial de recorrido"
@@ -90,7 +90,7 @@ export function DriverRouteHistoryPanel({
           </select>
         </label>
 
-        <label className="ops-label w-40">
+        <label className="ops-label w-full sm:w-40">
           Ventana
           <select
             aria-label="Ventana de tiempo del historial"
@@ -108,7 +108,7 @@ export function DriverRouteHistoryPanel({
           type="button"
           disabled={!driverId || loading}
           onClick={() => void handleFetch()}
-          className="ops-button ops-button-primary"
+          className="ops-button ops-button-primary ml-auto w-full shrink-0 sm:w-auto"
         >
           <History size={15} />
           {loading ? 'Consultando...' : 'Ver recorrido'}
@@ -121,7 +121,7 @@ export function DriverRouteHistoryPanel({
               setError('');
               onClearHistory();
             }}
-            className="ops-button ops-button-soft"
+            className="ops-button ops-button-soft w-full shrink-0 sm:w-auto"
           >
             <Trash2 size={15} />
             Limpiar recorrido
@@ -130,7 +130,7 @@ export function DriverRouteHistoryPanel({
       </div>
 
       {error ? (
-        <p role="alert" className="text-xs text-amber-800">
+        <p role="alert" className="px-5 pb-5 text-xs text-amber-800">
           {error}
         </p>
       ) : null}
