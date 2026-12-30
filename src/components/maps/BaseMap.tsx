@@ -180,7 +180,7 @@ export function BaseMap({
 
       const icon = L.divIcon({
         className: 'bg-transparent border-0',
-        html: `<div class="${point.selected ? 'lw-map-point-selected' : ''}" role="button" tabindex="0" title="${title.replace(/"/g, '&quot;')}" aria-label="${point.label.replace(/"/g, '&quot;')}">${html}</div>`,
+        html: `<div role="button" tabindex="0" title="${title.replace(/"/g, '&quot;')}" aria-label="${point.label.replace(/"/g, '&quot;')}">${html}</div>`,
         iconSize,
         iconAnchor,
       });
